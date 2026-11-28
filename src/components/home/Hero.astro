@@ -1,5 +1,6 @@
 ---
 import LinkButton from '@/components/ui/LinkButton.astro';
+import { site } from '@/config/site';
 import type { HomeMedia } from '@/lib/home';
 interface Props { reel: HomeMedia['reel'] }
 const { reel } = Astro.props;
@@ -18,18 +19,11 @@ const motes = Array.from({ length: 22 }, (_, i) => ({
   </div>
   <div class="container">
     <div class="hero__head">
-      <div class="hero__title-wrap">
-        <h1 class="hero__title" data-intro="mask">
-          <span>Noble</span> <span class="accent">Deshines</span>
-        </h1>
-        <span class="hero__tag hero__tag--a" data-intro="fade">Web Design</span>
-        <span class="hero__tag hero__tag--b" data-intro="fade">Brand Strategy</span>
-        <span class="hero__tag hero__tag--c" data-intro="fade">Brand Identity<br />Design</span>
-      </div>
-      <div class="hero__lede" data-intro="rise">
-        <p class="hero__subtitle">We Design Bold, Clear Digital Experiences.</p>
-        <p class="hero__text">For brands that want one team, from idea to launch.</p>
-      </div>
+      <h1 class="hero__title" data-intro="title">We Design Bold, Clear <span class="accent">Digital Experiences.</span></h1>
+      <a class="btn btn--primary hero__wa" href={site.whatsapp} target="_blank" rel="noopener" data-intro="rise">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg>
+        Chat on WhatsApp
+      </a>
     </div>
 
     <div class="hero__media" data-intro="media">
@@ -90,40 +84,20 @@ const motes = Array.from({ length: 22 }, (_, i) => ({
     .hero__glow, .hero__mote { animation: none; }
     .hero__mote { display: none; }
   }
-  .hero__head { display: grid; justify-items: center; gap: 28px; padding-bottom: 12px; }
-  .hero__title-wrap { position: relative; width: min(817px, 100%); }
+  .hero__head { display: grid; justify-items: center; gap: 32px; padding-top: 24px; }
   .hero__title {
-    text-align: center; text-transform: uppercase; white-space: nowrap;
+    max-width: 1100px; text-align: center; text-wrap: balance;
     font-family: var(--font-heading); font-weight: 600;
-    font-size: clamp(44px, 8.16vw, 117.5px); line-height: 1.36; letter-spacing: -0.136em;
-    padding-right: 12px;
+    font-size: clamp(40px, 6.4vw, 92px); line-height: 1.02; letter-spacing: -0.06em;
   }
-  .hero__title > span:first-child { margin-right: 0.1em; }
-  .hero__tag {
-    position: absolute; padding: 10px 14px; border-radius: 10px;
-    font-weight: 500; font-size: 16px; line-height: 1; text-transform: uppercase; white-space: nowrap;
-    color: var(--color-text-primary);
-  }
-  .hero__tag--a { left: 8.5%; top: -22%; background: #efedf3; transform: rotate(10deg); }
-  .hero__tag--b { left: 71%; top: -26%; background: #e4e6f0; transform: rotate(-10deg); }
-  .hero__tag--c {
-    left: 95%; top: 82%; width: 152px; line-height: 24px; white-space: normal; background: var(--magenta-100);
-    transform: rotate(-10deg); filter: drop-shadow(0 6px 2.5px rgba(145, 145, 145, 0.1));
-  }
-  /* small laptops: keep the sticker inside the screen (the site is zoomed to 110%) */
-  @media (min-width: 992px) and (max-width: 1199px) {
-    .hero__tag--c { left: auto; right: -1%; }
-  }
-  .hero__lede { display: grid; gap: 10px; justify-items: center; text-align: center; }
-  .hero__subtitle { font-family: var(--font-heading); font-weight: 400; font-size: clamp(22px, 2.2vw, 30px); line-height: 1.2; letter-spacing: -0.015em; text-wrap: balance; }
-  .hero__text { color: var(--color-text-secondary); line-height: 21.92px; letter-spacing: -0.01em; }
+  .hero__wa { height: 52px; padding-inline: 26px; gap: 10px; font-size: 17px; font-weight: 600; }
 
   .hero__media {
     position: relative; margin: 56px 0 72px; aspect-ratio: 16 / 9; border-radius: 24px; overflow: hidden;
     background: var(--color-bg-subtle); box-shadow: 0 0 0 1px rgba(5, 0, 32, 0.08), 0 30px 80px rgba(5, 0, 32, 0.12);
   }
   .hero__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .hero__cta { position: absolute; left: 32px; bottom: 32px; z-index: 1; filter: drop-shadow(0 10px 24px rgba(5, 0, 32, 0.25)); }
+  .hero__cta { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 1; filter: drop-shadow(0 10px 24px rgba(5, 0, 32, 0.25)); }
 
   .logo-strip {
     height: 94px; background: var(--color-bg-inverse); display: flex; align-items: center; overflow: hidden;
@@ -134,17 +108,9 @@ const motes = Array.from({ length: 22 }, (_, i) => ({
 
   @media (max-width: 991px) {
     .hero { padding-top: 40px; }
-    .hero__tag--c { left: 78%; }
   }
   @media (max-width: 767px) {
     .hero__head { gap: 20px; }
-    .hero__title-wrap { margin-top: 36px; }
-    .hero__tag { font-size: 12px; padding: 7px 10px; }
-    .hero__tag--c { display: none; }
-    .hero__tag--a { left: 2%; top: -40%; }
-    .hero__tag--b { left: 58%; top: -44%; }
-    .hero__lede { margin-top: 24px; }
     .hero__media { margin: 36px 0 48px; border-radius: 16px; }
-    .hero__cta { left: 12px; bottom: 12px; }
   }
 </style>
