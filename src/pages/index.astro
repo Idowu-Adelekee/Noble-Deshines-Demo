@@ -12,10 +12,12 @@ import Faq from '@/components/home/Faq.astro';
 import Articles from '@/components/home/Articles.astro';
 import ContactBlock from '@/components/home/ContactBlock.astro';
 import { homeFaqs } from '@/data/faqs';
+import { getHomeMedia } from '@/lib/home';
 
 // Rendered on request so the latest WordPress articles appear on the homepage.
 export const prerender = false;
 Astro.response.headers.set('Cache-Control', 'public, max-age=60, stale-while-revalidate=300');
+const media = await getHomeMedia();
 ---
 
 <BaseLayout
@@ -25,12 +27,12 @@ Astro.response.headers.set('Cache-Control', 'public, max-age=60, stale-while-rev
   imageAlt="Noble Deshines, creative agency for branding, web design and marketing"
   faq={homeFaqs}
 >
-  <Hero />
+  <Hero image={media.hero} />
   <About />
   <Expertise />
   <Works />
   <Process />
-  <Showreel />
+  <Showreel reel={media.reel} />
   <Calculator />
   <Testimonials />
   <Faq />

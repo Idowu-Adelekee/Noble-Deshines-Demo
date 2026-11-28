@@ -106,6 +106,16 @@ document.querySelectorAll<HTMLElement>('[data-tabs]').forEach((tabs) => {
   );
 });
 
+/* ---------- Showreel background video: silent loop, only while visible ---------- */
+const reelBg = document.querySelector<HTMLVideoElement>('[data-reel-bg]');
+if (reelBg) {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  reelBg.muted = true;
+  if (reduce) reelBg.pause();
+  else
+    new IntersectionObserver(([e]) => (e.isIntersecting ? reelBg.play().catch(() => {}) : reelBg.pause()), { threshold: 0.15 }).observe(reelBg);
+}
+
 /* ---------- Video lightbox ---------- */
 const box = document.querySelector<HTMLElement>('[data-video-lightbox]');
 if (box) {

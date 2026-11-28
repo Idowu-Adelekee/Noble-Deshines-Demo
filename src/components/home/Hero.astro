@@ -1,5 +1,8 @@
 ---
 import LinkButton from '@/components/ui/LinkButton.astro';
+import type { HomeImage } from '@/lib/home';
+interface Props { image: HomeImage }
+const { image } = Astro.props;
 // rising particles (aienai HeroBackdrop): deterministic pseudo-random so builds are stable
 const rnd = (n: number) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 const motes = Array.from({ length: 22 }, (_, i) => ({
@@ -36,7 +39,7 @@ const motes = Array.from({ length: 22 }, (_, i) => ({
       </div>
 
       <div class="hero__photo" data-intro="media">
-        <img src="/images/home/hero-woman.png" alt="Woman in a pink jacket and patterned sunglasses against a snowy mountain sky" width="380" height="496" data-intro="photo" />
+        <img src={image.url} alt={image.alt} width={image.width} height={image.height} fetchpriority="high" data-intro="photo" />
       </div>
 
       <div class="hero__rating" data-intro="rise">

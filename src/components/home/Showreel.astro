@@ -1,14 +1,22 @@
 ---
-import { site } from '@/config/site';
+import type { HomeMedia } from '@/lib/home';
+interface Props { reel: HomeMedia['reel'] }
+const { reel } = Astro.props;
 const words = ['Web design and branding', 'Web design', 'Branding & identity', 'Creative agency', 'Web design'];
 const outline = 'Creative agency';
 ---
 
 <section class="reel-sec">
   <div class="container">
-    <div class="reel" data-reveal data-hover>
+    <div class:list={['reel', { 'has-video': reel }]} data-reveal data-hover>
       <div class="reel__frame zoom-img">
-        <img src="/images/home/showreel.png" alt="Two friends with freckles smiling cheek to cheek against a blue wall" width="1160" height="680" loading="lazy" />
+        {
+          reel ? (
+            <video class="reel__video" src={reel.video} poster={reel.poster.url} muted loop playsinline autoplay preload="metadata" aria-label={reel.poster.alt} data-reel-bg />
+          ) : (
+            <img src="/images/home/showreel.png" alt="Two friends with freckles smiling cheek to cheek against a blue wall" width="1160" height="680" loading="lazy" />
+          )
+        }
         <p class="reel__word">Noble Deshines</p>
         <button class="reel__play" type="button" data-video-open aria-label="Play the Noble Deshines showreel">
           <span class="reel__ring" data-play-ring></span>
@@ -36,8 +44,8 @@ const outline = 'Creative agency';
   <button class="lightbox__close" type="button" data-video-close aria-label="Close showreel">×</button>
   <div class="lightbox__frame">
     {
-      site.showreel ? (
-        <video src={site.showreel} playsinline controls preload="none" />
+      reel ? (
+        <video src={reel.video} poster={reel.poster.url} muted playsinline controls preload="none" />
       ) : (
         <div class="lightbox__soon">
           <img src="/images/home/showreel.png" alt="" width="1160" height="680" />
@@ -53,8 +61,12 @@ const outline = 'Creative agency';
   .reel-sec { padding: 70px 0; }
   .reel { position: relative; color: var(--color-text-inverse); }
   .reel__frame { position: relative; height: 680px; border-radius: 24px; background: var(--color-bg-subtle); }
-  .reel__frame > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+  .reel__frame > img, .reel__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
   .reel:hover .reel__frame > img { transform: scale(1.04); }
+  .reel__video { object-position: 50% 50%; }
+  .reel.has-video .reel__frame { height: auto; aspect-ratio: 16 / 9; overflow: hidden; }
+  .reel.has-video .reel__word { display: none; }
+  .reel.has-video .reel__caption { position: static; width: auto; max-width: 420px; margin: 18px 0 0 auto; text-align: right; color: var(--color-text-secondary); text-shadow: none; }
   .reel__word { position: absolute; left: 76px; top: 36px; font-weight: 600; font-size: 15.7px; line-height: 2; letter-spacing: -0.2em; text-transform: uppercase; }
   .reel__play {
     position: absolute; left: 50%; top: 50%; width: 80px; height: 80px; margin: -40px 0 0 -40px; border-radius: 50%;
@@ -110,6 +122,10 @@ const outline = 'Creative agency';
   @media (max-width: 767px) {
     .reel { color: var(--color-text-primary); }
     .reel__frame { height: auto; aspect-ratio: 1; }
+    .reel.has-video .reel__frame { aspect-ratio: 16 / 9; }
+    .reel.has-video .reel__caption { margin: 16px 0 0; text-align: left; }
+    .reel__play { width: 64px; height: 64px; margin: -32px 0 0 -32px; }
+    .reel__core { width: 56px; height: 56px; }
     .reel__frame > img { object-position: 50% 0%; }
     .reel__word { display: none; }
     .reel__caption { position: static; width: auto; max-width: 320px; margin-top: 16px; color: var(--color-text-secondary); text-shadow: none; }
