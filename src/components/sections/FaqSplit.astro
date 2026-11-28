@@ -1,0 +1,73 @@
+---
+/** FAQ split layout (Home 03 + About): heading left, founder CTA bottom-left, accordion right. */
+import LinkButton from '@/components/ui/LinkButton.astro';
+import FaqList from '@/components/ui/FaqList.astro';
+interface Props {
+  label: string;
+  title: string;
+  text: string;
+  items: { q: string; a: string }[];
+}
+const { label, title, text, items } = Astro.props;
+---
+
+<section class="faq-sec">
+  <div class="container faq">
+    <div class="faq__head" data-reveal>
+      <p class="section-label">{label}</p>
+      <h2 class="h2 faq__title">{title}</h2>
+    </div>
+    <div class="faq__foot" data-reveal>
+      <p class="faq__text">{text}</p>
+      <div class="faq__cta">
+        <div class="faq__person">
+          <div class="faq__faces" aria-hidden="true">
+            <span class="faq__arc is-one"></span>
+            <span class="faq__arc is-two"></span>
+            <span class="faq__arc is-three"></span>
+            <img src="/images/team/idowu.jpg" alt="" width="52" height="52" />
+          </div>
+          <div class="faq__identity">
+            <p class="faq__name">Idowu Adeleke</p>
+            <p class="faq__role">Founder, Creative Director</p>
+          </div>
+        </div>
+        <LinkButton href="/contact" label="Get In Touch" />
+      </div>
+    </div>
+    <div class="faq__list">
+      <FaqList items={items} />
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq-sec { padding: 70px 0; }
+  .faq { display: grid; grid-template-columns: minmax(0, 469px) minmax(0, 592px); justify-content: space-between; column-gap: 80px; row-gap: 48px; }
+  .faq__head { grid-area: 1 / 1; display: grid; gap: 20px; align-content: start; }
+  .faq__title { text-transform: capitalize; text-wrap: pretty; }
+  .faq__foot { grid-area: 2 / 1; align-self: end; display: grid; gap: 40px; }
+  .faq__text { max-width: 340px; color: var(--color-text-secondary); line-height: 24px; letter-spacing: -0.03em; }
+  .faq__cta { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .faq__person { display: flex; align-items: center; gap: 12px; }
+  .faq__faces { position: relative; width: 100px; height: 52px; flex: none; }
+  .faq__arc { position: absolute; border-radius: 100px 0 0 100px; }
+  .faq__arc.is-one { background: #e2e3e6; width: 11px; height: 22px; top: 15px; left: 0; }
+  .faq__arc.is-two { background: #cdcfd3; width: 16px; height: 32px; top: 10px; left: 11px; }
+  .faq__arc.is-three { background: #b4b7bc; width: 21px; height: 42px; top: 5px; left: 27px; }
+  .faq__faces img { position: absolute; top: 0; left: 48px; width: 52px; height: 52px; border-radius: 50%; object-fit: cover; }
+  .faq__identity { display: grid; gap: 8px; }
+  .faq__name { font-family: var(--font-heading); font-size: 20px; line-height: 1; letter-spacing: -0.025em; }
+  .faq__role { color: var(--color-text-secondary); line-height: 1.2; letter-spacing: -0.03em; }
+  .faq__list { grid-area: 1 / 2 / 3 / 3; }
+  @media (min-width: 992px) {
+    .faq__cta { flex-wrap: nowrap; }
+    .faq__role { white-space: nowrap; }
+  }
+  @media (max-width: 991px) {
+    .faq { grid-template-columns: 1fr; }
+    .faq__head { max-width: 560px; }
+    .faq__list { grid-area: 2 / 1; }
+    .faq__foot { grid-area: 3 / 1; }
+  }
+</style>

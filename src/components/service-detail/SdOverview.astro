@@ -1,0 +1,120 @@
+---
+import LinkButton from '@/components/ui/LinkButton.astro';
+import { services } from '@/data/services';
+import { includes, deliverableIcons } from '@/data/serviceDetails';
+interface Props {
+  slug: string;
+  title: string;
+  paragraphs: string[];
+  images: { src: string; alt: string }[];
+}
+const { slug, title, paragraphs, images } = Astro.props;
+---
+
+<section class="sdo">
+  <div class="container sdo__grid">
+    <article class="sdo__main">
+      <div class="sdo__head" data-reveal>
+        <p class="section-label">[ Overview ]</p>
+        <h2 class="h2 sdo__title">{title}</h2>
+      </div>
+      <div class="sdo__copy" data-reveal>
+        {paragraphs.map((p) => <p>{p}</p>)}
+      </div>
+      <div class="sdo__images" data-reveal-group>
+        {
+          images.map((im) => (
+            <div class="sdo__img zoom-card">
+              <img src={im.src} alt={im.alt} width="354" height="301" loading="lazy" />
+            </div>
+          ))
+        }
+      </div>
+      <div class="sdo__includes" data-reveal>
+        <h3 class="sdo__inc-title">What every project includes</h3>
+        <ul class="sdo__inc-list">
+          {includes.map((t) => <li>{t}</li>)}
+        </ul>
+      </div>
+    </article>
+
+    <aside class="sdo__side">
+      <div class="sdo__card" data-reveal>
+        <p class="section-label">[ All Services ]</p>
+        <nav class="sdo__nav" aria-label="All services">
+          {
+            services.map((s, i) => (
+              <a href={`/services/${s.slug}`} class:list={['sdo__link', { 'is-current': s.slug === slug }]} aria-current={s.slug === slug ? 'page' : undefined}>
+                <span class="sdo__link-icon" style={`background:${deliverableIcons[i].tint}`}>
+                  <img src={`/images/services/side-icon-${i + 1}.png`} alt="" width="28" height="28" />
+                </span>
+                <span class="sdo__link-name">{s.name}</span>
+                <img class="sdo__link-arrow" src="/icons/arrow-12.svg" alt="" width="12" height="12" />
+              </a>
+            ))
+          }
+        </nav>
+      </div>
+      <div class="sdo__cta" data-reveal>
+        <div class="sdo__cta-img"><img src="/images/services/side-cta.png" alt="Noble Deshines creative lead" width="159" height="160" loading="lazy" /></div>
+        <div class="sdo__cta-body">
+          <div>
+            <h3 class="sdo__cta-title">Start A Project</h3>
+            <p class="sdo__cta-text">Talk to our creative team today.</p>
+          </div>
+          <LinkButton href="/contact" label="Get In Touch" tone="light" />
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<style>
+  .sdo { padding: 70px 0; }
+  .sdo__grid { display: grid; grid-template-columns: minmax(0, 720px) minmax(0, 360px); justify-content: space-between; gap: 40px 80px; align-items: start; }
+  .sdo__main { display: grid; gap: 40px; }
+  .sdo__head { display: grid; gap: 20px; }
+  .sdo__title { text-transform: capitalize; text-wrap: balance; }
+  .sdo__copy { display: grid; gap: 10px; }
+  .sdo__copy p { font-size: 18px; line-height: 1.7; letter-spacing: -0.01em; color: var(--color-text-secondary); }
+  .sdo__images { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .sdo__img { height: 301px; border-radius: 20px; overflow: hidden; background: var(--color-bg-subtle); }
+  .sdo__img img { width: 100%; height: 100%; object-fit: cover; }
+  .sdo__includes { padding-top: 32px; border-top: 1px solid #ddd; display: grid; gap: 24px; }
+  .sdo__inc-title { font-family: var(--font-heading); font-weight: 400; font-size: 24px; line-height: 1.2; letter-spacing: -0.04em; }
+  .sdo__inc-list { display: grid; grid-template-columns: repeat(2, minmax(0, 260px)); gap: 20px 12px; }
+  .sdo__inc-list li { display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 1; text-transform: uppercase; }
+  .sdo__inc-list li::before { content: ''; width: 6px; height: 6px; border-radius: 2px; background: var(--color-bg-brand); flex: none; }
+
+  .sdo__side { position: sticky; top: 100px; display: grid; gap: 12px; }
+  .sdo__card { padding: 24px 16px 16px; border-radius: 20px; background: var(--color-bg-surface); display: grid; gap: 16px; }
+  .sdo__card .section-label { padding-left: 8px; }
+  .sdo__link {
+    height: 60px; padding: 8px 14px 8px 8px; border-radius: 16px; display: flex; align-items: center; gap: 14px;
+    font-weight: 500; line-height: 1.1; transition: background-color var(--dur) var(--ease);
+  }
+  .sdo__link:hover, .sdo__link.is-current { background: var(--color-bg-page); }
+  .sdo__link-icon { width: 44px; height: 44px; border-radius: 10px; display: grid; place-items: center; flex: none; }
+  .sdo__link-icon img { width: 28px; height: 28px; object-fit: contain; }
+  .sdo__link-name { flex: 1; }
+  .sdo__link-arrow { opacity: 0; transform: translate(-4px, 4px); transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease); }
+  .sdo__link:hover .sdo__link-arrow, .sdo__link.is-current .sdo__link-arrow { opacity: 1; transform: none; }
+  .sdo__cta { padding: 6px; border-radius: 16px; background: var(--neutral-900); color: #fff; display: grid; grid-template-columns: 159px minmax(0, 1fr); gap: 20px; align-items: center; }
+  .sdo__cta-img { height: 160px; border-radius: 10px; overflow: hidden; background: var(--color-bg-subtle); }
+  .sdo__cta-img img { width: 100%; height: 100%; object-fit: cover; }
+  .sdo__cta-body { display: grid; gap: 40px; padding-right: 8px; justify-items: start; }
+  .sdo__cta-title { font-weight: 500; font-size: 18px; line-height: 1; letter-spacing: -0.03em; }
+  .sdo__cta-text { margin-top: 8px; color: #f1f3f8; line-height: 1.2; letter-spacing: -0.03em; }
+
+  @media (max-width: 991px) {
+    .sdo__grid { grid-template-columns: 1fr; }
+    .sdo__side { position: static; grid-template-columns: 1fr 1fr; align-items: start; }
+  }
+  @media (max-width: 767px) {
+    .sdo__copy p { font-size: 16px; }
+    .sdo__images { grid-template-columns: 1fr; }
+    .sdo__img { height: 240px; }
+    .sdo__inc-list { grid-template-columns: 1fr 1fr; }
+    .sdo__side { grid-template-columns: 1fr; }
+  }
+</style>

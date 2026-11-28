@@ -1,0 +1,67 @@
+---
+const values = [
+  { title: 'Creative Thinking', text: 'We sketch three honest routes before we fall for any single one.', icon: '/images/about/value-1.png' },
+  { title: 'User Focused', text: 'We test with real customers early and often, so nothing ships on a hunch alone.', icon: '/images/about/value-2.png' },
+  { title: 'Quality First', text: 'Every file is checked twice, named properly and ready for your team to use.', icon: '/images/about/value-3.png' },
+  { title: 'Purposeful Design', text: 'Each design choice traces back to a goal we agreed with you at kickoff.', icon: '/images/about/value-4.png' },
+];
+---
+
+<section class="values">
+  <div class="container values__grid">
+    <div class="values__aside">
+      <div class="values__media" data-reveal>
+        <img src="/images/about/values.png" alt="Two colleagues walking and talking in a sunlit hallway" width="568" height="561" loading="lazy" />
+      </div>
+    </div>
+    <div class="values__content">
+      <div class="values__head" data-reveal>
+        <p class="section-label is-inverse">[ Our Values ]</p>
+        <h2 class="h2">Four habits behind every brief</h2>
+        <p class="values__text">The way we work, whether it is a single logo refresh or a full rebrand with a new website.</p>
+      </div>
+      <div class="values__list">
+        {
+          values.map((v) => (
+            <div class="value" data-reveal>
+              <img src={v.icon} alt="" width="48" height="48" />
+              <div class="value__copy">
+                <h3 class="value__title">{v.title}</h3>
+                <p class="value__text">{v.text}</p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .values { padding: 140px 0; background: var(--neutral-900); color: #fff; }
+  .values__grid { display: grid; grid-template-columns: minmax(0, 568px) minmax(0, 470px); justify-content: space-between; align-items: start; gap: 64px; }
+  .values__aside { position: sticky; top: 100px; }
+  .values__media { height: 561px; border-radius: 24px; overflow: hidden; background: var(--neutral-800); }
+  .values__media img { width: 100%; height: 100%; object-fit: cover; object-position: 42% 50%; }
+  .values__head { display: grid; gap: 16px; }
+  .values__head .h2 { margin-top: 4px; text-transform: capitalize; }
+  .values__text { color: #ccc; line-height: 24px; letter-spacing: -0.01em; }
+  .values__list { margin-top: 60px; display: grid; gap: 24px; }
+  .value { min-height: 293px; padding: 32px; border-radius: 20px; background: var(--neutral-800); display: flex; flex-direction: column; justify-content: space-between; gap: 40px; }
+  .value img { width: 48px; height: 48px; }
+  .value__copy { display: grid; gap: 12px; max-width: 405px; }
+  .value__title { font-family: var(--font-heading); font-weight: 400; font-size: 20px; line-height: 1; letter-spacing: -0.01em; text-transform: capitalize; }
+  .value__text { color: #ccc; line-height: 24px; letter-spacing: -0.005em; }
+  @media (max-width: 991px) {
+    .values { padding: 100px 0; }
+    .values__grid { grid-template-columns: 1fr; }
+    .values__aside { position: static; }
+    .values__media { height: 460px; }
+    .values__list { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 767px) {
+    .values__media { height: 360px; }
+    .values__list { grid-template-columns: 1fr; margin-top: 40px; }
+    .value { min-height: 220px; padding: 24px; }
+  }
+</style>

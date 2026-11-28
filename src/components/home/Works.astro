@@ -1,0 +1,96 @@
+---
+import LinkButton from '@/components/ui/LinkButton.astro';
+import { homeWorks } from '@/data/projects';
+---
+
+<section class="works-sec">
+  <div class="container works">
+    <div class="works__side">
+      <div class="works__head">
+        <div class="works__titles" data-reveal>
+          <p class="section-label">[ Featured Works ]</p>
+          <h2 class="works__title">Works</h2>
+        </div>
+        <div class="works__steps" data-works-steps aria-hidden="true">
+          {homeWorks.map(() => <span />)}
+        </div>
+      </div>
+      <LinkButton href="/projects" label="View All Work" />
+    </div>
+
+    <div class="works__track" data-works>
+      {
+        homeWorks.map((p) => (
+          <a href={p.detail ? `/projects/${p.slug}` : '/projects'} class="work zoom-card">
+            <span class="zoom-img work__media">
+              <img src={p.cover} alt={`${p.name} website`} width="765" height="520" loading="lazy" />
+            </span>
+            <span class="work__info">
+              <span class="work__name">{p.name}</span>
+              <span class="work__meta">
+                <span class="work__meta-item">
+                  <span class="work__label">Published Date</span>
+                  <span class="work__value">{p.year}</span>
+                </span>
+                <span class="work__meta-item">
+                  <span class="work__label">Industry</span>
+                  <span class="work__value">{p.industry}</span>
+                </span>
+                <span class="work__meta-item">
+                  <span class="work__label">Services</span>
+                  <span class="work__value">{p.tags[0] === 'Website' ? 'Web Design' : p.tags[0]}</span>
+                </span>
+              </span>
+            </span>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .works-sec { padding: 70px 0; }
+  .works { display: grid; grid-template-columns: 274px minmax(0, 765px); justify-content: space-between; align-items: start; column-gap: 80px; }
+  .works__side { position: sticky; top: 100px; height: 520px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; }
+  .works__head { display: grid; gap: 60px; }
+  .works__titles { display: grid; gap: 20px; }
+  .works__title { font-family: var(--font-heading); font-weight: 400; font-size: 80px; line-height: 0.9; letter-spacing: -0.066em; text-transform: uppercase; }
+  .works__steps { display: flex; gap: 4px; }
+  .works__steps span {
+    width: 48px; height: 6px; border-radius: 2px; background: var(--neutral-800); opacity: 0.3;
+    transition: width 0.7s var(--ease), opacity 0.7s var(--ease);
+  }
+  .works__steps span:global(.is-active) { width: 113px; opacity: 1; }
+
+  .works__track { display: grid; gap: 20px; }
+  .work { position: relative; display: block; height: 520px; border-radius: 24px; overflow: hidden; background: var(--color-bg-subtle); }
+  .work__media { position: absolute; inset: 0; }
+  .work__media img { width: 100%; height: 100%; object-fit: cover; }
+  .work__info {
+    position: absolute; left: 8px; right: 8px; bottom: 8px; min-height: 92px; padding: 20px 24px; border-radius: 20px;
+    background: var(--color-bg-surface); display: flex; justify-content: space-between; align-items: center; gap: 24px;
+  }
+  .work__name { min-width: 0; max-width: 199px; font-family: var(--font-heading); font-size: 20px; line-height: 1.1; letter-spacing: -0.01em; text-transform: capitalize; text-wrap: balance; }
+  .work__meta { display: grid; grid-template-columns: auto auto auto; column-gap: 40px; flex: none; }
+  .work__meta-item { display: grid; gap: 10px; min-width: 0; }
+  .work__label { font-size: 14px; font-weight: 500; line-height: 1; color: var(--color-text-secondary); }
+  .work__value { line-height: 17.92px; letter-spacing: -0.005em; white-space: nowrap; }
+
+  @media (max-width: 991px) {
+    .works { grid-template-columns: 1fr; row-gap: 64px; }
+    .works__side { position: static; height: auto; flex-direction: row; align-items: flex-end; gap: 24px; width: 100%; }
+    .works__head { gap: 0; }
+    .works__steps { display: none; }
+    .works__track { gap: 24px; }
+    .zoom-card:hover .zoom-img img { transform: none; }
+  }
+  @media (max-width: 767px) {
+    .works__side { flex-direction: column; align-items: flex-start; }
+    .works__title { font-size: 56px; }
+    .work { height: 420px; }
+    .work__meta { column-gap: 24px; }
+    .work__meta-item:first-child { display: none; }
+    .work__info { flex-direction: column; align-items: flex-start; gap: 14px; }
+  }
+</style>

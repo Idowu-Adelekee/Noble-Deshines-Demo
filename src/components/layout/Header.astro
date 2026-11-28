@@ -1,0 +1,160 @@
+---
+import { site } from '@/config/site';
+import { mainNav } from '@/config/navigation';
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href.split('#')[0]) && !href.includes('#'));
+---
+
+<header class="site-header">
+  <div class="container site-header__bar">
+    <p class="site-header__tagline" data-intro="fade">
+      <span>{site.tagline[0]}</span>
+      <span>{site.tagline[1]}</span>
+    </p>
+    <div class="site-header__spacer" aria-hidden="true"></div>
+    <ul class="socials" aria-label="Social links" data-intro="fade">
+      {
+        site.socials.map((s) => (
+          <li>
+            <a href={s.href} target="_blank" rel="noopener" aria-label={s.label}>
+              <img src={s.icon} alt="" width="16" height="16" />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</header>
+
+<nav class="nav-pill" data-nav aria-label="Main">
+  <div class="nav-pill__bar">
+    <a href="/" class="nav-logo" aria-label="Noble Deshines home">
+      <img src="/icons/logo-mark.png" alt="" width="30" height="30" />
+      <span class="nav-logo__word">
+        <span>Noble</span>
+        <span class="nav-logo__accent">Deshine<span class="nav-logo__s">s</span></span>
+      </span>
+    </a>
+    <div class="nav-pill__actions">
+      <a class="nav-cta" href={site.bookCall} target="_blank" rel="noopener">Book A Call</a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="nav-panel" aria-label="Open menu">
+        <span class="nav-toggle__line is-top"></span>
+        <span class="nav-toggle__line is-middle"></span>
+        <span class="nav-toggle__line is-bottom"></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav-panel" id="nav-panel">
+    <div class="nav-panel__clip">
+      <div class="nav-panel__inner">
+        <ul class="nav-links">
+          {
+            mainNav.map((l) => (
+              <li>
+                <a href={l.href} class:list={['nav-link', { 'is-current': isCurrent(l.href) }]} data-hover>
+                  <span>{l.label}</span>
+                  <span class:list={['nav-link__dot', { 'is-current': isCurrent(l.href) }]} data-hover-item />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <div class="nav-panel__foot">
+          <span>Start a project</span>
+          <a href={`mailto:${site.email}`} class="nav-panel__mail">{site.email}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<style>
+  .site-header { position: relative; z-index: 5; }
+  .site-header__bar {
+    display: grid;
+    grid-template-columns: 1fr 344px 1fr;
+    gap: 24px;
+    align-items: center;
+    padding-block: 16px;
+    min-height: 78px;
+  }
+  .site-header__tagline { display: grid; gap: 4px; font-size: 16px; line-height: 17.92px; color: var(--color-text-primary); }
+  .socials { justify-self: end; display: flex; gap: 2px; align-items: center; }
+  .socials a {
+    width: 36px; height: 36px; border-radius: var(--radius-full); background: var(--color-bg-surface);
+    display: grid; place-items: center;
+    transition: background-color var(--dur) var(--ease), transform var(--dur) var(--ease);
+  }
+  .socials a:hover { background: var(--color-bg-subtle); transform: translateY(-2px); }
+
+  /* ---- Floating nav pill ---- */
+  .nav-pill {
+    position: fixed; z-index: 100; top: 16px; left: 50%; transform: translateX(-50%);
+    width: min(344px, calc(100% - 32px));
+    border-radius: 20.625px;
+    background: color-mix(in srgb, var(--magenta-500) 10%, rgba(255, 255, 255, 0.82));
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    box-shadow: 0 10px 40px rgba(5, 0, 32, 0);
+    transition: box-shadow var(--dur) var(--ease), background-color var(--dur) var(--ease);
+  }
+  .nav-pill:global(.is-scrolled), .nav-pill:global(.is-open) { box-shadow: 0 10px 40px rgba(5, 0, 32, 0.18); }
+  .nav-pill:global(.is-open) { background: color-mix(in srgb, var(--magenta-500) 6%, #fff); }
+  .nav-pill__bar { height: 44px; display: flex; align-items: center; justify-content: space-between; padding: 0 4px 0 6px; }
+  .nav-logo { display: flex; align-items: center; gap: 6px; }
+  .nav-logo img { width: 30px; height: 30px; border-radius: 50%; }
+  .nav-logo__word { display: grid; font-weight: 700; font-size: 14.9px; line-height: 0.86; letter-spacing: -0.01em; }
+  .nav-logo__accent { color: var(--magenta-500); }
+  .nav-logo__s { color: var(--orange-500); }
+  .nav-pill__actions { display: flex; align-items: center; gap: 4px; }
+  .nav-cta {
+    height: 34px; display: inline-flex; align-items: center; padding-inline: 17px; border-radius: var(--radius-full);
+    background: var(--color-action-primary); color: var(--color-text-on-brand);
+    font-weight: 500; font-size: 15px; letter-spacing: -0.02em;
+    transition: background-color var(--dur) var(--ease);
+  }
+  .nav-cta:hover { background: var(--color-action-primary-hover); }
+  .nav-toggle { position: relative; width: 34px; height: 34px; border-radius: var(--radius-full); background: var(--color-bg-surface); }
+  .nav-toggle__line {
+    position: absolute; right: 8.5px; height: 1.8px; border-radius: 2px; background: var(--color-text-primary);
+    transition: transform var(--dur) var(--ease), width var(--dur) var(--ease), top var(--dur) var(--ease), opacity var(--dur) var(--ease);
+  }
+  .nav-toggle__line.is-top { width: 12px; top: 11px; }
+  .nav-toggle__line.is-middle { width: 17px; top: 16px; }
+  .nav-toggle__line.is-bottom { width: 8.5px; top: 20.5px; }
+  .nav-pill:global(.is-open) .is-top { width: 16px; top: 16px; transform: translateX(-1px) rotate(45deg); }
+  .nav-pill:global(.is-open) .is-middle { opacity: 0; }
+  .nav-pill:global(.is-open) .is-bottom { width: 16px; top: 16px; transform: translateX(-1px) rotate(-45deg); }
+
+  .nav-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.6s var(--ease); }
+  .nav-pill:global(.is-open) .nav-panel { grid-template-rows: 1fr; }
+  .nav-panel__clip { min-height: 0; overflow: hidden; }
+  .nav-panel__inner { padding: 12px 20px 20px; display: grid; gap: 16px; max-height: calc(100svh - 96px); overflow-y: auto; }
+  .nav-links { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; row-gap: 2px; }
+  .nav-link {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-block: 8px;
+    font-weight: 500; font-size: 16px; color: var(--color-text-secondary); transition: color var(--dur) var(--ease);
+  }
+  .nav-link:hover, .nav-link.is-current { color: var(--color-text-primary); }
+  .nav-link__dot {
+    width: 6px; height: 6px; border-radius: 50%; background: var(--color-bg-brand); opacity: 0; transform: scale(0.4);
+    transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
+  }
+  .nav-link__dot.is-current, .nav-link__dot:global(.is-hover) { opacity: 1; transform: scale(1); }
+  .nav-panel__foot {
+    padding-top: 12px; border-top: 1px solid var(--color-border-default);
+    display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    font-size: 14px; color: var(--color-text-tertiary);
+  }
+  .nav-panel__mail { color: var(--color-text-primary); }
+
+  @media (max-width: 991px) {
+    .site-header__bar { grid-template-columns: 1fr auto; }
+    .site-header__spacer { display: none; }
+    .site-header__bar { padding-top: 76px; }
+  }
+  @media (max-width: 767px) {
+    .site-header__bar { grid-template-columns: 1fr; padding-top: 72px; }
+    .socials { display: none; }
+    .site-header__tagline { display: none; }
+  }
+</style>

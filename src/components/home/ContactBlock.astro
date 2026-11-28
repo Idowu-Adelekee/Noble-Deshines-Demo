@@ -1,0 +1,55 @@
+---
+import { site } from '@/config/site';
+import HireForm from '@/components/forms/HireForm.astro';
+---
+
+<section class="cb">
+  <img class="cb__texture" src="/images/home/contact-texture.png" alt="" width="1440" height="900" loading="lazy" />
+  <img class="cb__glow" src="/images/home/contact-glow.png" alt="" width="1636" height="1636" loading="lazy" />
+  <div class="container cb__inner">
+    <div class="cb__side" data-reveal>
+      <div class="cb__head">
+        <p class="section-label is-inverse">[ Get In Touch ]</p>
+        <h2 class="cb__title">Let’s talk!</h2>
+      </div>
+      <ul class="cb__info">
+        <li>
+          <span class="cb__icon"><img src="/icons/mail.png" alt="" width="24" height="17" /></span>
+          <span class="cb__lines"><span class="cb__label">E-mail Address</span><a href={`mailto:${site.email}`}>{site.email}</a></span>
+        </li>
+        <li>
+          <span class="cb__icon"><img src="/icons/phone.png" alt="" width="24" height="24" /></span>
+          <span class="cb__lines"><span class="cb__label">Call Us Directly</span><a href={site.phoneHref}>{site.phone}</a></span>
+        </li>
+      </ul>
+    </div>
+    <div data-reveal><HireForm promise="short" /></div>
+  </div>
+</section>
+
+<style>
+  .cb { position: relative; overflow: hidden; background: var(--neutral-900); color: #fff; padding: 140px 0; }
+  .cb__texture { position: absolute; left: -6%; top: -49px; width: 112%; height: calc(100% + 98px); object-fit: cover; filter: blur(31px); }
+  .cb__glow { position: absolute; left: -98px; top: -411px; width: 1636px; max-width: none; height: 1636px; }
+  .cb__inner { position: relative; display: grid; grid-template-columns: minmax(0, 371px) minmax(0, 493px); justify-content: space-between; align-items: end; gap: 48px; }
+  .cb__side { min-height: 534px; display: flex; flex-direction: column; justify-content: space-between; gap: 48px; }
+  .cb__head { display: grid; gap: 20px; }
+  .cb__title { font-family: var(--font-heading); font-weight: 600; font-size: clamp(64px, 7vw, 100px); line-height: 1; letter-spacing: -0.06em; text-transform: capitalize; white-space: nowrap; }
+  .cb__info { display: grid; gap: 32px; }
+  .cb__info li { display: flex; align-items: center; gap: 12px; }
+  .cb__icon { width: 52px; height: 52px; border-radius: 50%; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.05); display: grid; place-items: center; flex: none; }
+  .cb__lines { display: grid; gap: 10px; }
+  .cb__label { color: #e2e3e6; line-height: 1; letter-spacing: -0.03em; }
+  .cb__lines a { font-weight: 500; font-size: 18px; line-height: 1; letter-spacing: -0.03em; transition: opacity var(--dur) var(--ease); }
+  .cb__lines a:hover { opacity: 0.7; }
+  @media (max-width: 991px) {
+    .cb { padding: 100px 0; }
+    .cb__inner { grid-template-columns: 1fr; }
+    .cb__side { min-height: 0; }
+    .cb__info { order: 1; grid-template-columns: repeat(2, max-content); column-gap: 48px; }
+  }
+  @media (max-width: 767px) {
+    .cb { padding: 80px 0; }
+    .cb__info { grid-template-columns: 1fr; }
+  }
+</style>

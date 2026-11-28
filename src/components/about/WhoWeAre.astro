@@ -1,0 +1,109 @@
+---
+import LinkButton from '@/components/ui/LinkButton.astro';
+const stats = [
+  { label: 'Client Satisfaction Rate', count: 100, suffix: '%' },
+  { label: 'Years Experience', count: 8, suffix: '+ Years' },
+  { label: 'Projects Shipped', count: 14, suffix: '+' },
+];
+---
+
+<section class="who" id="team">
+  <div class="container who__grid">
+    <div class="who__copy">
+      <div class="who__top" data-reveal>
+        <p class="section-label">[ Who We Are ]</p>
+        <h2 class="h2 who__title">Staying small on purpose</h2>
+        <p class="who__text">We stay small so the people you meet on the first call are the same ones doing the work, start to finish.</p>
+        <div class="who__btn"><LinkButton href="/#about" label="Our Story" /></div>
+      </div>
+      <div class="who__rating">
+        <div class="who__faces" aria-hidden="true">
+          <span style="--bg: var(--magenta-100)"><img src="/images/avatars/avatar-1.png" alt="" width="50" height="50" /></span>
+          <span style="--bg: #e4e6f0"><img src="/images/avatars/avatar-2.png" alt="" width="50" height="50" /></span>
+          <span style="--bg: #efedf3"><img src="/images/avatars/avatar-3.png" alt="" width="50" height="50" /></span>
+          <span class="is-dark" style="--bg: var(--neutral-900)"><img src="/icons/plus-white.png" alt="" width="20" height="20" /></span>
+        </div>
+        <div class="who__score">
+          <p class="who__stars">
+            <span class="who__star-row" role="img" aria-label="Rated 5 out of 5">
+              {[0, 1, 2, 3].map(() => <img src="/icons/star.png" alt="" width="16" height="16" />)}
+              <img src="/icons/star-half.png" alt="" width="16" height="16" />
+            </span>
+            <span class="who__score-value">5.0/5</span>
+          </p>
+          <p class="who__score-label">Based on client reviews</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="who__media" data-reveal>
+      <img src="/images/about/rider.png" alt="Rider in a white helmet on a red motorbike at sunset" width="418" height="588" loading="lazy" />
+    </div>
+
+    <div class="who__side">
+      <ul class="who__stats">
+        {
+          stats.map((s) => (
+            <li>
+              <span class="who__stat-label">{s.label}</span>
+              <span class="who__stat-value" data-count={s.count} data-suffix={s.suffix}>{s.count}{s.suffix}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <a href="/about#team" class="who__team zoom-card">
+        <span class="who__team-title">Our Team Members</span>
+        <span class="zoom-img who__team-img"><img src="/images/team/team-strip.jpg" alt="Idowu Adeleke, Ruth Akpabio and Levi Otis" width="337" height="285" loading="lazy" /></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .who { padding: 100px 0 140px; }
+  .who__grid { display: grid; grid-template-columns: 330fr 418fr 348fr; column-gap: 32px; align-items: end; }
+  .who__copy { min-height: 588px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; }
+  .who__top { display: grid; gap: 14px; justify-items: start; }
+  .who__top .section-label { margin-bottom: 6px; }
+  .who__title { text-transform: capitalize; }
+  .who__text { color: var(--color-text-secondary); line-height: 24px; letter-spacing: -0.01em; }
+  .who__btn { padding-top: 24px; }
+  .who__rating { display: flex; align-items: center; gap: 16px; }
+  .who__faces { display: flex; }
+  .who__faces span { width: 52px; height: 52px; border-radius: 26px; border: 2px solid #fff; background: var(--bg); overflow: hidden; display: grid; place-items: center; margin-left: -24px; }
+  .who__faces span:first-child { margin-left: 0; }
+  .who__faces span.is-dark { border-color: var(--neutral-900); }
+  .who__faces img { width: 50px; height: 50px; object-fit: cover; }
+  .who__faces .is-dark img { width: 20px; height: 20px; }
+  .who__score { display: grid; gap: 10px; }
+  .who__stars { display: flex; align-items: center; gap: 6px; }
+  .who__star-row { display: flex; gap: 2px; }
+  .who__score-value { font-family: var(--font-heading); font-size: 20px; line-height: 1; letter-spacing: -0.1em; }
+  .who__score-label { color: var(--color-text-secondary); line-height: 1; letter-spacing: -0.005em; }
+  .who__media { height: 588px; border-radius: 24px; overflow: hidden; background: var(--color-bg-subtle); }
+  .who__media img { width: 100%; height: 100%; object-fit: cover; }
+  .who__side { display: grid; gap: 40px; }
+  .who__stats { display: grid; gap: 20px; }
+  .who__stats li { display: flex; justify-content: space-between; align-items: center; padding-bottom: 20px; border-bottom: 1px solid rgba(5, 0, 32, 0.1); }
+  .who__stat-label { color: var(--color-text-secondary); line-height: 1.2; letter-spacing: -0.025em; }
+  .who__stat-value { font-family: var(--font-heading); font-size: 20px; line-height: 1.2; letter-spacing: -0.05em; }
+  .who__team { position: relative; display: block; height: 361px; border-radius: 24px; overflow: hidden; background: var(--color-bg-surface); }
+  .who__team-title {
+    position: absolute; top: 24px; left: 50%; transform: translateX(-50%); z-index: 1; white-space: nowrap;
+    font-family: var(--font-heading); font-size: 20px; line-height: 1.2; letter-spacing: -0.05em; text-decoration: underline; text-underline-offset: 4px;
+  }
+  .who__team-img { position: absolute; left: 5px; right: 5px; top: 92px; height: 285px; }
+  .who__team-img img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+
+  @media (max-width: 991px) {
+    .who { padding: 80px 0 100px; }
+    .who__grid { grid-template-columns: 1fr 1fr; row-gap: 40px; }
+    .who__copy { grid-column: 1 / -1; min-height: 0; flex-direction: row; align-items: flex-end; flex-wrap: wrap; }
+    .who__media { height: 520px; }
+  }
+  @media (max-width: 767px) {
+    .who__grid { grid-template-columns: 1fr; }
+    .who__copy { flex-direction: column; align-items: flex-start; }
+    .who__media { height: 440px; }
+  }
+</style>

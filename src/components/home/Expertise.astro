@@ -1,0 +1,119 @@
+---
+import { services } from '@/data/services';
+---
+
+<section class="expertise">
+  <div class="container">
+    <div class="split" data-reveal>
+      <div class="split__head">
+        <p class="section-label">[ What We Do ]</p>
+        <h2 class="h2">Our Expertise.</h2>
+      </div>
+      <div class="split__aside">
+        <p class="split__text">One team, four crafts, so your brand looks and sounds like itself everywhere.</p>
+        <a href="/services" class="split__more">View More <img class="arrow-nudge" src="/icons/arrow-12.svg" alt="" width="12" height="12" /></a>
+      </div>
+    </div>
+
+    <div class="services" data-reveal-group>
+      {
+        services.map((s) => (
+          <a href={`/services/${s.slug}`} class="service" style={`--tint: ${s.tint}`}>
+            <span class="service__number">{s.number}</span>
+            <div class="service__card">
+              <div class="service__icon">
+                <span class="service__tone" />
+                <img src={s.icon} alt="" width="48" height="49" />
+              </div>
+              <div class="service__title">
+                <h3 class="service__name">{s.name}</h3>
+                <p class="service__text">{s.short}</p>
+              </div>
+              <ul class="service__points">
+                {s.points.map((p) => (
+                  <li>
+                    <span class="service__dot" />
+                    {p}
+                  </li>
+                ))}
+              </ul>
+              <span class="service__more">
+                <span class="service__arrow">
+                  <span class="service__arrow-tone" />
+                  <img src="/icons/arrow-10.svg" alt="" width="10" height="10" />
+                </span>
+                <span class="service__more-label">See More</span>
+              </span>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .expertise { padding: 70px 0; }
+  .split { display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; margin-bottom: 60px; }
+  .split__head { display: grid; gap: 20px; }
+  .split__aside { width: 310px; display: grid; gap: 24px; justify-items: start; }
+  .split__text { color: var(--color-text-secondary); line-height: 24px; letter-spacing: -0.03em; }
+  .split__more { display: inline-flex; align-items: center; gap: 6px; padding-block: 6px; font-weight: 600; line-height: 1; }
+
+  .services { display: grid; gap: 16px; }
+  .service { display: grid; grid-template-columns: 60px minmax(0, 1fr); column-gap: 12px; align-items: start; }
+  .service__number {
+    width: 48px; height: 48px; justify-self: center; border-radius: 12px; background: var(--tint);
+    display: grid; place-items: center; font-weight: 500; font-size: 18px; line-height: 1;
+  }
+  .service__card {
+    min-height: 164px; padding: 16px 32px 16px 28px; border-radius: 24px; background: var(--color-bg-surface);
+    display: grid; grid-template-columns: 132px minmax(0, 406fr) minmax(206px, auto) 1fr auto; column-gap: 20px; align-items: center;
+  }
+  .service__icon { position: relative; width: 132px; height: 132px; border-radius: 16px; overflow: hidden; display: grid; place-items: center; }
+  .service__tone { position: absolute; inset: 0; background: var(--tint); opacity: 0.5; transition: opacity 0.7s var(--ease); }
+  .service__icon img { position: relative; z-index: 1; width: 48px; height: 49px; }
+  .service__title { display: grid; gap: 14px; max-width: 326px; }
+  .service__name { font-family: var(--font-heading); font-weight: 600; font-size: 22px; line-height: 1.1; letter-spacing: -0.01em; }
+  .service__text { color: var(--color-text-secondary); line-height: 24px; letter-spacing: -0.02em; }
+  .service__points { display: grid; gap: 16px; padding: 4px 0 4px 32px; border-left: 1px dashed var(--color-border-strong); }
+  .service__points li { display: flex; align-items: center; gap: 8px; color: var(--color-text-secondary); line-height: 1; letter-spacing: -0.03em; text-transform: capitalize; white-space: nowrap; }
+  .service__dot { width: 6px; height: 6px; border-radius: 2px; background: var(--magenta-200); flex: none; }
+  .service__more { grid-column: 5; display: inline-flex; align-items: center; gap: 12px; }
+  .service__arrow { position: relative; width: 44px; height: 44px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; }
+  .service__arrow-tone { position: absolute; inset: 0; background: var(--tint); opacity: 0.5; transition: opacity 0.7s var(--ease); }
+  .service__arrow img { position: relative; z-index: 1; transition: transform var(--dur) var(--ease); }
+  .service__more-label { text-transform: uppercase; line-height: 1; letter-spacing: -0.03em; white-space: nowrap; }
+  .service:hover .service__tone, .service:hover .service__arrow-tone { opacity: 1; }
+  .service:hover .service__arrow img { transform: translate(1px, -1px); }
+
+  @media (max-width: 1279px) {
+    .service__card { grid-template-columns: 112px minmax(0, 1fr) auto; grid-template-rows: auto auto; row-gap: 16px; padding: 16px 24px 16px 16px; }
+    .service__icon { width: 112px; height: 112px; grid-row: 1 / span 2; }
+    .service__title { align-self: end; }
+    .service__points { grid-area: 2 / 2; display: flex; flex-wrap: wrap; gap: 8px 24px; border: 0; padding: 0; }
+    .service__more { grid-area: 1 / 3 / span 2; }
+  }
+  @media (max-width: 991px) {
+    .split__aside { width: 300px; }
+    .services { grid-template-columns: 1fr 1fr; }
+    .service { display: block; position: relative; }
+    .service__number { position: absolute; top: 16px; right: 16px; z-index: 1; width: 40px; height: 40px; font-size: 16px; }
+    .service__card { height: 100%; grid-template-columns: 1fr auto; padding: 16px 16px 24px; row-gap: 24px; }
+    .service__icon { width: 64px; height: 64px; border-radius: 12px; grid-row: auto; }
+    .service__icon img { width: 36px; height: 37px; }
+    .service__title { grid-area: 2 / 1 / 3 / 3; gap: 12px; align-self: start; }
+    .service__name { font-size: 20px; }
+    .service__points { grid-area: 3 / 1; display: grid; gap: 12px; align-self: end; }
+    .service__points li { font-size: 14px; }
+    .service__more { grid-area: 3 / 2; place-self: end; }
+    .service__more-label { display: none; }
+  }
+  @media (max-width: 767px) {
+    .split { flex-direction: column; gap: 24px; margin-bottom: 40px; }
+    .split__aside { width: auto; max-width: 420px; }
+    .services { grid-template-columns: 1fr; }
+    .service { position: sticky; top: 96px; }
+    .service__card { box-shadow: var(--shadow-sm); }
+  }
+</style>

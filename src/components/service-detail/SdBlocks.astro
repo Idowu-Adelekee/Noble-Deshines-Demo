@@ -1,0 +1,177 @@
+---
+/** Deliverables, process stages, selected works and stats strip for a service detail page. */
+import { bySlug } from '@/data/projects';
+import { deliverableIcons, processSteps, stats, type ServiceDetail } from '@/data/serviceDetails';
+interface Props {
+  detail: ServiceDetail;
+}
+const { detail } = Astro.props;
+const works = detail.works.map((w) => ({ ...w, p: bySlug(w.slug)! }));
+---
+
+<section class="sdb">
+  <div class="container">
+    <div class="sdb__head" data-reveal>
+      <div class="sdb__titles">
+        <p class="section-label">[ What’s Included ]</p>
+        <h2 class="h2">Deliverables.</h2>
+      </div>
+      <p class="sdb__text">Six pieces, one system. Each one works on its own and even better together.</p>
+    </div>
+    <div class="sdb__grid is-3" data-reveal-group>
+      {
+        detail.deliverables.map((d, i) => (
+          <article class="sdb__card">
+            <div class="sdb__card-top">
+              <span class="sdb__icon" style={`background:${deliverableIcons[i].tint}`}>
+                <img src={deliverableIcons[i].icon} alt="" width="36" height="36" />
+              </span>
+              <span class="sdb__idx">({String(i + 1).padStart(2, '0')})</span>
+            </div>
+            <div class="sdb__card-copy">
+              <h3 class="sdb__card-title">{d.title}</h3>
+              <p class="sdb__card-text">{d.text}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<section class="sdb">
+  <div class="container">
+    <div class="sdb__head" data-reveal>
+      <div class="sdb__titles">
+        <p class="section-label">[ Working Process ]</p>
+        <h2 class="h2">How It Comes Together</h2>
+      </div>
+      <p class="sdb__text">Four clear stages, one team and a written plan you see before you pay anything.</p>
+    </div>
+    <div class="sdb__grid is-4" data-steps>
+      {
+        processSteps.map((s, i) => (
+          <article class="sdb__card" data-step>
+            <div class="sdb__card-top">
+              <span class="sdb__step">{String(i + 1).padStart(2, '0')}</span>
+              <span class="sdb__chip">{detail.weeks[i]}</span>
+            </div>
+            <div class="sdb__card-copy">
+              <h3 class="sdb__card-title">{s.title}</h3>
+              <p class="sdb__card-text">{s.text}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<section class="sdb">
+  <div class="container">
+    <div class="sdb__head" data-reveal>
+      <div class="sdb__titles">
+        <p class="section-label">[ Selected Works ]</p>
+        <h2 class="h2">Work In The Wild</h2>
+      </div>
+      <p class="sdb__text">Recent launches where this service did the heavy lifting, from first call to final file.</p>
+    </div>
+    <div class="sdb__works" data-reveal-group>
+      {
+        works.map(({ p, label }) => (
+          <a class="sdb__work zoom-card" href={p.detail ? `/projects/${p.slug}` : '/projects'}>
+            <div class="sdb__work-img">
+              <img src={p.cover} alt={`${p.name} website shown on a laptop`} width="379" height="379" loading="lazy" />
+            </div>
+            <div class="sdb__work-meta">
+              <div>
+                <h3 class="sdb__card-title">{p.name === 'FAB Treasure Foundation' ? 'FAB Treasure' : p.name}</h3>
+                <p class="sdb__year">{p.year}</p>
+              </div>
+              <span class="sdb__chip">{label}</span>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<section class="sdb">
+  <div class="container">
+    <div class="sdb__stats" data-reveal>
+      {
+        stats.map((s) => (
+          <div class="sdb__stat">
+            <p class="sdb__stat-value">
+              {'value' in s ? (
+                s.value
+              ) : (
+                <span data-count={s.count} data-suffix={s.suffix ?? ''} data-decimals={s.decimals ?? 0}>
+                  {s.count.toFixed(s.decimals ?? 0)}
+                  {s.suffix}
+                </span>
+              )}
+            </p>
+            <p class="sdb__stat-label">{s.label}</p>
+            <p class="sdb__stat-text">{s.text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .sdb { padding: 70px 0; }
+  .sdb__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; }
+  .sdb__titles { display: grid; gap: 20px; }
+  .sdb__text { max-width: 600px; color: var(--color-text-secondary); line-height: 24px; letter-spacing: -0.01em; text-align: right; }
+  .sdb__grid { margin-top: 60px; display: grid; gap: 12px; }
+  .sdb__grid.is-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sdb__grid.is-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .sdb__card {
+    min-height: 260px; padding: 28px; border-radius: 20px; background: var(--color-bg-surface);
+    display: flex; flex-direction: column; justify-content: space-between; gap: 32px;
+  }
+  .sdb__card-top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .sdb__icon { width: 60px; height: 60px; border-radius: 10px; display: grid; place-items: center; }
+  .sdb__icon img { width: 36px; height: 36px; object-fit: contain; }
+  .sdb__idx { font-weight: 500; font-size: 14px; color: var(--color-text-secondary); }
+  .sdb__card-copy { display: grid; gap: 10px; }
+  .sdb__card-title { font-family: var(--font-heading); font-weight: 600; font-size: 20px; line-height: 1.1; letter-spacing: -0.01em; }
+  .sdb__card-text { color: var(--color-text-secondary); line-height: 24px; letter-spacing: -0.01em; }
+  .sdb__step { font-family: var(--font-heading); font-size: 32px; line-height: 1; letter-spacing: -0.03em; color: var(--color-action-primary); }
+  .sdb__chip { padding: 8px 12px; border-radius: 10px; background: var(--color-bg-subtle); font-size: 14px; line-height: 1.1; white-space: nowrap; }
+
+  .sdb__works { margin-top: 60px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 12px; }
+  .sdb__work { display: grid; gap: 20px; }
+  .sdb__work-img { aspect-ratio: 1; border-radius: 24px; overflow: hidden; background: var(--color-bg-subtle); }
+  .sdb__work-img img { width: 100%; height: 100%; object-fit: cover; }
+  .sdb__work-meta { padding-inline: 8px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .sdb__year { margin-top: 10px; font-size: 14px; }
+
+  .sdb__stats { padding: 48px 0; border-radius: 24px; background: var(--color-bg-surface); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .sdb__stat { padding-inline: 32px; display: grid; gap: 10px; align-content: start; }
+  .sdb__stat + .sdb__stat { border-left: 1px solid rgba(5, 0, 32, 0.1); }
+  .sdb__stat-value { font-family: var(--font-heading); font-size: 48px; line-height: 0.8; letter-spacing: -0.08em; padding-bottom: 8px; }
+  .sdb__stat-label { font-weight: 500; line-height: 1.1; }
+  .sdb__stat-text { font-size: 14px; line-height: 1.5; color: var(--color-text-secondary); }
+
+  @media (max-width: 991px) {
+    .sdb__grid.is-3, .sdb__grid.is-4, .sdb__works { grid-template-columns: 1fr 1fr; }
+    .sdb__stats { grid-template-columns: 1fr 1fr; row-gap: 40px; }
+    .sdb__stat:nth-child(3) { border-left: 0; }
+  }
+  @media (max-width: 767px) {
+    .sdb { padding: 50px 0; }
+    .sdb__head { flex-direction: column; gap: 20px; }
+    .sdb__text { text-align: left; }
+    .sdb__grid, .sdb__works { margin-top: 40px; }
+    .sdb__grid.is-3, .sdb__grid.is-4, .sdb__works { grid-template-columns: 1fr; }
+    .sdb__card { min-height: 220px; padding: 24px; }
+    .sdb__stats { grid-template-columns: 1fr; padding: 32px 0; row-gap: 32px; }
+    .sdb__stat { padding-inline: 24px; }
+    .sdb__stat + .sdb__stat { border-left: 0; border-top: 1px solid rgba(5, 0, 32, 0.1); padding-top: 32px; }
+  }
+</style>

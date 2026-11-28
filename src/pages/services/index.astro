@@ -1,0 +1,26 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ServicesHero from '@/components/services/ServicesHero.astro';
+import ServicesList from '@/components/services/ServicesList.astro';
+import WhyChooseUs from '@/components/services/WhyChooseUs.astro';
+import ServicesProcess from '@/components/services/ServicesProcess.astro';
+import FaqSplit from '@/components/sections/FaqSplit.astro';
+import Testimonials from '@/components/home/Testimonials.astro';
+import HireUs from '@/components/sections/HireUs.astro';
+import { servicesFaqs } from '@/data/faqs';
+---
+
+<BaseLayout title="Services" description="Branding and identity, UI/UX and web development, creative content and marketing strategy from Noble Deshines in Abuja.">
+  <ServicesHero />
+  <ServicesList />
+  <WhyChooseUs />
+  <ServicesProcess />
+  <FaqSplit
+    label="[ Faq & Get Answer ]"
+    title="Questions we hear before every project"
+    text="Set up a short call and we’ll map out the first steps together."
+    items={servicesFaqs}
+  />
+  <Testimonials label="[ Client Stories ]" title="Results our partners measure after launch." only={['Dino Smith', 'Jason Fred', 'Yusuf Akorede']} quotes={false} />
+  <HireUs title="Hire Us!" text="Branding, web, content or marketing. Tell us what you need and we’ll scope it with you." />
+</BaseLayout>

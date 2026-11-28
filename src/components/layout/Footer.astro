@@ -1,0 +1,103 @@
+---
+import { site } from '@/config/site';
+import { mainNav, legalNav } from '@/config/navigation';
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container container-wide footer__top" data-reveal>
+    <div class="footer__col">
+      <p>© {year} {site.name}</p>
+      <p class="muted">All Rights Reserved</p>
+    </div>
+    <ul class="footer__socials" aria-label="Social links">
+      {
+        site.socials.map((s) => (
+          <li>
+            <a href={s.href} target="_blank" rel="noopener" aria-label={s.label} class:list={{ 'is-brand': s.label === 'X' }}>
+              <img src={'iconOnBrand' in s ? s.iconOnBrand : s.icon} alt="" width="16" height="16" />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="footer__col footer__col--end">
+      <p>Designed by {site.name}</p>
+      <p class="muted">Made in <span class="footer__strong">Abuja</span></p>
+    </div>
+    <ul class="footer__legal">
+      {legalNav.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+    </ul>
+  </div>
+
+  <nav class="footer__nav" aria-label="Footer">
+    <ul>
+      {mainNav.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+    </ul>
+  </nav>
+
+  <div class="footer__info" data-reveal>
+    <p class="section-label">[ Agency Info ]</p>
+    <a class="footer__mail" href={`mailto:${site.email}`}>{site.email}</a>
+    <a class="footer__phone" href={site.phoneHref}>{site.phone}</a>
+    <p class="footer__phone">(New Projects / Business)</p>
+  </div>
+
+  <p class="footer__word" aria-hidden="true">Noble</p>
+</footer>
+
+<style>
+  .footer { position: relative; padding-top: 140px; overflow: hidden; }
+  .footer__top {
+    display: grid; grid-template-columns: 1fr auto 1fr; gap: 24px; align-items: center;
+  }
+  .footer__col { display: grid; gap: 8px; line-height: 17.92px; }
+  .footer__col--end { justify-items: end; text-align: right; }
+  .footer__strong { color: var(--color-text-primary); font-weight: 500; }
+  .footer__socials { display: flex; gap: 0; padding: 4px; border: 1px solid var(--color-text-primary); border-radius: var(--radius-full); }
+  .footer__socials a {
+    width: 36px; height: 36px; border-radius: var(--radius-full); display: grid; place-items: center;
+    background: var(--color-bg-surface); border: 1px solid rgba(5, 0, 32, 0.08);
+    transition: background-color var(--dur) var(--ease), transform var(--dur) var(--ease);
+  }
+  .footer__socials a:hover { transform: translateY(-2px); }
+  .footer__socials a.is-brand { background: var(--color-bg-brand); border-color: transparent; }
+  .footer__legal { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 24px; }
+  .footer__legal a { display: block; padding-block: 8px; font-size: 14px; font-weight: 500; color: var(--color-text-secondary); transition: color var(--dur) var(--ease); }
+  .footer__legal a:hover { color: var(--color-text-primary); }
+
+  .footer__nav { margin-top: 50px; border-block: 1px solid var(--color-border-default); }
+  .footer__nav ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 48px; padding: 16px var(--gutter); }
+  .footer__nav a {
+    display: block; padding-block: 2px; font-weight: 500; text-transform: uppercase; color: var(--color-text-secondary);
+    transition: color var(--dur) var(--ease);
+  }
+  .footer__nav a:hover { color: var(--color-text-primary); }
+
+  .footer__info { margin-top: 90px; display: grid; justify-items: center; text-align: center; padding-inline: var(--gutter); }
+  .footer__mail {
+    margin-top: 12px; font-family: var(--font-heading); font-size: clamp(26px, 4.2vw, 44px); line-height: 1.1; letter-spacing: -0.045em;
+    word-break: break-word; transition: color var(--dur) var(--ease);
+  }
+  .footer__mail:hover { color: var(--color-text-link); }
+  .footer__phone { font-size: 16px; line-height: 1; letter-spacing: -0.02em; }
+  a.footer__phone { margin-top: 40px; margin-bottom: 8px; }
+
+  .footer__word {
+    margin-top: 40px; margin-bottom: -0.32em; text-align: center; text-transform: uppercase;
+    font-family: var(--font-heading); font-size: clamp(120px, 23.65vw, 340px); line-height: 0.82; letter-spacing: -0.088em;
+    background-image: linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, rgba(26, 26, 26, 0.4) 24%, rgba(52, 52, 52, 0.35) 48%, rgba(78, 78, 78, 0.3) 71%, rgba(102, 102, 102, 0.1) 95%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    padding-right: 0.09em; user-select: none;
+  }
+
+  @media (max-width: 767px) {
+    .footer { padding-top: 96px; }
+    .footer__top { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+    .footer__col, .footer__col--end { justify-items: center; text-align: center; }
+    .footer__socials { order: -1; }
+    .footer__nav ul { gap: 8px 24px; }
+    .footer__info { margin-top: 64px; }
+    .footer__word { font-size: 30vw; margin-bottom: -0.28em; }
+  }
+</style>

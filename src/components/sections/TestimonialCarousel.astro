@@ -1,0 +1,120 @@
+---
+/** Peeking testimonial carousel (About / Services): photo card + quote card, round arrows top right. */
+import { testimonials } from '@/data/testimonials';
+interface Props {
+  label?: string;
+  title: string;
+}
+const { label = '[ Client’s Feedback ]', title } = Astro.props;
+---
+
+<section class="tc-sec" id="testimonials">
+  <div class="container">
+    <div class="tc__head" data-reveal>
+      <div class="tc__titles">
+        <p class="section-label">{label}</p>
+        <h2 class="h2 tc__title">{title}</h2>
+      </div>
+    </div>
+    <div class="tc" data-slider>
+      <div class="tc__arrows">
+        <button type="button" class="tc__arrow" data-slider-prev aria-label="Previous testimonial">
+          <img src="/icons/arrow-14-dark.svg" alt="" width="14" height="14" style="transform: rotate(-135deg)" />
+        </button>
+        <button type="button" class="tc__arrow is-brand" data-slider-next aria-label="Next testimonial">
+          <img src="/icons/arrow-14-light.svg" alt="" width="14" height="14" style="transform: rotate(45deg)" />
+        </button>
+      </div>
+      <div class="tc__viewport">
+        <div class="tc__track" data-slider-track data-slider-gap="20">
+          {
+            testimonials.map((x) => (
+              <article class="tc__card">
+                <div class="tc__photo">
+                  <div class="tc__frame zoom-img">
+                    <img src={x.cardPhoto} alt={x.name} width="436" height="444" loading="lazy" />
+                  </div>
+                </div>
+                <div class="tc__body">
+                  <div class="tc__quote">
+                    <blockquote class="tc__text">“{x.quote}”</blockquote>
+                    <div class="tc__person">
+                      <p class="tc__name">{x.name}</p>
+                      <p class="tc__role">{x.role}</p>
+                    </div>
+                  </div>
+                  <span class="tc__divider" aria-hidden="true" />
+                  <div class="tc__stat">
+                    <a class="tc__link" href="/projects">
+                      View Project <img class="arrow-nudge" src="/icons/arrow-12.svg" alt="" width="12" height="12" />
+                    </a>
+                    <div class="tc__figure">
+                      <p class="tc__number">
+                        {x.stat}
+                        <img src="/icons/stat-arrow-up.svg" alt="" width="14" height="14" />
+                      </p>
+                      <p class="tc__label">{x.statLabel}</p>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .tc-sec { padding: 70px 0; overflow: hidden; }
+  .tc__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
+  .tc__titles { display: grid; gap: 20px; max-width: 568px; }
+  .tc__title { text-transform: capitalize; text-wrap: balance; }
+  .tc { position: relative; margin-top: 60px; }
+  .tc__arrows { position: absolute; right: 0; top: -100px; display: flex; gap: 12px; }
+  .tc__arrow {
+    width: 48px; height: 48px; border-radius: 50%; background: #fff; border: 1px solid rgba(5, 0, 32, 0.16);
+    display: grid; place-items: center; transition: background-color var(--dur) var(--ease);
+  }
+  .tc__arrow:hover { background: var(--color-bg-subtle); }
+  .tc__arrow.is-brand { background: var(--color-action-primary); border-color: var(--color-action-primary); }
+  .tc__arrow.is-brand:hover { background: var(--color-action-primary-hover); }
+  .tc__viewport { overflow: visible; }
+  .tc__track { display: flex; gap: 20px; transition: transform 0.5s ease; }
+  .tc__card { flex: 0 0 100%; height: 460px; display: flex; }
+  .tc__card:hover .tc__frame img { transform: scale(1.04); }
+  .tc__photo { flex: 0 0 39%; padding: 8px; border-radius: 28px; background: var(--color-bg-surface); }
+  .tc__frame { height: 100%; border-radius: 24px; background: var(--color-bg-subtle); }
+  .tc__frame img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+  .tc__body {
+    flex: 1; min-width: 0; padding: 40px; border-radius: 28px; background: var(--color-bg-surface);
+    display: flex; gap: 48px;
+  }
+  .tc__quote { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 48px; }
+  .tc__text { margin: 0; max-width: 374px; font-family: var(--font-heading); font-size: 20px; line-height: 1.4; letter-spacing: -0.01em; }
+  .tc__person { display: grid; gap: 10px; }
+  .tc__name { font-weight: 500; line-height: 1.1; }
+  .tc__role { font-size: 14px; font-weight: 500; line-height: 1.2; color: var(--color-text-secondary); }
+  .tc__divider { width: 1px; background: rgba(5, 0, 32, 0.1); }
+  .tc__stat { width: 158px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 48px; }
+  .tc__link { display: inline-flex; align-items: center; gap: 6px; padding-block: 6px; line-height: 1; letter-spacing: -0.01em; }
+  .tc__figure { display: grid; gap: 20px; }
+  .tc__number { display: flex; align-items: center; gap: 12px; font-family: var(--font-heading); font-size: 48px; line-height: 0.9; letter-spacing: -0.08em; white-space: nowrap; }
+  .tc__label { font-size: 14px; line-height: 1.5; color: var(--color-text-secondary); white-space: nowrap; }
+
+  @media (max-width: 991px) {
+    .tc__card { height: auto; min-height: 460px; }
+    .tc__body { flex-direction: column; padding: 32px; gap: 28px; }
+    .tc__divider { width: 100%; height: 1px; }
+    .tc__stat { width: auto; flex-direction: row; align-items: flex-end; }
+  }
+  @media (max-width: 767px) {
+    .tc { margin-top: 32px; }
+    .tc__arrows { position: static; margin-bottom: 20px; justify-content: flex-end; }
+    .tc__card { flex-direction: column; min-height: 0; gap: 12px; }
+    .tc__photo { flex: none; aspect-ratio: 4 / 3; }
+    .tc__body { padding: 24px; }
+    .tc__text { font-size: 18px; }
+  }
+</style>

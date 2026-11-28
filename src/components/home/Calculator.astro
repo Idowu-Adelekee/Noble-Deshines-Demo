@@ -1,0 +1,128 @@
+---
+import LinkButton from '@/components/ui/LinkButton.astro';
+/** Edit prices here. "mid" is the default preset shown in Figma. */
+const presets = [
+  { id: 'low', pages: '1 page', design: '$150', dev: '$350', total: '$500' },
+  { id: 'mid', pages: '5 pages', design: '$500', dev: '$1k', total: '$1.5k' },
+  { id: 'high', pages: '10 pages', design: '$900', dev: '$2k', total: '$2.9k' },
+];
+---
+
+<section class="calc-sec">
+  <div class="container calc">
+    <div class="calc__card" data-reveal data-tabs>
+      <div class="calc__steps" role="tablist" aria-label="Number of pages">
+        {presets.map((p) => <button type="button" class:list={['calc__step', `is-${p.id}`, { 'is-active': p.id === 'mid' }]} data-tab={p.id} role="tab" aria-label={p.pages} />)}
+      </div>
+      <div class="calc__panes">
+        {
+          presets.map((p) => (
+            <div class:list={['calc__pane', { 'is-active': p.id === 'mid' }]} data-tab-panel={p.id}>
+              <div class="calc__top">
+                <p class="calc__label">
+                  Calculate <span class="calc__soft">· {p.pages}</span>
+                </p>
+                <div class="calc__range" aria-hidden="true">
+                  <div class="calc__track"><div class={`calc__fill is-${p.id}`} /></div>
+                  <div class={`calc__thumb is-${p.id}`}>
+                    <span />
+                    <span class="is-light" />
+                    <span />
+                  </div>
+                </div>
+              </div>
+              <div class="calc__tiles">
+                <div class="calc__tile">
+                  <span class="calc__tile-label">UI/UX Design</span>
+                  <span class="calc__price">{p.design}</span>
+                </div>
+                <div class="calc__tile is-on">
+                  <span class="calc__tile-label">With development</span>
+                  <span class="calc__price">{p.dev}</span>
+                </div>
+              </div>
+              <p class="calc__total">
+                Project cost <span>: {p.total}</span>
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="calc__copy" data-reveal>
+      <div class="calc__head">
+        <p class="section-label">[ Project Calculator ]</p>
+        <h2 class="h2 calc__title">
+          Plan your <span class="calc__soft-h">budget before we talk</span> with a clear, honest project cost estimate
+        </h2>
+      </div>
+      <div class="calc__stat">
+        <p class="calc__number"><span data-count="6.7" data-decimals="1">6.7</span><span class="calc__percent">%</span></p>
+        <p class="calc__note">Lower rates than most global agencies</p>
+      </div>
+      <LinkButton href="/contact" label="Get A Quote" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .calc-sec { padding: 70px 0; }
+  .calc { display: grid; grid-template-columns: 500px minmax(0, 568px); justify-content: space-between; align-items: center; column-gap: 64px; }
+  .calc__card { position: relative; aspect-ratio: 1; width: 100%; padding: 48px 0 60px; border-radius: 32px; background: var(--color-bg-surface); display: flex; overflow: hidden; }
+  .calc__steps { position: absolute; z-index: 2; top: 36px; left: 50%; transform: translateX(-50%); width: 220px; height: 24px; display: grid; grid-template-columns: 1fr 1fr 1fr; }
+  .calc__step.is-low { grid-area: 1 / 1; }
+  .calc__step.is-mid { grid-area: 1 / 2; }
+  .calc__step.is-high { grid-area: 1 / 3; }
+  .calc__panes { position: relative; flex: auto; display: grid; }
+  .calc__pane {
+    grid-area: 1 / 1; display: flex; flex-direction: column; justify-content: space-between; align-items: center;
+    opacity: 0; visibility: hidden; transition: opacity 0.1s ease, visibility 0.1s;
+  }
+  .calc__pane.is-active, .calc__pane:global(.is-active) { opacity: 1; visibility: visible; transition: opacity 0.3s ease, visibility 0.3s; }
+  .calc__top { width: 220px; display: grid; justify-items: center; gap: 20px; }
+  .calc__label, .calc__total { font-weight: 500; line-height: 1; letter-spacing: -0.03em; text-transform: uppercase; }
+  .calc__soft, .calc__total { color: var(--color-text-secondary); }
+  .calc__total span { color: var(--color-text-primary); }
+  .calc__range { position: relative; width: 220px; height: 24px; }
+  .calc__track { position: absolute; left: 0; right: 0; top: 10px; height: 4px; border-radius: 1px; background: #b7b7b7; }
+  .calc__fill { position: absolute; inset: 0 auto 0 0; width: 44.4%; border-radius: 1px; background: var(--neutral-900); }
+  .calc__fill.is-low { width: 0; }
+  .calc__fill.is-high { width: 100%; }
+  .calc__thumb { position: absolute; top: 6px; left: 83px; width: 32px; height: 12px; border-radius: 2px; background: var(--neutral-900); display: flex; align-items: center; justify-content: center; }
+  .calc__thumb.is-low { left: 0; }
+  .calc__thumb.is-high { left: 188px; }
+  .calc__thumb span { width: 4px; height: 4px; border-radius: 2px; background: #b7b7b7; }
+  .calc__thumb span.is-light { background: #fff; }
+  .calc__tiles { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
+  .calc__tile { aspect-ratio: 1; padding: 60px 12px 0; border-radius: 24px; display: flex; flex-direction: column; align-items: center; gap: 28px; }
+  .calc__tile.is-on { background: var(--color-action-primary); color: var(--color-text-on-brand); }
+  .calc__tile-label { margin-top: 12px; font-weight: 500; line-height: 1; letter-spacing: -0.03em; text-transform: uppercase; color: var(--color-text-secondary); white-space: nowrap; }
+  .calc__tile.is-on .calc__tile-label { color: inherit; }
+  .calc__price { font-family: var(--font-heading); font-weight: 600; font-size: 70px; line-height: 0.9; letter-spacing: -0.055em; text-transform: uppercase; white-space: nowrap; }
+
+  .calc__copy { display: grid; gap: 48px; justify-items: start; }
+  .calc__head { display: grid; gap: 20px; }
+  .calc__title { line-height: 1.2; text-transform: capitalize; text-wrap: pretty; }
+  .calc__soft-h { color: rgba(5, 0, 32, 0.5); }
+  .calc__stat { display: grid; gap: 16px; }
+  .calc__number { font-family: var(--font-heading); font-weight: 600; font-size: 100px; line-height: 0.8; letter-spacing: -0.1em; }
+  .calc__percent { margin-left: 0.2em; color: rgba(5, 0, 32, 0.4); }
+  .calc__note { font-weight: 500; line-height: 1.2; letter-spacing: -0.03em; text-transform: uppercase; color: var(--color-text-secondary); }
+
+  @media (max-width: 991px) {
+    .calc { grid-template-columns: 1fr; row-gap: 64px; }
+    .calc__card { aspect-ratio: auto; padding: 32px 0; max-width: 560px; }
+    .calc__pane { gap: 28px; }
+    .calc__steps { top: 20px; }
+    .calc__tiles { padding-inline: 8px; }
+    .calc__tile { aspect-ratio: auto; min-height: 168px; padding: 36px 8px 28px; gap: 20px; border-radius: 16px; }
+    .calc__tile-label { margin-top: 0; }
+    .calc__copy { order: -1; gap: 32px; }
+  }
+  @media (max-width: 767px) {
+    .calc__price { font-size: 48px; }
+    .calc__tile-label { font-size: 13px; }
+    .calc__number { font-size: 72px; }
+  }
+</style>

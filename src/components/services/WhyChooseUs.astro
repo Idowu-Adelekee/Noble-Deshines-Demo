@@ -1,0 +1,78 @@
+---
+const items = [
+  { title: 'Creative Expertise', text: 'We bring fresh ideas and thoughtful design thinking to every project.', icon: '/images/services/why-1.png' },
+  { title: 'User-Centred Approach', text: 'We design intuitive experiences that keep people engaged and connected.', icon: '/images/services/why-2.png' },
+  { title: 'Strategic Thinking', text: 'Every decision is backed by clear goals, research, and purposeful strategy.', icon: '/images/services/why-3.png' },
+  { title: 'Attention to Detail', text: 'We refine every element so the final result stays consistent everywhere.', icon: '/images/services/why-4.png' },
+  { title: 'Clear Communication', text: 'We keep collaboration simple and transparent through the entire process.', icon: '/images/services/why-4.png' },
+];
+---
+
+<section class="why" data-slider>
+  <div class="why__grid">
+    <div class="why__copy" data-reveal>
+      <p class="section-label is-inverse">[ Why Choose Us ]</p>
+      <h2 class="h2 why__title">Why brands choose to work with us</h2>
+      <p class="why__text">Clear strategy and careful design come first, the kind of work that lets your brand grow with real confidence.</p>
+      <div class="why__arrows">
+        <button type="button" class="why__arrow" data-slider-prev aria-label="Previous value">
+          <img src="/icons/arrow-14-dark.svg" alt="" width="14" height="14" style="transform: rotate(-135deg)" />
+        </button>
+        <button type="button" class="why__arrow is-brand" data-slider-next aria-label="Next value">
+          <img src="/icons/arrow-14-light.svg" alt="" width="14" height="14" style="transform: rotate(45deg)" />
+        </button>
+      </div>
+    </div>
+    <div class="why__viewport">
+      <div class="why__track" data-slider-track>
+        {
+          items.map((v) => (
+            <div class="why__card">
+              <img src={v.icon} alt="" width="48" height="48" />
+              <div class="why__card-copy">
+                <h3 class="why__card-title">{v.title}</h3>
+                <p class="why__card-text">{v.text}</p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .why { padding: 140px 0; background: var(--neutral-900); color: #fff; overflow: hidden; }
+  .why__grid {
+    max-width: 1440px; margin-inline: auto; padding-left: max(var(--gutter), calc((100vw - 1160px) / 2));
+    display: grid; grid-template-columns: minmax(0, 413px) minmax(0, 1fr); column-gap: 113px; align-items: start;
+  }
+  .why__copy { display: grid; gap: 16px; justify-items: start; }
+  .why__title { margin-top: 4px; text-transform: capitalize; text-wrap: balance; }
+  .why__text { color: #ccc; line-height: 24px; letter-spacing: -0.01em; }
+  .why__arrows { margin-top: 24px; display: flex; gap: 8px; }
+  .why__arrow {
+    width: 48px; height: 48px; border-radius: 50%; background: #fff; border: 1px solid rgba(5, 0, 32, 0.16);
+    display: grid; place-items: center; transition: background-color var(--dur) var(--ease);
+  }
+  .why__arrow:hover { background: var(--color-bg-subtle); }
+  .why__arrow.is-brand { background: var(--color-action-primary); border-color: var(--color-action-primary); }
+  .why__arrow.is-brand:hover { background: var(--color-action-primary-hover); }
+  .why__viewport { overflow: hidden; }
+  .why__track { display: flex; gap: 24px; transition: transform 0.5s ease; }
+  .why__card {
+    flex: 0 0 305px; height: 293px; padding: 32px; border-radius: 20px; background: var(--neutral-900);
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .why__card img { width: 48px; height: 48px; }
+  .why__card-copy { display: grid; gap: 12px; }
+  .why__card-title { font-family: var(--font-heading); font-weight: 400; font-size: 20px; line-height: 1; letter-spacing: -0.01em; text-transform: capitalize; }
+  .why__card-text { color: #ccc; line-height: 24px; }
+  @media (max-width: 991px) {
+    .why { padding: 100px 0; }
+    .why__grid { grid-template-columns: 1fr; row-gap: 48px; padding-right: 0; }
+  }
+  @media (max-width: 767px) {
+    .why__card { flex-basis: 270px; height: 260px; padding: 24px; }
+  }
+</style>

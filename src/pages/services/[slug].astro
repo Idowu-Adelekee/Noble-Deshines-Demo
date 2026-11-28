@@ -1,0 +1,27 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SdHero from '@/components/service-detail/SdHero.astro';
+import SdOverview from '@/components/service-detail/SdOverview.astro';
+import SdBlocks from '@/components/service-detail/SdBlocks.astro';
+import SdFaq from '@/components/service-detail/SdFaq.astro';
+import ContactSplit from '@/components/sections/ContactSplit.astro';
+import { services } from '@/data/services';
+import { serviceDetails } from '@/data/serviceDetails';
+
+export function getStaticPaths() {
+  return services.map((service) => ({
+    params: { slug: service.slug },
+    props: { service, detail: serviceDetails.find((d) => d.slug === service.slug)! },
+  }));
+}
+
+const { service, detail } = Astro.props;
+---
+
+<BaseLayout title={service.name} description={service.long}>
+  <SdHero number={service.number} name={service.name} lede={service.long} image={service.rowImage} alt={detail.heroAlt} tags={detail.heroTags} />
+  <SdOverview slug={service.slug} title={detail.overviewTitle} paragraphs={detail.overview} images={detail.overviewImages} />
+  <SdBlocks detail={detail} />
+  <SdFaq items={detail.faqs} />
+  <ContactSplit />
+</BaseLayout>

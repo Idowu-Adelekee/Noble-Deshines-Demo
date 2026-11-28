@@ -1,0 +1,19 @@
+---
+interface Props {
+  href: string;
+  label: string;
+  tone?: 'default' | 'light';
+  external?: boolean;
+  class?: string;
+}
+const { href, label, tone = 'default', external = false, class: cls } = Astro.props;
+---
+
+<a
+  href={href}
+  class:list={['link-btn', { 'is-light': tone === 'light' }, cls]}
+  {...external ? { target: '_blank', rel: 'noopener' } : {}}
+>
+  <span class="link-btn__icon"><img src="/icons/arrow-up-right.svg" alt="" width="24" height="24" /></span>
+  <span class="link-btn__label">{label}</span>
+</a>

@@ -1,0 +1,109 @@
+---
+/** Glass hire form + "plan within 24 hours" card, used on dark sections (home contact, Hire Us). */
+interface Props {
+  promise?: 'short' | 'long';
+}
+const { promise = 'long' } = Astro.props;
+const uid = Math.random().toString(36).slice(2, 7);
+const serviceOptions = ['Branding & identity', 'UI/UX & web development', 'Creative content', 'Marketing & strategy'];
+const budgetOptions = ['Under $500', '$500 to $1k', '$1k to $3k', '$3k and above'];
+---
+
+<div class="hf">
+  <form class="hf__form" action="/api/contact" method="post" data-contact-form>
+    <div class="hf__grid">
+      <label class="sr-only" for={`n-${uid}`}>Your name</label>
+      <input class="hf__field" id={`n-${uid}`} name="name" type="text" placeholder="Your name" required autocomplete="name" />
+      <label class="sr-only" for={`e-${uid}`}>Email</label>
+      <input class="hf__field" id={`e-${uid}`} name="email" type="email" placeholder="you@company.com" required autocomplete="email" />
+      <div class="hf__select">
+        <label class="sr-only" for={`s-${uid}`}>Service</label>
+        <select id={`s-${uid}`} name="service">
+          <option value="">Select a service</option>
+          {serviceOptions.map((o) => <option>{o}</option>)}
+        </select>
+      </div>
+      <div class="hf__select">
+        <label class="sr-only" for={`b-${uid}`}>Budget</label>
+        <select id={`b-${uid}`} name="budget">
+          <option value="">Select a budget</option>
+          {budgetOptions.map((o) => <option>{o}</option>)}
+        </select>
+      </div>
+      <label class="sr-only" for={`m-${uid}`}>Your request</label>
+      <textarea class="hf__field hf__area" id={`m-${uid}`} name="message" placeholder="Write your request" required></textarea>
+    </div>
+    <button class="hf__submit" type="submit" data-hover>
+      <span>Send Request</span>
+      <img src="/icons/arrow-up-right.svg" alt="" width="20" height="20" data-hover-item />
+    </button>
+    <p class="hf__terms">By sending this form you agree to our <a href="/terms-and-conditions">Terms &amp; Conditions</a>.</p>
+    <p class="hf__status" role="status" aria-live="polite"></p>
+  </form>
+  <div class="hf__promise">
+    <div class="hf__faces" aria-hidden="true">
+      <img src="/images/team/idowu.jpg" alt="" width="48" height="48" />
+      <img src="/images/team/ruth.jpg" alt="" width="48" height="48" />
+      <img src="/images/team/levi.jpg" alt="" width="48" height="48" />
+    </div>
+    {
+      promise === 'short' ? (
+        <p>Your project plan arrives within 24 hours.</p>
+      ) : (
+        <p>
+          Get your personalised project plan within <strong>24 hours.</strong>
+        </p>
+      )
+    }
+  </div>
+</div>
+
+<style>
+  .hf { display: grid; gap: 10px; width: 100%; max-width: 493px; color: #fff; }
+  .hf__form {
+    padding: 32px 32px 24px; border-radius: 32px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.08);
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  }
+  .hf__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 14px; }
+  .hf__field, .hf__select select {
+    width: 100%; height: 48px; padding: 0 14px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.05); color: #fff; font-size: 14px; outline: none;
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
+  }
+  .hf__field::placeholder { color: rgba(255, 255, 255, 0.86); }
+  .hf__field:focus, .hf__select select:focus { border-color: var(--magenta-400); background: rgba(255, 255, 255, 0.08); }
+  .hf__select { position: relative; }
+  .hf__select select { appearance: none; background: var(--neutral-600); padding-right: 36px; cursor: pointer; }
+  .hf__select select option { color: var(--neutral-900); }
+  .hf__select::after {
+    content: ''; position: absolute; right: 14px; top: 20px; width: 12px; height: 8px; pointer-events: none;
+    background: url('/icons/select-chevron.svg') center / contain no-repeat;
+  }
+  .hf__area { grid-column: 1 / -1; height: auto; min-height: 98px; padding: 14px; border-radius: 16px; resize: vertical; line-height: 1.4; }
+  .hf__submit {
+    margin-top: 32px; width: 100%; height: 48px; border-radius: 16px; background: var(--color-action-primary); color: #fff;
+    display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 500;
+    transition: background-color var(--dur) var(--ease);
+  }
+  .hf__submit:hover { background: var(--color-action-primary-hover); }
+  .hf__submit img { transition: transform var(--dur) var(--ease); }
+  .hf__submit img:global(.is-hover) { transform: rotate(45deg); }
+  .hf__terms { padding-top: 12px; text-align: center; font-size: 14px; line-height: 1.4; color: rgba(255, 255, 255, 0.72); }
+  .hf__terms a { color: var(--magenta-200); text-decoration: underline; text-underline-offset: 2px; }
+  .hf__status:empty { display: none; }
+  .hf__status { margin-top: 8px; text-align: center; font-size: 14px; color: var(--magenta-200); }
+  .hf__promise {
+    min-height: 72px; padding: 10px 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .hf__faces { display: flex; flex: none; }
+  .hf__faces img { width: 48px; height: 48px; border-radius: 14px; border: 2px solid var(--neutral-600); object-fit: cover; background: #fff; }
+  .hf__faces img + img { margin-left: -16px; }
+  .hf__promise p { max-width: 232px; line-height: 21.92px; letter-spacing: -0.03em; color: rgba(255, 255, 255, 0.6); }
+  .hf__promise strong { color: #fff; font-weight: 500; }
+  @media (max-width: 767px) {
+    .hf__form { padding: 24px 20px 20px; border-radius: 24px; }
+    .hf__grid { grid-template-columns: 1fr; }
+  }
+</style>

@@ -1,0 +1,74 @@
+---
+const steps = [
+  { n: '001', title: 'Discover', text: 'Understand your goals, audience and project requirements.', icon: 'step-icon-1', img: 'step-img-1', alt: 'Glass block on a plinth in soft red light', tone: '#e9ebf1', imageFirst: false },
+  { n: '002', title: 'Strategize', text: 'Shape the positioning, the plan and what success looks like.', icon: 'step-icon-2', img: 'step-img-2', alt: 'Hand lifting a stack of colourful glass discs', tone: '#e4e6f0', imageFirst: true },
+  { n: '003', title: 'Design', text: 'Explore, prototype and refine until every detail feels right.', icon: 'step-icon-3', img: 'step-img-3', alt: 'Iridescent glass ring on a stone floor', tone: 'var(--magenta-100)', imageFirst: false },
+  { n: '004', title: 'Deliver', text: 'Launch, hand over every file and measure what it moved.', icon: 'step-icon-4', img: 'step-img-4', alt: 'Chrome hand sculpture making an OK sign', tone: '#e4e6f0', imageFirst: true },
+];
+---
+
+<section class="sp">
+  <div class="container">
+    <div class="sp__head" data-reveal>
+      <div class="sp__titles">
+        <p class="section-label">[ Working Process ]</p>
+        <h2 class="h2">How We Work</h2>
+      </div>
+      <p class="sp__text">Four moves, repeated until it’s right. Nothing more complicated than that.</p>
+    </div>
+    <div class="sp__track" data-reveal-group>
+      {
+        steps.map((s) => (
+          <div class:list={['sp__col', { 'is-flip': s.imageFirst }]}>
+            <div class="sp__card" style={`background:${s.tone}`}>
+              <div class="sp__card-top">
+                <img src={`/images/services/${s.icon}.png`} alt="" width="36" height="37" />
+                <span class="sp__line" />
+                <span class="sp__num">[ {s.n} ]</span>
+              </div>
+              <div class="sp__card-copy">
+                <h3 class="sp__card-title">{s.title}</h3>
+                <p class="sp__card-text">{s.text}</p>
+              </div>
+            </div>
+            <div class="sp__media zoom-img">
+              <img src={`/images/services/${s.img}.png`} alt={s.alt} width="281" height="260" loading="lazy" />
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .sp { padding: 140px 0 70px; }
+  .sp__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; }
+  .sp__titles { display: grid; gap: 20px; }
+  .sp__text { width: 331px; color: var(--color-text-secondary); line-height: 24px; letter-spacing: -0.025em; }
+  .sp__track { margin-top: 60px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .sp__col { display: flex; flex-direction: column; gap: 8px; }
+  .sp__col.is-flip { flex-direction: column-reverse; }
+  .sp__card { min-height: 190px; padding: 16px; border-radius: 16px; display: grid; gap: 32px; }
+  .sp__card-top { display: flex; align-items: center; gap: 12px; height: 48px; }
+  .sp__card-top img { width: 36px; height: 37px; object-fit: contain; margin-right: 12px; }
+  .sp__line { flex: 1; height: 1px; background: rgba(5, 0, 32, 0.18); }
+  .sp__num { line-height: 1.25; letter-spacing: -0.04em; white-space: nowrap; }
+  .sp__card-copy { display: grid; gap: 10px; }
+  .sp__card-title { font-family: var(--font-heading); font-weight: 400; font-size: 20px; line-height: 1; letter-spacing: -0.01em; }
+  .sp__card-text { color: var(--neutral-700); line-height: 24px; letter-spacing: -0.01em; }
+  .sp__media { height: 260px; border-radius: 16px; background: var(--color-bg-subtle); }
+  .sp__media img { width: 100%; height: 100%; object-fit: cover; }
+  .sp__col:hover .sp__media img { transform: scale(1.04); }
+  @media (max-width: 991px) {
+    .sp__track { grid-template-columns: 1fr 1fr; }
+    .sp__text { width: 300px; }
+  }
+  @media (max-width: 767px) {
+    .sp__head { flex-direction: column; gap: 24px; }
+    .sp__text { width: auto; }
+    .sp__track { grid-template-columns: 1fr; }
+    .sp__col.is-flip { flex-direction: column; }
+    .sp__media { height: 220px; }
+  }
+</style>

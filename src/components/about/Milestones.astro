@@ -1,0 +1,56 @@
+---
+const items = [
+  { logo: 'cloud', w: 98, text: 'Noble Deshines Registered', year: '2024' },
+  { logo: 'madrid', w: 119, text: 'Nonprofit Websites Delivered', year: '2025' },
+  { logo: 'monaco', w: 117, text: 'Wavve Insurance Launched', year: '2025' },
+  { logo: 'oslo', w: 89, text: '15+ Websites Shipped', year: '2026' },
+  { logo: 'denmark', w: 109, text: 'New Agency Website', year: '2026' },
+];
+---
+
+<section class="ms">
+  <div class="container ms__grid">
+    <div class="ms__head" data-reveal>
+      <p class="section-label">[ Celebrating Milestones ]</p>
+      <h2 class="h2 ms__title">Milestones in <span class="ms__script">Design</span> and code</h2>
+    </div>
+    <ul class="ms__list" data-reveal-group>
+      {
+        items.map((m) => (
+          <li>
+            <span class="ms__logo"><img src={`/images/about/logo-${m.logo}.png`} alt="" width={m.w} height="20" /></span>
+            <span class="ms__text">{m.text}</span>
+            <span class="ms__year">{m.year}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .ms { padding: 140px 0 70px; }
+  .ms__grid { display: grid; grid-template-columns: 339px minmax(0, 789px); justify-content: space-between; gap: 32px; }
+  .ms__head { display: grid; gap: 20px; align-content: start; }
+  .ms__title { max-width: 284px; text-transform: capitalize; }
+  .ms__script { display: block; font-family: 'Leckerli One', cursive; text-transform: none; }
+  .ms__list { margin-top: -24px; }
+  .ms__list li {
+    display: grid; grid-template-columns: 174px minmax(0, 1fr) 75px; column-gap: 16px; align-items: center;
+    padding: 24px 8px; border-bottom: 1px solid #dadadb;
+  }
+  .ms__logo img { height: 20px; width: auto; }
+  .ms__text { padding-left: 32px; font-size: 18px; line-height: 1.5; letter-spacing: -0.005em; color: var(--neutral-700); }
+  .ms__year { justify-self: end; font-size: 18px; line-height: 1.5; }
+  @media (max-width: 991px) {
+    .ms { padding: 100px 0 60px; }
+    .ms__grid { grid-template-columns: 1fr; }
+    .ms__title { max-width: none; }
+    .ms__list { margin-top: 0; }
+  }
+  @media (max-width: 767px) {
+    .ms__list li { grid-template-columns: 1fr auto; row-gap: 10px; }
+    .ms__text { grid-row: 2; padding-left: 0; font-size: 16px; }
+    .ms__year { grid-row: 1 / span 2; grid-column: 2; }
+  }
+</style>

@@ -1,0 +1,11 @@
+---
+import FaqSplit from '@/components/sections/FaqSplit.astro';
+import { homeFaqs } from '@/data/faqs';
+---
+
+<FaqSplit
+  label="[ Faq & Get Answer ]"
+  title="Got questions? Here’s what clients ask first"
+  text="Book a short call and we’ll show you exactly how a project runs."
+  items={homeFaqs}
+/>

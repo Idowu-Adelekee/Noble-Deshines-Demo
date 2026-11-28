@@ -1,0 +1,110 @@
+/*
+ * Design tokens, 1:1 with the Figma variables on the "Design System" page
+ * (file uiAYsg8mFhkgoMGY17WsB7). Names match each variable's WEB code syntax.
+ * Primitives -> semantic aliases. Use the semantic ones in components.
+ */
+:root {
+  /* ---- Primitives ---- */
+  --neutral-0: #ffffff;
+  --neutral-50: #f6f7f9;
+  --neutral-100: #ebecef;
+  --neutral-200: #dddfe5;
+  --neutral-300: #bfc2cc;
+  --neutral-400: #8f94a3;
+  --neutral-500: #5f6f88;
+  --neutral-600: #4e556b;
+  --neutral-700: #2e3348;
+  --neutral-800: #110c33;
+  --neutral-900: #050020;
+
+  --magenta-50: #fef2fe;
+  --magenta-100: #f9e3fa;
+  --magenta-200: #f3c9f5;
+  --magenta-300: #ee95f0;
+  --magenta-400: #f45ef6;
+  --magenta-500: #f82bfb;
+  --magenta-600: #d41ad8;
+  --magenta-700: #b80fbc;
+  --magenta-800: #9a0c9e;
+  --magenta-900: #6e0871;
+
+  --orange-100: #fff0d6;
+  --orange-500: #ff9d00;
+  --orange-600: #e08900;
+  --yellow-300: #fef047;
+
+  /* ---- Color (Light) ---- */
+  --color-bg-page: var(--neutral-50);
+  --color-bg-surface: var(--neutral-0);
+  --color-bg-subtle: var(--neutral-100);
+  --color-bg-inverse: var(--neutral-900);
+  --color-bg-brand: var(--magenta-500);
+  --color-bg-brand-subtle: var(--magenta-100);
+
+  --color-text-primary: var(--neutral-900);
+  --color-text-secondary: var(--neutral-600);
+  --color-text-tertiary: var(--neutral-400);
+  --color-text-inverse: var(--neutral-0);
+  --color-text-brand: var(--magenta-700);
+  --color-text-on-brand: var(--neutral-0);
+  --color-text-link: var(--magenta-500);
+
+  --color-border-default: var(--neutral-200);
+  --color-border-strong: var(--neutral-300);
+  --color-border-brand: var(--magenta-500);
+
+  --color-action-primary: var(--magenta-500);
+  --color-action-primary-hover: var(--magenta-600);
+  --color-action-dark: var(--neutral-900);
+  --color-action-dark-hover: var(--neutral-800);
+  --color-action-light: var(--neutral-0);
+  --color-action-light-hover: var(--neutral-100);
+
+  --color-accent-orange: var(--orange-500);
+  --color-icon-default: var(--neutral-900);
+  --color-icon-on-color: var(--neutral-0);
+
+  /* ---- Spacing & Radius ---- */
+  --space-0: 0px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+  --space-4xl: 80px;
+  --space-5xl: 120px;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 32px;
+  --radius-full: 999px;
+
+  /* ---- Typography (text styles) ---- */
+  --font-heading: 'Sora', system-ui, sans-serif;
+  --font-body: 'Manrope', system-ui, sans-serif;
+
+  /* ---- Shadows (effect styles) ---- */
+  --shadow-sm: 0 2px 6px rgba(5, 0, 32, 0.06);
+  --shadow-md: 0 8px 24px -4px rgba(5, 0, 32, 0.08);
+  --shadow-lg: 0 20px 48px -8px rgba(5, 0, 32, 0.12);
+
+  /* ---- Motion (from the Ollyo reference) ---- */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur: 0.5s;
+
+  /* ---- Layout ---- */
+  --container: 1240px;
+  --container-wide: 1360px;
+  --gutter: 40px;
+}
+
+@media (max-width: 991px) {
+  :root { --gutter: 32px; }
+}
+@media (max-width: 767px) {
+  :root { --gutter: 20px; }
+}

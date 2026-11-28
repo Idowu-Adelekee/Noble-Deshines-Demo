@@ -1,0 +1,36 @@
+---
+import HireForm from '@/components/forms/HireForm.astro';
+interface Props {
+  title?: string;
+  text?: string;
+}
+const { title = 'Hire Us!!', text = 'Meet the team, tell us about your project and we’ll plan the first call together.' } = Astro.props;
+---
+
+<section class="hire" id="hire">
+  <img class="hire__texture" src="/images/home/hire-texture.png" alt="" width="1440" height="934" loading="lazy" />
+  <img class="hire__glow" src="/images/home/contact-glow.png" alt="" width="1636" height="1636" loading="lazy" />
+  <div class="container hire__inner">
+    <div class="hire__head" data-reveal>
+      <h2 class="hire__title">{title}</h2>
+      <p class="hire__text">{text}</p>
+    </div>
+    <div class="hire__form" data-reveal>
+      <HireForm />
+    </div>
+  </div>
+</section>
+
+<style>
+  .hire { position: relative; overflow: hidden; background: var(--neutral-900); color: #fff; padding: 140px 0; }
+  .hire__texture { position: absolute; left: -6%; top: -56px; width: 112%; height: calc(100% + 112px); object-fit: cover; filter: blur(31px); }
+  .hire__glow { position: absolute; left: -98px; top: -351px; width: 1636px; max-width: none; height: 1636px; }
+  .hire__inner { position: relative; display: grid; justify-items: center; gap: 48px; }
+  .hire__head { max-width: 493px; display: grid; gap: 12px; justify-items: center; text-align: center; }
+  .hire__title { font-family: var(--font-heading); font-weight: 400; font-size: clamp(44px, 5vw, 60px); line-height: 1; letter-spacing: -0.066em; text-transform: capitalize; }
+  .hire__text { max-width: 400px; color: #e2e3e6; line-height: 24px; letter-spacing: -0.03em; }
+  .hire__form { width: 100%; display: flex; justify-content: center; }
+  @media (max-width: 767px) {
+    .hire { padding: 96px 0; }
+  }
+</style>

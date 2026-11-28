@@ -1,0 +1,86 @@
+---
+const steps = [
+  { title: 'Discover', icon: '/images/services/icon-discover.png', tone: '#ffe9c5', text: 'We listen first: your goals, your audience and the market you compete in.', points: ['Discovery call', 'Audience research', 'Competitor review'] },
+  { title: 'Strategize', icon: '/images/services/icon-content.png', tone: '#e4e6f0', text: 'We turn what we heard into a clear plan, scope and schedule.', points: ['Positioning notes', 'Scope & milestones', 'Fixed-price quote'] },
+  { title: 'Design', icon: '/images/services/icon-marketing.png', tone: 'var(--magenta-100)', text: 'Ideas become brands, pages and screens you can react to.', points: ['Weekly design reviews', 'Clickable prototypes', 'Focused revision rounds'] },
+  { title: 'Deliver', icon: '/images/services/icon-deliver.png', tone: '#e4e6f0', text: 'Launch-ready files, a live site and a handover your team can run with.', points: ['Organised source files', 'Launch and training', '30 days of support'] },
+];
+---
+
+<section class="process-sec">
+  <div class="container process">
+    <div class="split" data-reveal>
+      <div class="split__head">
+        <p class="section-label">[ Working Process ]</p>
+        <h2 class="h2">How we work</h2>
+      </div>
+      <p class="process__text">Four steps, one team accountable for each, and no messy hand-offs along the way.</p>
+    </div>
+
+    <div class="steps" data-active-list data-steps>
+      {
+        steps.map((s, i) => (
+          <div class:list={['step', { 'is-active': i === 1 }]} data-item tabindex="0" style={`background:${s.tone}`}>
+            <div class="step__top">
+              <img src={s.icon} alt="" width="40" height="41" />
+              <span class="step__index">( {String(i + 1).padStart(3, '0')} )</span>
+            </div>
+            <div class="step__body">
+              <h3 class="step__title">{s.title}</h3>
+              <div class:list={['step__more', { 'is-active': i === 1 }]} data-item-state>
+                <div class:list={['step__reveal', { 'is-active': i === 1 }]} data-item-state>
+                  <p class="step__desc">{s.text}</p>
+                  <ul class="step__list">
+                    {s.points.map((p) => <li>{p}</li>)}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .process-sec { padding: 70px 0; }
+  .process { display: grid; gap: 48px; }
+  .split { display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; }
+  .split__head { display: grid; gap: 20px; }
+  .process__text { width: 331px; color: var(--color-text-secondary); line-height: 24px; letter-spacing: -0.03em; }
+
+  .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 12px; align-items: start; min-height: 409px; }
+  .step { min-height: 209px; padding: 24px; border-radius: 16px; display: flex; flex-direction: column; gap: 100px; cursor: default; outline-offset: 2px; }
+  .step__top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+  .step__top img { width: 40px; height: 41px; }
+  .step__index { line-height: 17.92px; letter-spacing: -0.05em; white-space: nowrap; }
+  .step__title { font-family: var(--font-heading); font-weight: 400; font-size: 20px; line-height: 1; letter-spacing: -0.01em; }
+  .step__more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.8s var(--ease); }
+  .step__more.is-active, .step__more:global(.is-active) { grid-template-rows: 1fr; }
+  .step__reveal { min-height: 0; overflow: hidden; opacity: 0; transition: opacity 0.6s var(--ease); }
+  .step__reveal.is-active, .step__reveal:global(.is-active) { opacity: 1; }
+  .step__desc { padding-top: 12px; line-height: 24px; max-width: 233px; }
+  .step__list { margin-top: 32px; padding-bottom: 4px; display: grid; gap: 16px; }
+  .step__list li { position: relative; padding-left: 16px; line-height: 1; }
+  .step__list li::before { content: ''; position: absolute; left: 3px; top: 6px; width: 4px; height: 4px; border-radius: 50%; background: currentColor; }
+
+  @media (max-width: 991px) {
+    .process__text { width: 300px; }
+    .steps { grid-template-columns: 1fr 1fr; row-gap: 12px; min-height: 0; }
+    .step { gap: 64px; }
+    .step__more { grid-template-rows: 1fr; }
+    .step__reveal { opacity: 1; }
+  }
+  @media (max-width: 767px) {
+    .process { gap: 40px; }
+    .split { flex-direction: column; gap: 24px; }
+    .process__text { width: auto; max-width: 420px; }
+    .steps {
+      display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin-right: calc(var(--gutter) * -1);
+      padding-right: var(--gutter); scrollbar-width: none;
+    }
+    .steps::-webkit-scrollbar { display: none; }
+    .step { flex: 0 0 calc(100% - 40px); scroll-snap-align: start; gap: 48px; }
+  }
+</style>

@@ -1,0 +1,91 @@
+---
+/** Photo panel + light contact form ("Ready to Collaborate!"), used on service detail pages. */
+import { site } from '@/config/site';
+---
+
+<section class="cs">
+  <div class="cs__box">
+    <div class="cs__photo" data-parallax>
+      <img src="/images/services/contact.png" alt="Smiling woman with wind-blown hair under a blue sky" width="776" height="753" loading="lazy" />
+      <span class="cs__shade" aria-hidden="true"></span>
+      <div class="cs__meta">
+        <p>Noble Deshines<br />{site.address.area}</p>
+        <p class="cs__right">{site.address.city}<br />{site.address.country}</p>
+      </div>
+      <div class="cs__head" data-reveal>
+        <p class="cs__label">[ Contact Us ]</p>
+        <h2 class="cs__title">Ready to Collaborate!</h2>
+      </div>
+    </div>
+    <div class="cs__formwrap">
+      <p class="section-label">[ Contact Form ]</p>
+      <form class="cs__form" action="/api/contact" method="post" data-contact-form>
+        <label class="sr-only" for="cs-name">Name</label>
+        <input id="cs-name" name="name" type="text" placeholder="Name *" required autocomplete="name" />
+        <label class="sr-only" for="cs-email">Email</label>
+        <input id="cs-email" name="email" type="email" placeholder="Email *" required autocomplete="email" />
+        <label class="sr-only" for="cs-budget">Budget</label>
+        <input id="cs-budget" name="budget" type="text" placeholder="Budget (Optional)" />
+        <label class="sr-only" for="cs-message">Message</label>
+        <textarea id="cs-message" name="message" placeholder="Message *" required rows="4"></textarea>
+        <div class="sr-only" aria-hidden="true"><input type="text" name="company" tabindex="-1" autocomplete="off" /></div>
+        <button class="cs__submit" type="submit" data-hover>
+          <span class="cs__plus" data-hover-item><img src="/icons/plus-white-18.svg" alt="" width="18" height="18" /></span>
+          <span class="cs__send">Send Message</span>
+        </button>
+        <p class="cs__terms">By sending this form you agree to our <a href="/terms-and-conditions">Terms &amp; Conditions</a>.</p>
+        <p class="cs__status" role="status" data-form-status></p>
+      </form>
+      <p class="cs__call">Prefer to hop on a call<br /><a href={site.bookCall} target="_blank" rel="noopener">Book a call</a> instead</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cs { padding: 0 24px; }
+  .cs__box {
+    max-width: 1392px; margin-inline: auto; border-radius: 48px; overflow: hidden; background: var(--color-bg-surface);
+    display: grid; grid-template-columns: minmax(0, 776fr) minmax(0, 616fr);
+  }
+  .cs__photo { position: relative; min-height: 753px; border-radius: 48px; overflow: hidden; background: var(--neutral-800); color: #fff; }
+  .cs__photo > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .cs__shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0.18) 0%, rgba(0, 0, 0, 0.04) 30%, rgba(0, 0, 0, 0.05) 55%, rgba(0, 0, 0, 0.42) 100%); }
+  .cs__meta { position: absolute; left: 48px; right: 48px; top: 48px; display: flex; justify-content: space-between; font-weight: 500; text-transform: uppercase; line-height: 1.4; }
+  .cs__right { text-align: right; }
+  .cs__head { position: absolute; left: 50%; bottom: 72px; width: min(396px, calc(100% - 48px)); transform: translateX(-50%); display: grid; gap: 24px; text-align: center; }
+  .cs__label { font-weight: 600; text-transform: uppercase; }
+  .cs__title { font-family: var(--font-heading); font-weight: 600; font-size: clamp(32px, 3.4vw, 44px); line-height: 1.1; letter-spacing: -0.045em; text-transform: uppercase; text-wrap: balance; }
+
+  .cs__formwrap { padding: 60px clamp(24px, 7vw, 98px); display: grid; justify-items: center; align-content: start; gap: 60px; }
+  .cs__form { width: 100%; max-width: 419px; display: grid; gap: 12px; }
+  .cs__form input, .cs__form textarea {
+    width: 100%; padding: 20px; border-radius: 16px; border: 1px solid #ececec; background: #f6f7f9;
+    font: inherit; font-size: 14px; color: var(--color-text-primary); transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
+  }
+  .cs__form input::placeholder, .cs__form textarea::placeholder { color: var(--color-text-primary); text-transform: uppercase; opacity: 1; }
+  .cs__form textarea { min-height: 112px; resize: vertical; }
+  .cs__form input:focus, .cs__form textarea:focus { outline: none; border-color: var(--color-action-primary); background: #fff; }
+  .cs__submit { margin-top: 20px; justify-self: center; display: inline-flex; align-items: center; }
+  .cs__plus { width: 47px; height: 47px; border-radius: 50%; background: var(--color-action-primary); display: grid; place-items: center; transition: background-color var(--dur) var(--ease); }
+  .cs__plus img { transition: transform var(--dur) var(--ease); }
+  .cs__plus:global(.is-hover) img { transform: rotate(90deg); }
+  .cs__send { height: 47px; padding: 0 40px; border-radius: 100px; background: var(--neutral-900); color: #fff; display: inline-flex; align-items: center; font-weight: 500; transition: background-color var(--dur) var(--ease); }
+  .cs__submit:hover .cs__send { background: var(--color-action-dark-hover); }
+  .cs__terms { margin-top: 4px; text-align: center; font-size: 14px; color: var(--color-text-secondary); }
+  .cs__terms a, .cs__call a { color: var(--color-action-primary); text-decoration: underline; }
+  .cs__status:empty { display: none; }
+  .cs__status { text-align: center; font-size: 14px; }
+  .cs__call { text-align: center; font-weight: 500; font-size: 14px; line-height: 1.4; text-transform: uppercase; }
+
+  @media (max-width: 991px) {
+    .cs__box { grid-template-columns: 1fr; border-radius: 32px; }
+    .cs__photo { min-height: 560px; border-radius: 32px; }
+  }
+  @media (max-width: 767px) {
+    .cs { padding: 0 12px; }
+    .cs__photo { min-height: 460px; }
+    .cs__meta { left: 24px; right: 24px; top: 24px; font-size: 14px; }
+    .cs__head { bottom: 40px; }
+    .cs__formwrap { padding: 40px 20px; gap: 32px; }
+  }
+</style>

@@ -1,0 +1,98 @@
+---
+import LinkButton from '@/components/ui/LinkButton.astro';
+import { services } from '@/data/services';
+---
+
+<section class="sl">
+  <div class="container">
+    <div class="sl__head" data-reveal>
+      <p class="section-label">[ What We Do ]</p>
+      <div class="sl__row">
+        <h2 class="h2">Our Services.</h2>
+        <LinkButton href="/contact" label="Start A Project" />
+      </div>
+    </div>
+    <div class="sl__list">
+      {
+        services.map((s) => (
+          <article class="srow" data-reveal data-hover>
+            <div class="srow__top">
+              <span class="srow__num">( {s.number.padStart(3, '0')} )</span>
+              <h3 class="srow__name">
+                <a href={`/services/${s.slug}`}>{s.name}</a>
+              </h3>
+              <a class="srow__plus" href={`/services/${s.slug}`} aria-label={`${s.name} details`} data-hover-item>
+                <img src="/icons/plus-white.svg" alt="" width="15" height="15" />
+              </a>
+            </div>
+            <div class="srow__body">
+              <span class="srow__icon">
+                <img src={s.rowIcon} alt="" width="60" height="60" />
+              </span>
+              <a class="srow__details" href={`/services/${s.slug}`}>
+                View Details <img class="arrow-nudge" src="/icons/arrow-12.svg" alt="" width="12" height="12" />
+              </a>
+              <div class="srow__copy">
+                <p class="srow__text">{s.long}</p>
+                <ul class="srow__tags">
+                  {s.tags.map((t) => <li>{t}</li>)}
+                </ul>
+              </div>
+              <a class="srow__media zoom-img" href={`/services/${s.slug}`} tabindex="-1" aria-hidden="true">
+                <img src={s.rowImage} alt={s.rowImageAlt} width="212" height="162" loading="lazy" />
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .sl { padding: 100px 0 140px; }
+  .sl__head { display: grid; gap: 20px; }
+  .sl__row { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+  .sl__list { margin-top: 60px; display: grid; gap: 20px; }
+  .srow { padding-bottom: 40px; border-bottom: 1px solid #ddd; }
+  .srow__top { display: grid; grid-template-columns: 296px minmax(0, 1fr) 40px; align-items: end; padding: 32px 0 40px; }
+  .srow__num { align-self: start; font-size: 18px; line-height: 1; letter-spacing: -0.05em; }
+  .srow__name { font-family: var(--font-heading); font-weight: 400; font-size: clamp(36px, 4.2vw, 60px); line-height: 1; letter-spacing: -0.04em; padding-right: 24px; }
+  .srow__plus {
+    width: 40px; height: 40px; border-radius: 20px; background: var(--neutral-900); display: grid; place-items: center;
+    transition: background-color var(--dur) var(--ease);
+  }
+  .srow__plus img { transition: transform var(--dur) var(--ease); }
+  .srow__plus:global(.is-hover) { background: var(--color-action-primary); }
+  .srow__plus:global(.is-hover) img { transform: rotate(90deg); }
+  .srow__body { padding-top: 20px; display: grid; grid-template-columns: 112px 184px minmax(0, 592px) minmax(24px, 60px) 212px; grid-template-rows: 60px 1fr 28px; }
+  .srow__icon { grid-area: 1 / 1; width: 60px; height: 60px; border-radius: 12px; overflow: hidden; }
+  .srow__icon img { width: 60px; height: 60px; }
+  .srow__details { grid-area: 3 / 1 / 4 / 3; align-self: end; display: inline-flex; align-items: center; gap: 6px; padding-block: 6px; line-height: 1; letter-spacing: -0.01em; }
+  .srow__copy { grid-area: 1 / 3 / 4 / 4; display: grid; gap: 32px; align-content: start; }
+  .srow__text { color: var(--color-text-secondary); line-height: 24px; letter-spacing: -0.01em; }
+  .srow__tags { display: grid; grid-template-columns: repeat(2, minmax(0, 260px)); gap: 20px 12px; }
+  .srow__tags li { display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 1; text-transform: uppercase; }
+  .srow__tags li::before { content: ''; width: 6px; height: 6px; border-radius: 2px; background: var(--color-bg-brand); flex: none; }
+  .srow__media { grid-area: 1 / 5 / 4 / 6; height: 162px; border-radius: 20px; background: var(--color-bg-subtle); }
+  .srow__media img { width: 100%; height: 100%; object-fit: cover; }
+  .srow:hover .srow__media img { transform: scale(1.04); }
+
+  @media (max-width: 991px) {
+    .srow__top { grid-template-columns: 96px minmax(0, 1fr) 40px; }
+    .srow__body { grid-template-columns: 76px minmax(0, 1fr) 200px; grid-template-rows: auto auto; column-gap: 24px; row-gap: 20px; }
+    .srow__icon { grid-area: 1 / 1; }
+    .srow__copy { grid-area: 1 / 2 / 2 / 3; }
+    .srow__media { grid-area: 1 / 3 / 2 / 4; }
+    .srow__details { grid-area: 2 / 2; }
+  }
+  @media (max-width: 767px) {
+    .sl__row { flex-direction: column; align-items: flex-start; }
+    .srow__top { grid-template-columns: minmax(0, 1fr) 40px; row-gap: 16px; padding: 24px 0 24px; }
+    .srow__num { grid-column: 1 / -1; }
+    .srow__body { grid-template-columns: 1fr; }
+    .srow__icon, .srow__copy, .srow__media, .srow__details { grid-area: auto; }
+    .srow__media { height: 200px; }
+    .srow__tags { grid-template-columns: 1fr 1fr; }
+  }
+</style>

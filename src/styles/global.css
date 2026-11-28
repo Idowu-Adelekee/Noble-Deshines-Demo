@@ -1,0 +1,108 @@
+@import './tokens.css';
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; scroll-behavior: auto; }
+body {
+  margin: 0;
+  background: var(--color-bg-page);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.37;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img, video, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+h1, h2, h3, h4, h5, h6, p { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+input, textarea, select { font: inherit; color: inherit; }
+
+:focus-visible { outline: 2px solid var(--color-border-brand); outline-offset: 3px; border-radius: 4px; }
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.container-wide { max-width: var(--container-wide); }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+/* ---- Type helpers (text styles) ---- */
+.h1 { font-family: var(--font-heading); font-weight: 400; font-size: clamp(44px, 6vw, 72px); line-height: 1.05; letter-spacing: -0.045em; }
+.h2 { font-family: var(--font-heading); font-weight: 400; font-size: clamp(32px, 4.2vw, 44px); line-height: 1.1; letter-spacing: -0.045em; }
+.h3 { font-family: var(--font-heading); font-weight: 400; font-size: clamp(26px, 3vw, 32px); line-height: 1.2; letter-spacing: -0.03em; }
+.h4 { font-family: var(--font-heading); font-weight: 400; font-size: 24px; line-height: 1.2; letter-spacing: -0.01em; }
+.body-l { font-size: 18px; line-height: 1.55; color: var(--color-text-secondary); }
+.body-m { font-size: 16px; line-height: 1.37; color: var(--color-text-secondary); }
+.muted { color: var(--color-text-secondary); }
+.accent { color: var(--color-bg-brand); }
+.pale { opacity: 0.5; }
+
+/* [ Section Label ] */
+.section-label { font-size: 16px; line-height: 1.12; color: var(--color-text-primary); }
+.section-label.is-inverse { color: var(--color-text-inverse); }
+
+/* ---- Link button: magenta arrow circle + dark pill (Ollyo "Button Plus") ---- */
+.link-btn { display: inline-flex; align-items: center; isolation: isolate; }
+.link-btn__icon {
+  width: 41px; height: 41px; border-radius: var(--radius-full);
+  background: var(--color-action-primary);
+  display: grid; place-items: center; flex: none;
+  transition: transform var(--dur) var(--ease), background-color var(--dur) var(--ease);
+}
+.link-btn__icon img { width: 24px; height: 24px; transition: transform var(--dur) var(--ease); }
+.link-btn__label {
+  height: 41px; display: inline-flex; align-items: center; padding-inline: 16px;
+  border-radius: var(--radius-full);
+  background: var(--color-action-dark); color: var(--color-text-inverse);
+  font-weight: 500; font-size: 16px; line-height: 1; white-space: nowrap;
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+.link-btn.is-light .link-btn__label { background: var(--color-action-light); color: var(--color-text-primary); }
+.link-btn:hover .link-btn__icon img { transform: translate(2px, -2px); }
+.link-btn:hover .link-btn__label { background: var(--color-action-dark-hover); }
+.link-btn.is-light:hover .link-btn__label { background: var(--color-action-light-hover); }
+
+/* Pill button */
+.btn {
+  display: inline-flex; align-items: center; gap: var(--space-xs);
+  height: 44px; padding-inline: var(--space-lg); border-radius: var(--radius-full);
+  font-weight: 500; font-size: 16px; white-space: nowrap;
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.btn--primary { background: var(--color-action-primary); color: var(--color-text-on-brand); }
+.btn--primary:hover { background: var(--color-action-primary-hover); }
+.btn--dark { background: var(--color-action-dark); color: var(--color-text-inverse); }
+.btn--dark:hover { background: var(--color-action-dark-hover); }
+.btn--outline { border: 1px solid var(--color-border-strong); }
+.btn--outline:hover { background: var(--color-action-light-hover); }
+
+/* Underline link (Ollyo text links) */
+.u-link { text-decoration: underline; text-decoration-color: currentColor; text-underline-offset: 3px; transition: text-decoration-color var(--dur) var(--ease); }
+.u-link:hover { text-decoration-color: transparent; }
+
+/* Card image zoom (Ollyo IX: 104% on hover, 1.1s, desktop only) */
+.zoom-img { overflow: hidden; }
+.zoom-img img { transition: transform 1.1s var(--ease); }
+@media (hover: hover) and (pointer: fine) {
+  .zoom-card:hover .zoom-img img, .zoom-img:hover img { transform: scale(1.04); }
+}
+
+/* Arrow nudge used in text links and cards */
+.arrow-nudge { transition: transform var(--dur) var(--ease); }
+.zoom-card:hover .arrow-nudge, a:hover > .arrow-nudge { transform: translate(2px, -2px); }
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+}
