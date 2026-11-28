@@ -1,20 +1,24 @@
 ---
 import LinkButton from '@/components/ui/LinkButton.astro';
-import { testimonials as all } from '@/data/testimonials';
+import type { TestimonialItem } from '@/lib/content';
 interface Props {
+  /** from WordPress (wp-admin > Testimonials) via getTestimonials() */
+  items: TestimonialItem[];
   label?: string;
   title?: string;
-  /** names to show, in order (defaults to all four) */
+  /** names to show, in order (defaults to all); falls back to the first ones if a name is gone */
   only?: string[];
   quotes?: boolean;
 }
 const {
+  items,
   label = '[ Client’s Feedback ]',
   title = 'Kind words from the teams we work with.',
   only,
   quotes = true,
 } = Astro.props;
-const testimonials = only ? only.map((n) => all.find((t) => t.name === n)!) : all;
+const picked = only ? only.map((n) => items.find((t) => t.name === n)).filter((t): t is TestimonialItem => !!t) : items;
+const testimonials = only && picked.length < only.length ? items.slice(0, only.length) : picked;
 ---
 
 <section class="tm-sec">

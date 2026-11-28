@@ -8,6 +8,12 @@ import FaqSplit from '@/components/sections/FaqSplit.astro';
 import Testimonials from '@/components/home/Testimonials.astro';
 import HireUs from '@/components/sections/HireUs.astro';
 import { servicesFaqs } from '@/data/faqs';
+import { getTestimonials } from '@/lib/content';
+
+// Rendered on request so testimonials edited in WordPress appear here.
+export const prerender = false;
+Astro.response.headers.set('Cache-Control', 'public, max-age=60, stale-while-revalidate=300');
+const testimonials = await getTestimonials();
 ---
 
 <BaseLayout
@@ -28,6 +34,6 @@ import { servicesFaqs } from '@/data/faqs';
     text="Set up a short call and we’ll map out the first steps together."
     items={servicesFaqs}
   />
-  <Testimonials label="[ Client Stories ]" title="Results our partners measure after launch." only={['Dino Smith', 'Jason Fred', 'Yusuf Akorede']} quotes={false} />
+  <Testimonials items={testimonials} label="[ Client Stories ]" title="Results our partners measure after launch." only={['Dino Smith', 'Jason Fred', 'Yusuf Akorede']} quotes={false} />
   <HireUs title="Hire Us!" text="Branding, web, content or marketing. Tell us what you need and we’ll scope it with you." />
 </BaseLayout>

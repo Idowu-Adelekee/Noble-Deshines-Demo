@@ -36,6 +36,18 @@ nobledeshines.com by the Astro site.
 - If no video is chosen or WordPress is down, the hero shows the built-in cover image instead.
 - Video: MP4 (H.264), 1920 x 1080, ideally under 15 MB.
 
+## Featured Works and Testimonials (wp-admin > Featured Works / Testimonials)
+
+- `mu-plugins/noble-content.php` adds both lists. Each item has a title, an image ("Cover image" or
+  "Photo" in the right column), a few fields, and an **Order** number (lower shows first).
+  Only published items appear.
+- Featured Works feed the homepage Works section. Testimonials feed the homepage, About and Services
+  pages (Services shows Dino Smith, Jason Fred and Yusuf Akorede, or the first three if those are gone).
+- The site reads `/wp-json/noble/v1/works` and `/wp-json/noble/v1/testimonials` (`src/lib/content.ts`,
+  60 s cache) and falls back to `src/data/projects.ts` and `src/data/testimonials.ts`.
+- The 4 works and 4 testimonials were imported once on 2026-11-29 from `noble-content-seed.json`
+  (the server copy is now an empty stub; the `noble_content_seeded` option blocks re-runs).
+
 ## Files
 
 - `mu-plugins/noble-headless.php`: installed in `wp-content/mu-plugins/` on the CMS. Sends CMS

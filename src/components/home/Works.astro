@@ -1,6 +1,8 @@
 ---
 import LinkButton from '@/components/ui/LinkButton.astro';
-import { homeWorks } from '@/data/projects';
+import type { WorkCard } from '@/lib/content';
+interface Props { works: WorkCard[] }
+const { works } = Astro.props;
 ---
 
 <section class="works-sec">
@@ -12,7 +14,7 @@ import { homeWorks } from '@/data/projects';
           <h2 class="works__title">Works</h2>
         </div>
         <div class="works__steps" data-works-steps aria-hidden="true">
-          {homeWorks.map(() => <span />)}
+          {works.map(() => <span />)}
         </div>
       </div>
       <LinkButton href="/projects" label="View All Work" />
@@ -20,8 +22,8 @@ import { homeWorks } from '@/data/projects';
 
     <div class="works__track" data-works>
       {
-        homeWorks.map((p) => (
-          <a href={p.detail ? `/projects/${p.slug}` : '/projects'} class="work zoom-card">
+        works.map((p) => (
+          <a href={p.link} class="work zoom-card" {...(/^https?:/.test(p.link) ? { target: '_blank', rel: 'noopener' } : {})}>
             <span class="zoom-img work__media">
               <img src={p.cover} alt={`${p.name} website`} width="765" height="520" loading="lazy" />
             </span>
@@ -38,7 +40,7 @@ import { homeWorks } from '@/data/projects';
                 </span>
                 <span class="work__meta-item">
                   <span class="work__label">Services</span>
-                  <span class="work__value">{p.tags[0] === 'Website' ? 'Web Design' : p.tags[0]}</span>
+                  <span class="work__value">{p.service}</span>
                 </span>
               </span>
             </span>

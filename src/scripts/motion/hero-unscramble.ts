@@ -1,13 +1,14 @@
 /**
  * Hero headline intro: the letters of "Bold" and "Clear" first appear jumbled
- * ("Brle, Colad"), hold for a beat, then glide home one after another, turning
- * magenta as each one lands. Letters are laid out in their real spots and offset
+ * ("Brle & Colad") in the loader's orange, hold for a beat, then glide home one
+ * after another, each turning the primary magenta as it lands. Letters are laid out in their real spots and offset
  * into the jumbled spelling, so it works at any width.
  */
 import { gsap } from 'gsap';
 
 // slot -> letter index. Letters are B o l d C l e a r (0..8); slots 0-3 are "Bold", 4-8 "Clear".
-const ORDER = [0, 8, 2, 6, 4, 1, 5, 7, 3]; // Brle, Colad
+const ORDER = [0, 8, 2, 6, 4, 1, 5, 7, 3]; // Brle & Colad
+const JUMBLE = '#FF9D00'; // orange from the loading screen
 
 export function initHeroUnscramble(whenReady: (fn: () => void) => void) {
   const h1 = document.querySelector<HTMLElement>('[data-unscramble-title]');
@@ -40,9 +41,8 @@ export function initHeroUnscramble(whenReady: (fn: () => void) => void) {
 
   const run = () => {
     const from = measure();
-    const ink = getComputedStyle(h1).color;
     const brand = getComputedStyle(letters[0]).color;
-    gsap.set(letters, { x: (i) => from[i].x, y: (i) => from[i].y, color: ink, opacity: 0, position: 'relative' });
+    gsap.set(letters, { x: (i) => from[i].x, y: (i) => from[i].y, color: JUMBLE, opacity: 0, position: 'relative' });
     root.classList.remove('nd-unscramble');
 
     const tl = gsap.timeline({

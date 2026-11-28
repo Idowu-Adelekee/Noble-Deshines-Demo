@@ -1,6 +1,7 @@
 ---
 import { site } from '@/config/site';
 import { footerNav } from '@/config/navigation';
+import LinkButton from '@/components/ui/LinkButton.astro';
 const year = new Date().getFullYear();
 ---
 
@@ -36,8 +37,7 @@ const year = new Date().getFullYear();
   <div class="footer__info" data-reveal>
     <p class="section-label">[ Agency Info ]</p>
     <a class="footer__mail" href={`mailto:${site.email}`}>{site.email}</a>
-    <a class="footer__phone" href={site.phoneHref}>{site.phone}</a>
-    <p class="footer__phone">(New Projects / Business)</p>
+    <div class="footer__wa"><LinkButton href={site.whatsapp} label="Chat on WhatsApp" external /></div>
   </div>
 
   <div class="footer__word" aria-hidden="true">{'NOBLE'.split('').map((ch) => <span class="footer__ch">{ch}</span>)}</div>
@@ -74,8 +74,7 @@ const year = new Date().getFullYear();
     word-break: break-word; transition: color var(--dur) var(--ease);
   }
   .footer__mail:hover { color: var(--color-text-link); }
-  .footer__phone { font-size: 16px; line-height: 1; letter-spacing: -0.02em; }
-  a.footer__phone { margin-top: 40px; margin-bottom: 8px; }
+  .footer__wa { margin-top: 36px; }
 
   /* Giant edge-to-edge wordmark. Each letter carries its own gradient (background-clip
      only paints inside the box that owns the background, so it must sit on the letters

@@ -9,6 +9,12 @@ import TestimonialCarousel from '@/components/sections/TestimonialCarousel.astro
 import FaqSplit from '@/components/sections/FaqSplit.astro';
 import HireUs from '@/components/sections/HireUs.astro';
 import { aboutFaqs } from '@/data/faqs';
+import { getTestimonials } from '@/lib/content';
+
+// Rendered on request so testimonials edited in WordPress appear here.
+export const prerender = false;
+Astro.response.headers.set('Cache-Control', 'public, max-age=60, stale-while-revalidate=300');
+const testimonials = await getTestimonials();
 ---
 
 <BaseLayout
@@ -24,7 +30,7 @@ import { aboutFaqs } from '@/data/faqs';
   <Values />
   <Milestones />
   <Pricing />
-  <TestimonialCarousel title="What our clients say after launch." />
+  <TestimonialCarousel items={testimonials} title="What our clients say after launch." />
   <FaqSplit
     label="[ Good To Know ]"
     title="Everything you want to know about us"

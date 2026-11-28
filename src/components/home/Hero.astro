@@ -22,8 +22,8 @@ const motes = Array.from({ length: 22 }, (_, i) => ({
       <script is:inline>
         if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('nd-unscramble');
       </script>
-      <h1 class="hero__title" aria-label="We Design Bold, Clear Digital Experiences." data-unscramble-title>
-        We Design <span class="accent" aria-hidden="true">{[...'Bold'].map((c) => <span class="hero__ul" data-ul>{c}</span>)}</span>, <span class="accent" aria-hidden="true">{[...'Clear'].map((c) => <span class="hero__ul" data-ul>{c}</span>)}</span> Digital Experiences.
+      <h1 class="hero__title" aria-label="We Design Bold & Clear Digital Experiences." data-unscramble-title>
+        We Design <span class="accent" aria-hidden="true">{[...'Bold'].map((c) => <span class="hero__ul" data-ul>{c}</span>)}</span> &amp; <span class="accent" aria-hidden="true">{[...'Clear'].map((c) => <span class="hero__ul" data-ul>{c}</span>)}</span> Digital Experiences.
       </h1>
       <div data-intro="rise"><LinkButton href={site.whatsapp} label="Chat on WhatsApp" external /></div>
     </div>

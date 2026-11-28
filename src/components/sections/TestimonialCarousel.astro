@@ -1,11 +1,13 @@
 ---
 /** Peeking testimonial carousel (About / Services): photo card + quote card, round arrows top right. */
-import { testimonials } from '@/data/testimonials';
+import type { TestimonialItem } from '@/lib/content';
 interface Props {
+  /** from WordPress (wp-admin > Testimonials) via getTestimonials() */
+  items: TestimonialItem[];
   label?: string;
   title: string;
 }
-const { label = '[ Client’s Feedback ]', title } = Astro.props;
+const { items: testimonials, label = '[ Client’s Feedback ]', title } = Astro.props;
 ---
 
 <section class="tc-sec" id="testimonials">
@@ -32,7 +34,7 @@ const { label = '[ Client’s Feedback ]', title } = Astro.props;
               <article class="tc__card">
                 <div class="tc__photo">
                   <div class="tc__frame zoom-img">
-                    <img src={x.cardPhoto} alt={x.name} width="436" height="444" loading="lazy" />
+                    <img src={x.photo} alt={x.name} width="436" height="444" loading="lazy" />
                   </div>
                 </div>
                 <div class="tc__body">

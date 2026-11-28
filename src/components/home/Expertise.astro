@@ -1,5 +1,6 @@
 ---
 import { services } from '@/data/services';
+import LinkButton from '@/components/ui/LinkButton.astro';
 ---
 
 <section class="expertise">
@@ -11,7 +12,7 @@ import { services } from '@/data/services';
       </div>
       <div class="split__aside">
         <p class="split__text">One team, four crafts, so your brand looks and sounds like itself everywhere.</p>
-        <a href="/services" class="split__more">View More <img class="arrow-nudge" src="/icons/arrow-12.svg" alt="" width="12" height="12" /></a>
+        <LinkButton href="/services" label="View More" />
       </div>
     </div>
 
@@ -58,7 +59,6 @@ import { services } from '@/data/services';
   .split__head { display: grid; gap: 20px; }
   .split__aside { width: 310px; display: grid; gap: 24px; justify-items: start; }
   .split__text { color: var(--color-text-secondary); line-height: 24px; letter-spacing: -0.03em; }
-  .split__more { display: inline-flex; align-items: center; gap: 6px; padding-block: 6px; font-weight: 600; line-height: 1; }
 
   .services { display: grid; gap: 16px; }
   .service { display: grid; grid-template-columns: 60px minmax(0, 1fr); column-gap: 12px; align-items: start; }
@@ -84,7 +84,10 @@ import { services } from '@/data/services';
   .service__arrow-tone { position: absolute; inset: 0; background: var(--tint); opacity: 0.5; transition: opacity 0.7s var(--ease); }
   .service__arrow img { position: relative; z-index: 1; transition: transform var(--dur) var(--ease); }
   .service__more-label { text-transform: uppercase; line-height: 1; letter-spacing: -0.03em; white-space: nowrap; }
-  .service:hover .service__tone, .service:hover .service__arrow-tone { opacity: 1; }
+  .service__tone, .service__arrow-tone { transition: opacity 0.7s var(--ease), background-color 0.5s var(--ease); }
+  .service:hover .service__tone, .service:hover .service__arrow-tone { opacity: 1; background: var(--color-bg-brand); }
+  .service__icon img, .service__arrow img { transition: transform var(--dur) var(--ease), filter 0.5s var(--ease); }
+  .service:hover .service__icon img, .service:hover .service__arrow img { filter: brightness(0) invert(1); }
   .service:hover .service__arrow img { transform: translate(1px, -1px); }
 
   @media (max-width: 1279px) {

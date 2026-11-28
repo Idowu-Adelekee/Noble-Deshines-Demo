@@ -1,0 +1,74 @@
+{
+ "works": [
+  {
+   "name": "Lady Pharmacists",
+   "year": "2025",
+   "industry": "Healthcare",
+   "service": "Web Design",
+   "link": "/projects/lady-pharmacists",
+   "cover_url": "https://nobledeshines.com/images/projects/association-of-lady-pharmacists-cover.jpg"
+  },
+  {
+   "name": "FAB Treasure",
+   "year": "2025",
+   "industry": "Nonprofit",
+   "service": "Web Design",
+   "link": "/projects/fab-treasure-foundation",
+   "cover_url": "https://nobledeshines.com/images/projects/fab-treasure-foundation-cover.jpg"
+  },
+  {
+   "name": "AL-Hidaayah",
+   "year": "2025",
+   "industry": "Nonprofit",
+   "service": "Web Design",
+   "link": "/projects",
+   "cover_url": "https://nobledeshines.com/images/projects/al-hidaayah-cover.jpg"
+  },
+  {
+   "name": "Augie’s Restaurant",
+   "year": "2025",
+   "industry": "Restaurant",
+   "service": "Web Design",
+   "link": "/projects",
+   "cover_url": "https://nobledeshines.com/images/projects/augies-restaurant-cover.jpg"
+  }
+ ],
+ "testimonials": [
+  {
+   "name": "Jason Fred",
+   "role": "Head of Design, GandW",
+   "quote": "Noble Deshines is the dream come to life of how you want to collaborate. They always exceed, surprise and push your expectations.",
+   "stat": "4-8",
+   "stat_label": "Weeks to Launch",
+   "photo_url": "https://nobledeshines.com/images/testimonials/jason.png",
+   "avatar_url": "https://nobledeshines.com/images/testimonials/jason-avatar.png"
+  },
+  {
+   "name": "Gabriel Amos",
+   "role": "Vice President, Zurey Survey",
+   "quote": "Such a creative and thoughtful team of consultants and designers. Our work together was complex. They’re brilliant at what they do!",
+   "stat": "5.0",
+   "stat_label": "Client Rating",
+   "photo_url": "https://nobledeshines.com/images/testimonials/gabriel.png",
+   "avatar_url": "https://nobledeshines.com/images/testimonials/gabriel-avatar.png"
+  },
+  {
+   "name": "Dino Smith",
+   "role": "Founder, Dandelion Painting",
+   "quote": "My conversions took off since we launched. The new site ranks better and customers finally find us on their own.",
+   "stat": "3×",
+   "stat_label": "More Enquiries",
+   "photo_url": "https://nobledeshines.com/images/testimonials/dino.png",
+   "avatar_url": "https://nobledeshines.com/images/testimonials/dino-avatar.png"
+  },
+  {
+   "name": "Yusuf Akorede",
+   "role": "CCO, Payzap",
+   "quote": "They are true innovative designers and thinkers. Their commitment to the craft of web design is unparalleled.",
+   "stat": "100%",
+   "stat_label": "On-Time Delivery",
+   "photo_url": "https://nobledeshines.com/images/testimonials/yusuf.png",
+   "avatar_url": "https://nobledeshines.com/images/testimonials/yusuf-avatar.png"
+  }
+ ]
+}

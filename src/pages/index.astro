@@ -13,11 +13,12 @@ import Articles from '@/components/home/Articles.astro';
 import ContactBlock from '@/components/home/ContactBlock.astro';
 import { homeFaqs } from '@/data/faqs';
 import { getHomeMedia } from '@/lib/home';
+import { getWorks, getTestimonials } from '@/lib/content';
 
 // Rendered on request so the latest WordPress articles appear on the homepage.
 export const prerender = false;
 Astro.response.headers.set('Cache-Control', 'public, max-age=60, stale-while-revalidate=300');
-const media = await getHomeMedia();
+const [media, works, testimonials] = await Promise.all([getHomeMedia(), getWorks(), getTestimonials()]);
 ---
 
 <BaseLayout
@@ -30,11 +31,11 @@ const media = await getHomeMedia();
   <Hero reel={media.reel} />
   <About />
   <Expertise />
-  <Works />
+  <Works works={works} />
   <Process />
   <Showreel />
   <Calculator />
-  <Testimonials />
+  <Testimonials items={testimonials} />
   <Faq />
   <Articles />
   <ContactBlock />

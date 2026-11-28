@@ -1,4 +1,5 @@
 ---
+import LinkButton from '@/components/ui/LinkButton.astro';
 ---
 
 <section class="about">
@@ -9,9 +10,7 @@
         Meet Noble <span class="accent">Deshines</span>, <span class="about__soft">an agency</span> for brands that refuse to blend in.
       </h2>
       <p class="about__text">Strategy, design and development live under one roof, so your website, brand and campaigns all speak the same language.</p>
-      <a href="/about" class="about__link u-link" data-hover>
-        Discover More <img class="arrow-nudge" src="/icons/arrow-small.svg" alt="" width="11" height="11" />
-      </a>
+      <LinkButton href="/about" label="Discover More" class="about__link" />
     </div>
 
     <div class="about__visual" data-reveal>
@@ -43,7 +42,7 @@
   .about__title { text-transform: capitalize; text-wrap: pretty; }
   .about__soft { color: rgba(5, 0, 32, 0.4); }
   .about__text { max-width: 493px; color: var(--color-text-secondary); line-height: 24px; letter-spacing: -0.01em; }
-  .about__link { display: inline-flex; align-items: center; gap: 4px; align-self: flex-start; padding-block: 4px; line-height: 1; letter-spacing: -0.01em; margin-top: 4px; }
+  .about__copy :global(.about__link) { align-self: flex-start; margin-top: 8px; }
 
   .about__visual { position: relative; width: 576px; height: 459px; flex: none; }
   .about__caption { position: absolute; left: 290px; top: 0; text-transform: capitalize; line-height: 1; letter-spacing: -0.005em; white-space: nowrap; }
