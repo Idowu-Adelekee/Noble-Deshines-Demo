@@ -7,6 +7,7 @@ import SdFaq from '@/components/service-detail/SdFaq.astro';
 import ContactSplit from '@/components/sections/ContactSplit.astro';
 import { services } from '@/data/services';
 import { serviceDetails } from '@/data/serviceDetails';
+import { service as serviceLd } from '@/lib/seo';
 
 export function getStaticPaths() {
   return services.map((service) => ({
@@ -16,9 +17,44 @@ export function getStaticPaths() {
 }
 
 const { service, detail } = Astro.props;
+
+const seo: Record<string, { title: string; description: string; price?: string; unit?: string }> = {
+  'branding-identity': {
+    title: 'Branding and Brand Identity Design in Abuja | Noble Deshines',
+    description: 'Logo design, brand strategy, visual identity and brand guidelines from an Abuja studio. Brand Builder packages start at $999, fixed price and agreed upfront.',
+    price: '999',
+    unit: 'per project',
+  },
+  'creative-content': {
+    title: 'Creative Content and Copywriting Agency | Noble Deshines',
+    description: 'Campaigns, social media graphics and copywriting planned with you and made to stop the scroll. Monthly content plans with clear quotes and no surprise invoices.',
+  },
+  'ui-ux-web-development': {
+    title: 'Web Design and Development in Nigeria | Noble Deshines',
+    description: 'UI/UX design and fast, responsive websites, landing pages and e-commerce built in Abuja. Website Pro plans from $499 a month cover design, updates and SEO.',
+    price: '499',
+    unit: 'per month',
+  },
+  'marketing-strategy': {
+    title: 'Digital Marketing and Strategy in Abuja | Noble Deshines',
+    description: 'Digital strategy, social media management, ad visuals and analytics that work together. Marketing Momentum plans start at $199 a month, measured monthly.',
+    price: '199',
+    unit: 'per month',
+  },
+};
+const s = seo[service.slug];
 ---
 
-<BaseLayout title={service.name} description={service.long}>
+<BaseLayout
+  title={service.name}
+  seoTitle={s.title}
+  description={s.description}
+  ogLabel="Service"
+  cardImage={service.rowImage}
+  faq={detail.faqs}
+  crumbs={[{ name: 'Home', path: '/' }, { name: 'Services', path: '/services/' }, { name: service.name, path: `/services/${service.slug}/` }]}
+  schema={[serviceLd({ name: service.name, description: s.description, path: `/services/${service.slug}/`, image: service.rowImage, price: s.price, unit: s.unit })]}
+>
   <SdHero number={service.number} name={service.name} lede={service.long} image={service.rowImage} alt={detail.heroAlt} tags={detail.heroTags} />
   <SdOverview slug={service.slug} title={detail.overviewTitle} paragraphs={detail.overview} images={detail.overviewImages} />
   <SdBlocks detail={detail} />

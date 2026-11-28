@@ -11,9 +11,16 @@ import Testimonials from '@/components/home/Testimonials.astro';
 import Faq from '@/components/home/Faq.astro';
 import Articles from '@/components/home/Articles.astro';
 import ContactBlock from '@/components/home/ContactBlock.astro';
+import { homeFaqs } from '@/data/faqs';
 ---
 
-<BaseLayout>
+<BaseLayout
+  seoTitle="Noble Deshines | Creative Agency in Abuja, Nigeria"
+  description="Noble Deshines is an Abuja creative agency for branding, websites, UI/UX, content and marketing. One senior team from first idea to launch. Book a free call."
+  ogLabel="Creative Agency in Abuja"
+  imageAlt="Noble Deshines, creative agency in Abuja for branding, web design and marketing"
+  faq={homeFaqs}
+>
   <Hero />
   <About />
   <Expertise />

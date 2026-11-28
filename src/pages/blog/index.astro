@@ -10,7 +10,14 @@ import { blogFaqs } from '@/data/faqs';
 const [latest, ...rest] = posts;
 ---
 
-<BaseLayout title="Blog" description="Notes from Noble Deshines on brands, design and websites that bring in customers.">
+<BaseLayout
+  title="Blog"
+  seoTitle="Blog: Branding, Web Design and Strategy | Noble Deshines"
+  description="Practical articles from the Noble Deshines team on websites that convert, branding, UX and marketing strategy, written from real client projects."
+  ogLabel="Our Blog"
+  cardImage={posts[0].cover}
+  faq={blogFaqs}
+>
   <section class="bl">
     <div class="container">
       <PageIntro label="[ Our Blog ]" code="(ND · 06)" title="Latest Article" />

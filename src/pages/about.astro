@@ -11,7 +11,14 @@ import HireUs from '@/components/sections/HireUs.astro';
 import { aboutFaqs } from '@/data/faqs';
 ---
 
-<BaseLayout title="About Us" description="Meet Noble Deshines, a small Abuja team of designers, developers and marketers building brands people come back to.">
+<BaseLayout
+  title="About Us"
+  seoTitle="About Noble Deshines | Abuja Branding and Web Design Team"
+  description="Meet the Noble Deshines team in Abuja: designers, developers and marketers building brands and websites that grow. See our values, milestones and pricing."
+  ogLabel="About Us"
+  cardImage="/images/team/team-strip.jpg"
+  faq={aboutFaqs}
+>
   <AboutHero />
   <WhoWeAre />
   <Values />

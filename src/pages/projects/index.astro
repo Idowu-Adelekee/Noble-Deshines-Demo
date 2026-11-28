@@ -7,7 +7,14 @@ import { caseStudies } from '@/data/projects';
 import { projectsFaqs } from '@/data/faqs';
 ---
 
-<BaseLayout title="Projects" description="Selected websites by Noble Deshines: real estate, nonprofits, fashion, insurance and podcasts, designed and built to bring in customers.">
+<BaseLayout
+  title="Projects"
+  seoTitle="Website Design Portfolio and Case Studies | Noble Deshines"
+  description="Websites we designed and built for real estate, nonprofits, fashion, insurance and podcasts. See the challenge, the solution and the results for each project."
+  ogLabel="Recent Works"
+  cardImage="/images/projects/lelia-homes-cover.jpg"
+  faq={projectsFaqs}
+>
   <section class="pj">
     <div class="container">
       <PageIntro label="[ Featured Works ]" code="(ND · 06)" title="Recent Works" />

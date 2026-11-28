@@ -4,6 +4,7 @@ import PageIntro from '@/components/sections/PageIntro.astro';
 import LinkButton from '@/components/ui/LinkButton.astro';
 import ContactSplit from '@/components/sections/ContactSplit.astro';
 import { caseStudies, type Project } from '@/data/projects';
+import { abs, ORG_ID } from '@/lib/seo';
 
 export function getStaticPaths() {
   return caseStudies.map((project, i) => ({
@@ -23,9 +24,40 @@ const facts = [
   ['Market', p.market],
 ];
 const spans = ['is-8', 'is-4', 'is-6', 'is-6'];
+const seoDescriptions: Record<string, string> = {
+  "lelia-homes": "Lelia Homes case study: an image-led real estate website that presents luxury homes beautifully and turns visitors into qualified leads. By Noble Deshines.",
+  "fab-treasure-foundation": "FAB Treasure Foundation case study: a full nonprofit website redesign for a charity empowering the girl child, built for trust and donations. By Noble Deshines.",
+  "lady-pharmacists": "Association of Lady Pharmacists case study: a credible healthcare website showing the mission, events and member registration across Nigeria. By Noble Deshines.",
+  "tattu": "TATTU case study: a story-led fashion brand website with product showcases and clear paths to purchase, built in Webflow. Design by Noble Deshines, Abuja.",
+  "wavve-insurance": "Wavve Insurance case study: a landing page that makes insurance easy to understand, quick to trust and simple to sign up for. Design by Noble Deshines.",
+  "brilliant-boomers": "Brilliant Boomers case study: a bold podcast website that helps new listeners find episodes, meet the hosts and subscribe. Design by Noble Deshines, Abuja."
+};
+const seoDescription = seoDescriptions[p.slug] ?? p.summary;
+const caseLd = {
+  '@type': 'CreativeWork',
+  name: `${p.name} website`,
+  headline: d.challenge,
+  description: p.summary,
+  url: abs(`/projects/${p.slug}/`),
+  image: abs(p.cover),
+  dateCreated: p.year,
+  genre: p.industry,
+  keywords: [p.industry, p.services, p.platform].join(', '),
+  creator: { '@id': ORG_ID },
+  about: { '@type': 'Organization', name: p.client },
+};
 ---
 
-<BaseLayout title={p.name} description={p.summary}>
+<BaseLayout
+  title={p.name}
+  seoTitle={`${p.name} Website Case Study | Noble Deshines`}
+  description={seoDescription}
+  ogLabel={`Case Study · ${p.industry}`}
+  cardImage={p.cover}
+  imageAlt={`${p.name} website designed by Noble Deshines`}
+  crumbs={[{ name: 'Home', path: '/' }, { name: 'Projects', path: '/projects/' }, { name: p.name, path: `/projects/${p.slug}/` }]}
+  schema={[caseLd]}
+>
   <section class="cd">
     <div class="container">
       <PageIntro label="[ Project Details ]" code="(ND · Work)" title="" line />
