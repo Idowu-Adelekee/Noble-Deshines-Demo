@@ -1,0 +1,69 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import DocPage, { type DocSection } from '@/components/sections/DocPage.astro';
+
+const sections: DocSection[] = [
+  {
+    id: 'using-this-site', nav: 'Using This Site', title: 'Using This Site',
+    intro: 'By visiting this website you agree to these terms. If you do not agree with them, please do not use the site.',
+    items: [
+      { h: 'Who we are', p: 'Noble Deshines is a creative agency for branding, web, content and marketing, registered in Nigeria. In these terms, "we" means Noble Deshines and "you" means anyone who uses this site.' },
+      { h: 'Fair use', p: 'Browse, share and link to our pages freely. Do not copy the site, test its security without permission or use it to send spam or harmful code.' },
+      { h: 'Accuracy', p: 'We keep the content current, but case studies, prices and timelines are examples and may change without notice.' },
+    ],
+  },
+  {
+    id: 'enquiries', nav: 'Enquiries & Forms', title: 'Enquiries & Forms',
+    intro: 'Our contact form, WhatsApp and booking links are the quickest way to reach the team and start a conversation.',
+    items: [
+      { h: 'What you send', p: 'Share only information you are happy for our team to read. Never send passwords, payment details or confidential files through a form.' },
+      { h: 'How we reply', p: 'We answer new enquiries within two business days. A reply is not an offer; work starts only after both sides sign a written proposal.' },
+      { h: 'Your consent', p: 'By submitting a form you agree that we may contact you about your enquiry using the details you gave us.' },
+    ],
+  },
+  {
+    id: 'projects', nav: 'Projects & Payment', title: 'Projects & Payment',
+    intro: 'Every project has its own written proposal. Where that proposal differs from these terms, the proposal applies.',
+    items: [
+      { h: 'Scope and timing', p: 'The proposal sets the scope, deliverables, schedule and number of review rounds. Requests outside it are quoted separately.' },
+      { h: 'Fees and invoices', p: 'Invoices are due within 14 days. Larger projects are split into a deposit and milestone payments, all listed in the proposal.' },
+      { h: 'Ending a project', p: 'Either side may end a project with written notice. You pay for the work completed up to that date.' },
+    ],
+  },
+  {
+    id: 'ip', nav: 'Intellectual Property', title: 'Intellectual Property',
+    intro: 'Text, graphics and case studies on this website belong to Noble Deshines or to the clients who allowed us to show them.',
+    items: [
+      { h: 'Our work', p: 'Please do not reuse our portfolio images, copy or designs without our written permission.' },
+      { h: 'Your project', p: 'Once a project is paid in full, the final deliverables named in the proposal belong to you. We may show the work in our portfolio unless we agree otherwise.' },
+      { h: 'Third-party assets', p: 'Fonts, stock photos and tools used in a project keep their own licenses, which we pass on to you where needed.' },
+    ],
+  },
+  {
+    id: 'privacy', nav: 'Privacy', title: 'Privacy',
+    intro: 'We collect as little personal data as we can, and only to answer you and to run our projects.',
+    items: [
+      { h: 'What we keep', p: 'The name, email, company and message you enter in our forms, stored by our website host and our email service.' },
+      { h: 'Your rights', p: 'Ask us at any time to see, correct or delete the data we hold about you, and we will do so within 30 days.' },
+    ],
+  },
+  {
+    id: 'liability', nav: 'Liability & Changes', title: 'Liability & Changes',
+    intro: 'We work hard to keep this site and our services reliable, within reasonable limits.',
+    items: [
+      { h: 'Liability', p: 'We are not liable for indirect losses caused by using this site. For client projects, our liability is limited to the fees paid for that project.' },
+      { h: 'Updates to these terms', p: 'We may update these terms from time to time. The date at the top of this page always shows the current version.' },
+    ],
+  },
+];
+---
+
+<BaseLayout title="Terms & Conditions" description="The ground rules for using the Noble Deshines website, sending us a brief and working with our team.">
+  <DocPage
+    label="[ Legal ]"
+    title="Terms & Conditions"
+    lede="The ground rules for using the Noble Deshines website, sending us a brief and working with our team. Last updated November 2026."
+    sections={sections}
+    help={{ title: 'Questions about these terms?', text: 'Our team is happy to explain any part of this page before you send us a brief.', label: 'Contact Us', href: '/contact' }}
+  />
+</BaseLayout>

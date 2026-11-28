@@ -1,0 +1,87 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageIntro from '@/components/sections/PageIntro.astro';
+import SdFaq from '@/components/service-detail/SdFaq.astro';
+import HireUs from '@/components/sections/HireUs.astro';
+import { caseStudies } from '@/data/projects';
+import { projectsFaqs } from '@/data/faqs';
+---
+
+<BaseLayout title="Projects" description="Selected websites by Noble Deshines: real estate, nonprofits, fashion, insurance and podcasts, designed and built to bring in customers.">
+  <section class="pj">
+    <div class="container">
+      <PageIntro label="[ Featured Works ]" code="(ND · 06)" title="Recent Works" />
+      <div class="pj__list">
+        {
+          caseStudies.map((p, i) => (
+            <article class:list={['pcard', { 'is-flip': i % 2 === 1 }]} data-reveal>
+              <div class="pcard__info">
+                <div class="pcard__top">
+                  <div class="pcard__head">
+                    <h2 class="pcard__name">{p.name === 'FAB Treasure Foundation' ? 'FAB Treasure' : p.name}</h2>
+                    <p class="pcard__meta">
+                      {p.client} / <strong>{p.industry}</strong>, {p.year}
+                    </p>
+                  </div>
+                  <p class="pcard__summary">{p.summary}</p>
+                  <a class="pcard__link" href={`/projects/${p.slug}`}>
+                    View Project <img class="arrow-nudge" src="/icons/arrow-12.svg" alt="" width="12" height="12" />
+                  </a>
+                </div>
+                <dl class="pcard__facts">
+                  <div>
+                    <dt>Services</dt>
+                    <dd>{p.services}</dd>
+                  </div>
+                  <div>
+                    <dt>Tools</dt>
+                    {p.tools.map((t) => <dd>{t}</dd>)}
+                  </div>
+                </dl>
+              </div>
+              <a class="pcard__img zoom-card" href={`/projects/${p.slug}`} tabindex="-1" aria-hidden="true">
+                <img src={p.cover} alt="" width="572" height="476" loading={i < 2 ? 'eager' : 'lazy'} />
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+  <SdFaq title="Planning a project? Here’s what to know" items={projectsFaqs} />
+  <HireUs title="Hire Us!!" text="Tell us what you are launching next and we will shape the work around it." />
+</BaseLayout>
+
+<style>
+  .pj { padding: 140px 0 70px; }
+  .pj__list { margin-top: 60px; display: grid; gap: 20px; }
+  .pcard { padding: 8px; border-radius: 32px; background: var(--color-bg-surface); display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .pcard.is-flip .pcard__info { order: 2; }
+  .pcard__info { padding: 32px; border-radius: 24px; background: #f6f7f9; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; }
+  .pcard__top { display: grid; gap: 12px; justify-items: start; }
+  .pcard__head { width: 100%; padding-bottom: 16px; border-bottom: 1px solid rgba(5, 0, 32, 0.1); display: grid; gap: 12px; }
+  .pcard__name { font-family: var(--font-heading); font-weight: 600; font-size: 20px; line-height: 0.9; letter-spacing: -0.01em; }
+  .pcard__meta { font-weight: 500; font-size: 14px; color: var(--color-text-secondary); }
+  .pcard__meta strong { font-weight: 500; color: var(--color-text-primary); }
+  .pcard__summary { max-width: 470px; font-size: 14px; line-height: 1.4; color: var(--color-text-secondary); }
+  .pcard__link { margin-top: 12px; padding-block: 6px; display: inline-flex; align-items: center; gap: 6px; line-height: 1; letter-spacing: -0.01em; }
+  .pcard__facts { display: grid; gap: 20px; }
+  .pcard__facts div { display: grid; gap: 8px; }
+  .pcard__facts dt { margin-bottom: 2px; font-weight: 500; font-size: 18px; line-height: 1; letter-spacing: -0.01em; }
+  .pcard__facts dd { font-weight: 500; font-size: 14px; line-height: 1.2; color: var(--color-text-secondary); }
+  .pcard__img { min-height: 300px; height: 476px; border-radius: 24px; overflow: hidden; background: var(--color-bg-subtle); }
+  .pcard__img img { width: 100%; height: 100%; object-fit: cover; }
+  .pcard:hover .pcard__img img { transform: scale(1.04); }
+  @media (max-width: 991px) {
+    .pj { padding-top: 60px; }
+    .pcard { grid-template-columns: 1fr; }
+    .pcard.is-flip .pcard__info { order: 0; }
+    .pcard__img { order: -1; height: 380px; }
+  }
+  @media (max-width: 767px) {
+    .pj__list { margin-top: 40px; }
+    .pcard { border-radius: 24px; }
+    .pcard__info { padding: 24px; border-radius: 18px; }
+    .pcard__img { height: 260px; border-radius: 18px; }
+  }
+</style>

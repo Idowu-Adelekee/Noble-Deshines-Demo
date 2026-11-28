@@ -1,0 +1,44 @@
+---
+/** 404 / 401 layout: label, giant gradient code, title, text, optional slot (password form), home button, image. */
+import LinkButton from '@/components/ui/LinkButton.astro';
+interface Props {
+  label: string;
+  code: string;
+  title: string;
+  text: string;
+  image: string;
+  alt: string;
+}
+const { label, code, title, text, image, alt } = Astro.props;
+---
+
+<section class="sp">
+  <div class="container sp__inner">
+    <p class="section-label" data-intro="fade">{label}</p>
+    <p class="sp__code" aria-hidden="true" data-intro="title">{code}</p>
+    <h1 class="sp__title" data-intro="rise">{title}</h1>
+    <p class="sp__text" data-intro="rise">{text}</p>
+    <slot />
+    <div data-intro="rise"><LinkButton href="/" label="Back To Home" /></div>
+    <div class="sp__img" data-intro="media"><img src={image} alt={alt} width="960" height="420" /></div>
+  </div>
+</section>
+
+<style>
+  .sp { padding: 140px 0 100px; }
+  .sp__inner { display: grid; justify-items: center; gap: 24px; text-align: center; }
+  .sp__code {
+    padding: 8px 0; font-family: var(--font-heading); font-size: clamp(160px, 24vw, 350px); line-height: 0.8; letter-spacing: -0.086em;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, rgba(26, 26, 26, 0.4) 24%, rgba(52, 52, 52, 0.35) 48%, rgba(78, 78, 78, 0.3) 71%, rgba(102, 102, 102, 0.1) 95%);
+    -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: 0.086em;
+  }
+  .sp__title { font-family: var(--font-heading); font-weight: 400; font-size: clamp(30px, 3.1vw, 44px); line-height: 1.1; letter-spacing: -0.045em; text-transform: capitalize; text-wrap: balance; }
+  .sp__text { max-width: 640px; font-size: 18px; line-height: 1.5; color: var(--color-text-secondary); }
+  .sp__img { margin-top: 56px; width: 100%; max-width: 960px; height: 420px; border-radius: 40px; overflow: hidden; background: var(--color-bg-subtle); }
+  .sp__img img { width: 100%; height: 100%; object-fit: cover; }
+  @media (max-width: 767px) {
+    .sp { padding-top: 80px; }
+    .sp__text { font-size: 16px; }
+    .sp__img { margin-top: 32px; height: 240px; border-radius: 24px; }
+  }
+</style>

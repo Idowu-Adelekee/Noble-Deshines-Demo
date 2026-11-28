@@ -1,0 +1,100 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageIntro from '@/components/sections/PageIntro.astro';
+import LinkButton from '@/components/ui/LinkButton.astro';
+import SdFaq from '@/components/service-detail/SdFaq.astro';
+import HireUs from '@/components/sections/HireUs.astro';
+import { posts } from '@/data/posts';
+import { blogFaqs } from '@/data/faqs';
+
+const [latest, ...rest] = posts;
+---
+
+<BaseLayout title="Blog" description="Notes from Noble Deshines on brands, design and websites that bring in customers.">
+  <section class="bl">
+    <div class="container">
+      <PageIntro label="[ Our Blog ]" code="(ND · 06)" title="Latest Article" />
+
+      <a class="feat" href={`/blog/${latest.slug}`} data-intro="media" data-hover>
+        <div class="feat__img zoom-card"><img src={latest.cover} alt={latest.coverAlt} width="572" height="342" /></div>
+        <div class="feat__body">
+          <div class="feat__copy">
+            <p class="feat__date">Published / <strong>{latest.date}</strong></p>
+            <h2 class="feat__title">{latest.title}</h2>
+            <p class="feat__excerpt">{latest.excerpt}</p>
+          </div>
+          <span class="link-btn" aria-hidden="true">
+            <span class="link-btn__icon"><img src="/icons/arrow-up-right.svg" alt="" width="24" height="24" /></span>
+            <span class="link-btn__label">Read More</span>
+          </span>
+        </div>
+      </a>
+
+      <div class="bl__grid" data-reveal-group>
+        {
+          rest.map((p) => (
+            <a class="card" href={`/blog/${p.slug}`}>
+              <div class="card__img zoom-card"><img src={p.cover} alt={p.coverAlt} width="568" height="400" loading="lazy" /></div>
+              <div class="card__meta">
+                <span class="card__date">{p.date}</span>
+                <span class="card__dot" aria-hidden="true" />
+                <span>{p.read}</span>
+              </div>
+              <h3 class="card__title">{p.title}</h3>
+              <span class="card__bar" aria-hidden="true"><i /><i /></span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+  <SdFaq title="Curious about the blog? Ask away" items={blogFaqs} />
+  <HireUs title="Hire Us!!" text="Tell us what you are launching next and we will shape the work around it." />
+</BaseLayout>
+
+<style>
+  .bl { padding: 140px 0 40px; }
+  .feat {
+    margin-top: 60px; padding: 8px; border-radius: 32px; background: #eee;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+  }
+  .feat__img { height: 342px; border-radius: 32px 24px 24px 32px; overflow: hidden; background: var(--color-bg-subtle); }
+  .feat__img img { width: 100%; height: 100%; object-fit: cover; }
+  .feat__body { padding: 40px; border-radius: 24px 32px 32px 24px; background: var(--color-bg-surface); display: flex; flex-direction: column; justify-content: space-between; gap: 32px; }
+  .feat__copy { display: grid; gap: 12px; }
+  .feat__date { padding-bottom: 16px; border-bottom: 1px solid rgba(5, 0, 32, 0.1); font-weight: 500; font-size: 14px; color: var(--color-text-secondary); }
+  .feat__date strong { font-weight: 500; color: var(--color-text-primary); }
+  .feat__title { font-family: var(--font-heading); font-weight: 400; font-size: clamp(26px, 2.4vw, 32px); line-height: 1.1; letter-spacing: -0.03em; text-transform: capitalize; text-wrap: balance; }
+  .feat__excerpt { max-width: 470px; font-size: 14px; line-height: 1.4; color: var(--color-text-secondary); }
+  .feat:hover .feat__img img { transform: scale(1.04); }
+  .feat:hover .link-btn__icon img { transform: translate(2px, -2px); }
+
+  .bl__grid { margin-top: 60px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px 24px; }
+  .card { display: grid; gap: 12px; }
+  .card__img { height: 400px; margin-bottom: 12px; border-radius: 24px; overflow: hidden; background: var(--color-bg-subtle); }
+  .card__img img { width: 100%; height: 100%; object-fit: cover; }
+  .card:hover .card__img img { transform: scale(1.04); }
+  .card__meta { padding-inline: 12px; display: flex; align-items: center; gap: 10px; font-weight: 500; line-height: 1; }
+  .card__date { color: var(--color-text-secondary); letter-spacing: -0.03em; }
+  .card__dot { width: 4px; height: 4px; border-radius: 2px; background: var(--neutral-900); }
+  .card__title { padding-inline: 12px; font-family: var(--font-heading); font-weight: 400; font-size: clamp(20px, 1.8vw, 24px); line-height: 1.2; letter-spacing: -0.04em; color: var(--neutral-800); text-wrap: pretty; }
+  .card__bar { margin-top: 12px; padding-inline: 12px; display: flex; gap: 4px; }
+  .card__bar i { height: 4px; width: 4px; background: var(--neutral-900); transition: width 0.6s var(--ease), background-color var(--dur) var(--ease); }
+  .card__bar i + i { width: 40px; }
+  .card:hover .card__bar i + i { width: 96px; background: var(--color-action-primary); }
+
+  @media (max-width: 991px) {
+    .bl { padding-top: 60px; }
+    .feat { grid-template-columns: 1fr; }
+    .feat__img { border-radius: 24px; height: 320px; }
+    .feat__body { border-radius: 24px; margin-top: 8px; }
+    .card__img { height: 300px; }
+  }
+  @media (max-width: 767px) {
+    .feat { margin-top: 40px; border-radius: 24px; }
+    .feat__img { height: 240px; border-radius: 18px; }
+    .feat__body { padding: 24px; border-radius: 18px; }
+    .bl__grid { grid-template-columns: 1fr; margin-top: 40px; }
+    .card__img { height: 240px; border-radius: 20px; }
+  }
+</style>

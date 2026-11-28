@@ -1,0 +1,15 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import StatusPage from '@/components/sections/StatusPage.astro';
+---
+
+<BaseLayout title="Page Not Found" description="This page has moved or no longer exists.">
+  <StatusPage
+    label="[ Error 404 ]"
+    code="404"
+    title="This page took a day off"
+    text="The link may be outdated or the page has moved. Head back home and pick up right where you left off."
+    image="/images/misc/404.png"
+    alt="Two designers reviewing a layout on a tablet"
+  />
+</BaseLayout>

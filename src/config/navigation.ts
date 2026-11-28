@@ -9,9 +9,11 @@ export const mainNav = [
 ];
 
 export const legalNav = [
-  { label: 'Privacy', href: '/terms-and-conditions#privacy' },
-  { label: 'Cookies', href: '/terms-and-conditions#privacy' },
-  { label: 'Careers', href: '/contact' },
-  { label: 'Press', href: '/contact' },
+  { label: 'Style Guide', href: '/style-guide' },
+  { label: 'Instructions', href: '/instructions' },
+  { label: 'Licenses', href: '/licenses' },
+  { label: 'Changelog', href: '/changelog' },
   { label: 'Terms & Conditions', href: '/terms-and-conditions' },
+  { label: '404', href: '/404' },
+  { label: 'Password', href: '/password' },
 ];

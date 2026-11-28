@@ -1,0 +1,201 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageIntro from '@/components/sections/PageIntro.astro';
+import ContactSplit from '@/components/sections/ContactSplit.astro';
+import { posts, authors, type PostMeta } from '@/data/posts';
+import { site } from '@/config/site';
+
+const bodies = import.meta.glob<{ Content: any }>('/src/content/blog/*.md', { eager: true });
+
+export function getStaticPaths() {
+  return posts.map((post, i) => ({ params: { slug: post.slug }, props: { post, index: i } }));
+}
+
+const { post, index } = Astro.props as { post: PostMeta; index: number };
+const { Content } = bodies[`/src/content/blog/${post.slug}.md`];
+const author = authors[post.author];
+const related = [1, 2, 3].map((n) => posts[(index + n) % posts.length]);
+const url = new URL(`/blog/${post.slug}`, site.url).href;
+const share = [
+  { label: 'Facebook', icon: '/icons/facebook.svg', href: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}` },
+  { label: 'LinkedIn', icon: '/icons/linkedin.svg', href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}` },
+  { label: 'X', icon: '/icons/x.svg', href: `https://x.com/intent/post?url=${encodeURIComponent(url)}&text=${encodeURIComponent(post.title)}` },
+];
+---
+
+<BaseLayout title={post.title} description={post.excerpt}>
+  <article>
+    <section class="ph">
+      <div class="container">
+        <PageIntro label="[ Back To Blog ]" href="/blog" code="(ND · Blog)" title="" line />
+        <div class="ph__head" data-intro="rise">
+          <p class="ph__cat"><span aria-hidden="true" />{post.category}</p>
+          <h1 class="ph__title">{post.title}</h1>
+          <div class="ph__meta">
+            <div class="ph__author">
+              <img src={author.photo} alt="" width="55" height="55" />
+              <div>
+                <p class="ph__name">{author.name}</p>
+                <p class="ph__role">{author.role}</p>
+              </div>
+            </div>
+            <span class="ph__rule" aria-hidden="true" />
+            <p class="ph__when"><time datetime={post.iso}>{post.date}</time><span aria-hidden="true" /><strong>{post.read}</strong></p>
+          </div>
+        </div>
+        <div class="ph__img" data-intro="media" data-parallax>
+          <img src={post.cover} alt={post.coverAlt} width="1160" height="608" />
+        </div>
+      </div>
+    </section>
+
+    <section class="pb">
+      <div class="container pb__grid">
+        <aside class="pb__tools">
+          <div class="pb__share">
+            <p class="section-label">[ Share ]</p>
+            <div class="pb__icons">
+              {
+                share.map((s) => (
+                  <a href={s.href} target="_blank" rel="noopener" aria-label={`Share on ${s.label}`}>
+                    <img src={s.icon} alt="" width="16" height="16" />
+                  </a>
+                ))
+              }
+            </div>
+          </div>
+        </aside>
+        <div class="pb__main">
+          <p class="pb__lead" data-reveal>{post.excerpt}</p>
+          <div class="prose" data-reveal><Content /></div>
+          <div class="pb__tags">
+            <p class="section-label">[ Tags ]</p>
+            <ul>{post.tags.map((t) => <li>{t}</li>)}</ul>
+          </div>
+          <div class="pb__bio">
+            <img src={author.photo} alt="" width="96" height="96" loading="lazy" />
+            <div>
+              <p class="ph__name">{author.name}</p>
+              <p class="ph__role">{author.role}</p>
+              <p class="pb__bio-text">{author.bio}</p>
+              <a class="u-link pb__more" href="/blog">More Articles <img class="arrow-nudge" src="/icons/arrow-12.svg" alt="" width="12" height="12" /></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </article>
+
+  <section class="kr">
+    <div class="container">
+      <div class="kr__head" data-reveal>
+        <div class="kr__titles">
+          <p class="section-label">[ Related Articles ]</p>
+          <h2 class="h2">Keep Reading</h2>
+        </div>
+        <p class="kr__text">More notes from the team on brands, design and websites that work.</p>
+      </div>
+      <div class="kr__grid" data-reveal-group>
+        {
+          related.map((p) => (
+            <a class="kr__card" href={`/blog/${p.slug}`}>
+              <div>
+                <p class="ph__cat"><span aria-hidden="true" />{p.category}</p>
+                <h3 class="kr__title">{p.title}</h3>
+              </div>
+              <div class="kr__foot">
+                <p class="kr__when">{p.date}<strong>{p.read}</strong></p>
+                <div class="kr__img zoom-card"><img src={p.cover} alt="" width="130" height="87" loading="lazy" /></div>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+  <ContactSplit />
+</BaseLayout>
+
+<style>
+  .ph { padding-top: 140px; }
+  .ph__head { margin: 60px auto 0; max-width: 900px; display: grid; gap: 24px; justify-items: center; text-align: center; }
+  .ph__cat { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; font-size: 14px; line-height: 1; color: #474d62; text-transform: capitalize; }
+  .ph__cat span { width: 8px; height: 8px; border-radius: 4px; background: var(--color-action-primary); }
+  .ph__title { font-family: var(--font-heading); font-weight: 400; font-size: clamp(34px, 3.9vw, 56px); line-height: 1.1; letter-spacing: -0.045em; text-wrap: balance; }
+  .ph__meta { display: flex; align-items: center; justify-content: center; gap: 24px; flex-wrap: wrap; }
+  .ph__author { display: flex; align-items: center; gap: 12px; text-align: left; }
+  .ph__author img { width: 55px; height: 55px; border-radius: 12px; object-fit: cover; background: var(--color-bg-subtle); }
+  .ph__name { font-weight: 500; line-height: 1.1; }
+  .ph__role { margin-top: 8px; font-weight: 500; font-size: 14px; line-height: 1.2; color: var(--color-text-secondary); }
+  .ph__rule { width: 40px; height: 1px; background: #bfc2c2; }
+  .ph__when { display: flex; align-items: center; gap: 10px; font-weight: 500; font-size: 14px; color: var(--color-text-secondary); }
+  .ph__when span { width: 4px; height: 4px; border-radius: 2px; background: var(--neutral-900); }
+  .ph__when strong { font-weight: 500; color: var(--color-text-primary); }
+  .ph__img { margin-top: 60px; height: 608px; border-radius: 32px; overflow: hidden; background: var(--color-bg-subtle); }
+  .ph__img img { width: 100%; height: 100%; object-fit: cover; }
+
+  .pb { padding: 70px 0; }
+  .pb__grid { display: grid; grid-template-columns: 280px minmax(0, 720px); justify-content: space-between; gap: 40px; align-items: start; }
+  .pb__tools { position: sticky; top: 100px; }
+  .pb__share { padding: 24px; border-radius: 20px; background: var(--color-bg-surface); display: grid; gap: 16px; }
+  .pb__icons { display: flex; gap: 8px; }
+  .pb__icons a { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--color-bg-page); transition: background-color var(--dur) var(--ease); }
+  .pb__icons a:hover { background: var(--color-bg-brand-subtle); }
+  .pb__lead { font-size: 20px; line-height: 1.6; letter-spacing: -0.01em; color: var(--color-text-primary); }
+  .prose { margin-top: 32px; }
+  .prose :global(p), .prose :global(li) { font-size: 18px; line-height: 1.7; letter-spacing: -0.01em; color: var(--color-text-secondary); }
+  .prose :global(p + p) { margin-top: 10px; }
+  .prose :global(h2) { margin: 40px 0 10px; font-family: var(--font-heading); font-weight: 400; font-size: clamp(30px, 3vw, 44px); line-height: 1.1; letter-spacing: -0.045em; color: var(--color-text-primary); }
+  .prose :global(ul), .prose :global(ol) { margin: 10px 0; padding-left: 40px; }
+  .prose :global(ul) { list-style: disc; }
+  .prose :global(ol) { list-style: decimal; }
+  .prose :global(li::marker) { color: var(--color-text-primary); }
+  .prose :global(strong) { font-weight: 600; color: var(--color-text-primary); }
+  .prose :global(blockquote) { margin: 20px 0; padding: 10px 0 10px 24px; border-left: 2px solid var(--color-action-primary); }
+  .prose :global(blockquote p) { font-size: 18px; color: var(--color-text-primary); font-style: italic; }
+  .pb__tags { margin-top: 64px; padding-top: 32px; border-top: 1px solid #ddd; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .pb__tags ul { display: flex; gap: 4px; flex-wrap: wrap; }
+  .pb__tags li { padding: 8px 12px; border-radius: 100px; background: var(--color-bg-surface); font-size: 14px; line-height: 1; }
+  .pb__bio { margin-top: 32px; padding: 28px; border-radius: 20px; background: var(--color-bg-surface); display: flex; gap: 24px; align-items: flex-start; }
+  .pb__bio > img { width: 96px; height: 96px; border-radius: 16px; object-fit: cover; flex: none; }
+  .pb__bio-text { margin-top: 12px; line-height: 1.5; color: var(--color-text-secondary); }
+  .pb__more { margin-top: 12px; display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+
+  .kr { padding: 70px 0 140px; }
+  .kr__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; }
+  .kr__titles { display: grid; gap: 20px; }
+  .kr__text { max-width: 520px; text-align: right; line-height: 24px; color: var(--color-text-secondary); }
+  .kr__grid { margin-top: 60px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .kr__card { min-height: 275px; padding: 32px; border-radius: 20px; background: var(--color-bg-surface); display: flex; flex-direction: column; justify-content: space-between; gap: 32px; }
+  .kr__title { margin-top: 12px; font-family: var(--font-heading); font-weight: 400; font-size: 22px; line-height: 1.2; letter-spacing: -0.02em; color: var(--neutral-800); text-wrap: balance; transition: color var(--dur) var(--ease); }
+  .kr__card:hover .kr__title { color: var(--color-text-brand); }
+  .kr__foot { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+  .kr__when { display: grid; gap: 6px; font-weight: 500; font-size: 14px; color: var(--color-text-secondary); }
+  .kr__when strong { font-weight: 500; color: var(--color-text-primary); }
+  .kr__img { width: 130px; height: 87px; border-radius: 10px; overflow: hidden; flex: none; background: var(--color-bg-subtle); }
+  .kr__img img { width: 100%; height: 100%; object-fit: cover; }
+  .kr__card:hover .kr__img img { transform: scale(1.04); }
+
+  @media (max-width: 991px) {
+    .ph { padding-top: 60px; }
+    .ph__img { height: 440px; border-radius: 24px; }
+    .pb__grid { grid-template-columns: 1fr; }
+    .pb__tools { position: static; order: 2; }
+    .kr__grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 767px) {
+    .ph__head { margin-top: 40px; }
+    .ph__meta { gap: 16px; }
+    .ph__rule { display: none; }
+    .ph__img { height: 280px; margin-top: 40px; border-radius: 20px; }
+    .pb__lead { font-size: 18px; }
+    .prose :global(p), .prose :global(li) { font-size: 16px; }
+    .prose :global(ul), .prose :global(ol) { padding-left: 24px; }
+    .pb__bio { flex-direction: column; padding: 20px; }
+    .kr { padding-bottom: 100px; }
+    .kr__head { flex-direction: column; gap: 20px; }
+    .kr__text { text-align: left; }
+    .kr__grid { grid-template-columns: 1fr; margin-top: 40px; }
+    .kr__card { min-height: 0; padding: 24px; }
+  }
+</style>

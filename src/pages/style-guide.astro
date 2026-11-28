@@ -1,0 +1,224 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import LinkButton from '@/components/ui/LinkButton.astro';
+
+const type = [
+  { tag: 'H1 · Display', spec: 'Desktop 72 · Tablet 56 · Mobile 44', cls: 'sg-h1', text: 'Helping your brand shine' },
+  { tag: 'H2 · Section title', spec: 'Desktop 44 · Mobile 32', cls: 'h2', text: 'Design that helps brands grow bold' },
+  { tag: 'H3', spec: '32 / 26', cls: 'sg-h3', text: 'Strategy before pixels' },
+  { tag: 'H4', spec: '24 / 20', cls: 'sg-h4', text: 'A team that listens first' },
+  { tag: 'H5 · Card title', spec: '20 · Sora Semibold', cls: 'sg-h5', text: 'Small titles for cards and lists' },
+  { tag: 'Text Large', spec: '18 · all screens', cls: 'sg-lg', text: 'We shape brands, websites and content that feel clear, bold and unmistakably yours.' },
+  { tag: 'Text Regular', spec: '16 · fixed', cls: 'sg-md', text: 'Body copy for paragraphs, cards and answers, set in Manrope with a relaxed 150% line height.' },
+  { tag: 'Text Small', spec: '14 · fixed', cls: 'sg-sm', text: 'Meta lines, captions, dates and labels. The smallest visible text on the site.' },
+];
+
+const colours = [
+  { group: 'Brand', note: 'Magenta for everything clickable; Brand Strong for small non-clickable labels (AA).', items: [
+    ['Brand/Primary', '--magenta-500', '#F82BFB'], ['Brand/Hover', '--magenta-600', '#D41AD8'], ['Brand/Strong', '--magenta-700', '#B80FBC'], ['Brand/Soft', '--magenta-100', '#F9E3FA'], ['Accent/Orange', '--orange-500', '#FF9D00'],
+  ] },
+  { group: 'Text', note: 'Ink, body copy and quiet text.', items: [
+    ['Text/Primary', '--neutral-900', '#050020'], ['Text/Night', '--neutral-800', '#110C33'], ['Text/Body', '--neutral-700', '#2E3348'], ['Text/Secondary', '--neutral-600', '#4E556B'], ['Text/Slate', '--neutral-500', '#5F6F88'], ['Text/Tertiary', '--neutral-400', '#8F94A3'],
+  ] },
+  { group: 'Surface & Stroke', note: 'Page, card, chip and border tones.', items: [
+    ['Surface/Page', '--neutral-50', '#F6F7F9'], ['Surface/Card', '--neutral-0', '#FFFFFF'], ['Surface/Chip', '--neutral-100', '#EBECEF'], ['Stroke/Default', '--neutral-200', '#DDDFE5'], ['Stroke/Strong', '--neutral-300', '#BFC2CC'], ['Surface/Dark', '--neutral-900', '#050020'],
+  ] },
+];
+
+const spaces = [['2xs', 4], ['xs', 8], ['sm', 12], ['md', 16], ['lg', 24], ['xl', 32], ['2xl', 48], ['3xl', 64], ['4xl', 80], ['5xl', 120]] as const;
+const radii = [['sm', '8px'], ['md', '12px'], ['lg', '20px'], ['xl', '32px'], ['full', '999px']] as const;
+const nav = ['Typography', 'Rich Text', 'Buttons', 'Colors', 'Spacing & Radius', 'Interaction States'];
+const id = (s: string) => s.toLowerCase().replace(/[^a-z]+/g, '-');
+---
+
+<BaseLayout title="Style Guide" description="Typography, colours, buttons, spacing and radius for the Noble Deshines website.">
+  <section class="dh">
+    <div class="container dh__inner">
+      <p class="section-label" data-intro="fade">[ Style Guide ]</p>
+      <h1 class="dh__title" data-intro="title">Style Guide</h1>
+      <p class="dh__lede" data-intro="fade">Every type size, colour, spacing step and corner radius on the Noble Deshines site lives in one token file. Change a value there and the whole site follows.</p>
+      <nav class="sg-nav" data-intro="fade" aria-label="Style guide sections">
+        {nav.map((n, i) => <a href={`#${id(n)}`}>{String(i + 1).padStart(2, '0')} {n}</a>)}
+      </nav>
+    </div>
+  </section>
+
+  <div class="container sg">
+    <section class="sg-block" id="typography" data-reveal>
+      <header class="sg-head"><p class="section-label">[ 01 Typography ]</p><h2 class="h2">Type that scales by itself</h2><p>Headings shrink on tablet and mobile on their own. 16 and 14 never change.</p></header>
+      <div class="sg-card sg-type">
+        {
+          type.map((t) => (
+            <div class="sg-type__row">
+              <div class="sg-type__meta"><strong>{t.tag}</strong><span>{t.spec}</span></div>
+              <p class={t.cls}>{t.text}</p>
+            </div>
+          ))
+        }
+      </div>
+      <div class="sg-fonts">
+        <div class="sg-card sg-font"><span class="sg-aa" style="font-family: var(--font-heading)">Aa</span><div><h3 class="sg-h4" style="font-family: var(--font-heading)">Sora</h3><p>Headings · Regular 400 · Semibold 600</p></div></div>
+        <div class="sg-card sg-font"><span class="sg-aa" style="font-family: var(--font-body)">Aa</span><div><h3 class="sg-h4" style="font-family: var(--font-body); font-weight: 600">Manrope</h3><p>Body, labels, buttons · Regular 400 · Medium 500 · Semibold 600</p></div></div>
+      </div>
+    </section>
+
+    <section class="sg-block" id="rich-text" data-reveal>
+      <header class="sg-head"><p class="section-label">[ 02 Rich Text ]</p><h2 class="h2">Long-form content</h2><p>The prose styles format blog posts: headings, paragraphs, quotes, lists, links and bold text.</p></header>
+      <div class="sg-card sg-prose">
+        <h3 class="h2">How we shape a brand in eight weeks</h3>
+        <p>Every Noble Deshines project starts with one question: what problem are we solving? We listen first, map what makes your business different, then turn those insights into a clear identity.</p>
+        <h4 class="sg-h3">Week one: listen and map</h4>
+        <p>Interviews, a quick audit of your current touchpoints and a workshop with the people who will live with the brand every day.</p>
+        <blockquote>Good branding is not decoration. It is a promise your customers can recognise in a second.</blockquote>
+        <div class="sg-lists">
+          <ol><li>Item 1</li><li>Item 2</li><li>Item 3</li></ol>
+          <ul><li>Item A</li><li>Item B</li><li>Item C</li></ul>
+        </div>
+        <p><a class="u-link" href="/contact">Talk to our team</a> · <strong>Bold text</strong> · <em>Emphasis</em></p>
+      </div>
+    </section>
+
+    <section class="sg-block" id="buttons" data-reveal>
+      <header class="sg-head"><p class="section-label">[ 03 Buttons ]</p><h2 class="h2">Buttons and links</h2><p>Every button is one component with href and label props. Hover states come with it.</p></header>
+      <div class="sg-grid3">
+        <div class="sg-card sg-demo"><span class="sg-tag">LinkButton · Default</span><LinkButton href="/contact" label="Start A Project" /></div>
+        <div class="sg-card sg-demo is-dark"><span class="sg-tag">LinkButton · Light</span><LinkButton href="/contact" label="Book A Call" tone="light" /></div>
+        <div class="sg-card sg-demo"><span class="sg-tag">Link Arrow</span><a class="u-link sg-arrow" href="/projects">View Project <img class="arrow-nudge" src="/icons/arrow-12.svg" alt="" width="12" height="12" /></a></div>
+        <div class="sg-card sg-demo"><span class="sg-tag">Solid · Forms</span><button class="sg-solid" type="button">Send Message</button></div>
+        <div class="sg-card sg-demo"><span class="sg-tag">Chips · Tags</span><ul class="sg-chips"><li>Branding</li><li>UI/UX Design</li><li>Website</li></ul></div>
+        <div class="sg-card sg-demo"><span class="sg-tag">Label · Brand</span><p><span class="section-label">[ Section Label ]</span> <span class="sg-brand">(ND · 01)</span></p></div>
+      </div>
+    </section>
+
+    <section class="sg-block" id="colors" data-reveal>
+      <header class="sg-head"><p class="section-label">[ 04 Colors ]</p><h2 class="h2">Colour palette</h2><p>The main swatches from src/styles/tokens.css. Components use the semantic tokens that point at these.</p></header>
+      {
+        colours.map((g) => (
+          <div class="sg-card sg-colours">
+            <div class="sg-colours__head"><h3 class="sg-h5">{g.group}</h3><p>{g.note}</p></div>
+            <ul class="sg-swatches">
+              {g.items.map(([n, v, hex]) => (
+                <li>
+                  <span class="sg-swatch" style={`background: var(${v})`} />
+                  <strong>{n}</strong>
+                  <code>{hex}</code>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </section>
+
+    <section class="sg-block" id="spacing-radius" data-reveal>
+      <header class="sg-head"><p class="section-label">[ 05 Spacing &amp; Radius ]</p><h2 class="h2">Spacing and corners</h2><p>Gaps, paddings and radii come from the space and radius scales.</p></header>
+      <div class="sg-grid2">
+        <div class="sg-card">
+          <h3 class="sg-h5">Spacing</h3>
+          <ul class="sg-spaces">
+            {spaces.map(([k, v]) => <li><code>--space-{k}</code><span class="sg-bar" style={`width:${(v / 120) * 100}%`} /><span>{v}</span></li>)}
+          </ul>
+        </div>
+        <div class="sg-card">
+          <h3 class="sg-h5">Radius</h3>
+          <ul class="sg-radii">
+            {radii.map(([k, v]) => <li><span class="sg-radius" style={`border-radius:${v}`} /><code>--radius-{k}</code><span>{v}</span></li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sg-block" id="interaction-states" data-reveal>
+      <header class="sg-head"><p class="section-label">[ 06 Interaction States ]</p><h2 class="h2">Interaction states</h2><p>Hover the examples. Every interaction uses the same easing: cubic-bezier(.22, 1, .36, 1).</p></header>
+      <div class="sg-grid3">
+        <div class="sg-card sg-demo"><span class="sg-tag">Button hover</span><LinkButton href="/contact" label="Button label" /></div>
+        <div class="sg-card sg-demo"><span class="sg-tag">Image zoom · 1.04</span><div class="sg-zoom zoom-card"><img src="/images/services/row-4.png" alt="" width="300" height="160" loading="lazy" /></div></div>
+        <div class="sg-card sg-demo"><span class="sg-tag">Menu · Current</span><p class="sg-current"><span aria-hidden="true" />Current page</p></div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .dh { padding: 140px 0 70px; }
+  .dh__inner { display: grid; justify-items: center; gap: 20px; text-align: center; }
+  .dh__title { font-family: var(--font-heading); font-weight: 400; font-size: clamp(36px, 5vw, 72px); line-height: 0.9; letter-spacing: -0.07em; text-transform: uppercase; }
+  .dh__lede { max-width: 640px; font-size: 18px; line-height: 1.5; color: var(--color-text-secondary); }
+  .sg-nav { margin-top: 12px; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+  .sg-nav a { padding: 8px 12px; border-radius: 10px; background: var(--color-bg-surface); font-size: 14px; transition: background-color var(--dur) var(--ease); }
+  .sg-nav a:hover { background: var(--color-bg-brand-subtle); }
+
+  .sg { padding-bottom: 140px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 100px; }
+  .sg-block { scroll-margin-top: 100px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; min-width: 0; }
+  .sg-type__row > * { min-width: 0; overflow-wrap: anywhere; }
+  .sg-head { margin-bottom: 24px; display: grid; gap: 16px; max-width: 640px; }
+  .sg-head p:last-child { color: var(--color-text-secondary); line-height: 1.5; }
+  .sg-card { padding: 32px; border-radius: 24px; background: var(--color-bg-surface); }
+  .sg-type { display: grid; gap: 0; padding-block: 8px; }
+  .sg-type__row { padding: 24px 0; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 24px; align-items: baseline; }
+  .sg-type__row + .sg-type__row { border-top: 1px solid rgba(5, 0, 32, 0.08); }
+  .sg-type__meta { display: grid; gap: 4px; font-size: 14px; }
+  .sg-type__meta span { color: var(--color-text-secondary); }
+  .sg-h1 { font-family: var(--font-heading); font-size: clamp(44px, 5vw, 72px); line-height: 0.9; letter-spacing: -0.07em; }
+  .sg-h3 { font-family: var(--font-heading); font-weight: 400; font-size: clamp(26px, 2.3vw, 32px); line-height: 1.1; letter-spacing: -0.04em; }
+  .sg-h4 { font-family: var(--font-heading); font-weight: 400; font-size: clamp(20px, 1.7vw, 24px); line-height: 1.2; letter-spacing: -0.04em; }
+  .sg-h5 { font-family: var(--font-heading); font-weight: 600; font-size: 20px; line-height: 1.1; letter-spacing: -0.01em; }
+  .sg-lg { font-size: 18px; line-height: 1.5; }
+  .sg-md { line-height: 1.5; }
+  .sg-sm { font-size: 14px; line-height: 1.5; }
+  .sg-fonts, .sg-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .sg-font { display: flex; align-items: center; gap: 24px; }
+  .sg-font p { margin-top: 8px; font-size: 14px; color: var(--color-text-secondary); }
+  .sg-aa { font-size: 60px; line-height: 1; letter-spacing: -0.04em; }
+
+  .sg-prose { display: grid; gap: 16px; }
+  .sg-prose p { font-size: 18px; line-height: 1.7; color: var(--color-text-secondary); }
+  .sg-prose blockquote { padding: 10px 0 10px 24px; border-left: 2px solid var(--color-action-primary); font-size: 18px; font-style: italic; }
+  .sg-lists { display: flex; gap: 80px; }
+  .sg-lists ol, .sg-lists ul { padding-left: 24px; font-size: 18px; line-height: 1.7; color: var(--color-text-secondary); }
+  .sg-lists ol { list-style: decimal; }
+  .sg-lists ul { list-style: disc; }
+
+  .sg-grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .sg-demo { min-height: 180px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 24px; }
+  .sg-demo.is-dark { background: var(--neutral-900); color: #fff; }
+  .sg-tag { font-weight: 600; font-size: 14px; }
+  .sg-arrow { display: inline-flex; align-items: center; gap: 6px; }
+  .sg-solid { height: 51px; padding: 0 40px; border-radius: 100px; background: var(--color-action-primary); color: #fff; font-weight: 600; transition: background-color var(--dur) var(--ease); }
+  .sg-solid:hover { background: var(--color-action-primary-hover); }
+  .sg-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+  .sg-chips li { padding: 8px 12px; border-radius: 10px; background: var(--color-bg-subtle); font-size: 14px; }
+  .sg-brand { color: var(--color-text-brand); font-weight: 500; }
+
+  .sg-colours { display: grid; gap: 24px; }
+  .sg-colours__head p { margin-top: 6px; font-size: 14px; color: var(--color-text-secondary); }
+  .sg-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }
+  .sg-swatches li { display: grid; gap: 6px; font-size: 14px; }
+  .sg-swatch { height: 88px; border-radius: 16px; border: 1px solid rgba(5, 0, 32, 0.08); }
+  .sg-swatches code { color: var(--color-text-secondary); font-size: 13px; }
+
+  .sg-spaces, .sg-radii { margin-top: 20px; display: grid; gap: 12px; }
+  .sg-spaces li { display: grid; grid-template-columns: 110px minmax(0, 1fr) 32px; align-items: center; gap: 12px; font-size: 14px; }
+  .sg-bar { height: 10px; border-radius: 4px; background: var(--color-action-primary); max-width: 100%; }
+  .sg-radii li { display: grid; grid-template-columns: 56px 1fr auto; align-items: center; gap: 16px; font-size: 14px; }
+  .sg-radius { width: 56px; height: 56px; background: var(--color-bg-brand-subtle); border: 1px solid var(--magenta-300); }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+  .sg-zoom { width: 100%; height: 120px; border-radius: 16px; overflow: hidden; }
+  .sg-zoom img { width: 100%; height: 100%; object-fit: cover; }
+  .sg-demo:hover .sg-zoom img { transform: scale(1.04); }
+  .sg-current { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; }
+  .sg-current span { width: 6px; height: 6px; border-radius: 3px; background: var(--color-action-primary); }
+
+  @media (max-width: 991px) {
+    .dh { padding-top: 60px; }
+    .sg-grid3 { grid-template-columns: 1fr 1fr; }
+    .sg-type__row { grid-template-columns: 1fr; gap: 12px; }
+  }
+  @media (max-width: 767px) {
+    .sg { gap: 64px; padding-bottom: 100px; }
+    .sg-card { padding: 24px; border-radius: 20px; }
+    .sg-fonts, .sg-grid2, .sg-grid3 { grid-template-columns: minmax(0, 1fr); }
+    .sg-lists { gap: 40px; }
+  }
+</style>

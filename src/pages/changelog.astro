@@ -1,0 +1,36 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import DocPage, { type DocSection } from '@/components/sections/DocPage.astro';
+import { site } from '@/config/site';
+
+const sections: DocSection[] = [
+  {
+    id: 'v1-0', nav: 'Initial Release', tag: '[ Version 1.0 ]', title: 'Initial Release',
+    meta: ['November 2026', 'First public version'],
+    intro: 'The first public release of the new Noble Deshines website, built to show our work, our services and how we help brands grow bold.',
+    items: [
+      { h: 'Home page', p: 'A bold hero, featured work, services, process, testimonials and a contact block.' },
+      { h: 'About page', p: 'The Noble Deshines story, team, values, milestones, pricing and client reviews.' },
+      { h: 'Services', p: 'A services overview plus detail pages for branding, UI/UX, content and marketing.' },
+      { h: 'Projects', p: 'A project list and case studies for Lelia Homes, FAB Treasure, TATTU and more.' },
+      { h: 'Blog', p: 'A blog with seven new articles on websites, design, strategy and branding.' },
+      { h: 'Contact', p: 'A contact page with a simple form, WhatsApp, studio details and its own FAQ.' },
+      { h: 'Content in one place', p: 'Projects, services and blog posts live in data files and Markdown, each with SEO and social sharing fields.' },
+      { h: 'Components and tokens', p: 'Header, footer, buttons and section components on one responsive token system.' },
+      { h: 'Calm motion', p: 'Reveals, counters, sliders, marquees and FAQ, all with calm, light motion.' },
+      { h: 'Utility pages', p: 'Style guide, instructions, licenses, changelog, terms, 404 and password pages.' },
+    ],
+  },
+];
+---
+
+<BaseLayout title="Changelog" description="Every update to the Noble Deshines website, newest first.">
+  <DocPage
+    label="[ Changelog ]"
+    title="Changelog"
+    lede="Every update to the Noble Deshines website, newest first, so you always know what changed and when it shipped."
+    navLabel="[ Releases ]"
+    sections={sections}
+    help={{ title: 'Found a bug?', text: 'Tell us what you spotted and on which page. We fix reported issues on the live site as quickly as we can.', label: 'Report An Issue', href: `mailto:${site.email}?subject=Website%20issue` }}
+  />
+</BaseLayout>

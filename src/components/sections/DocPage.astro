@@ -1,0 +1,165 @@
+---
+/** Legal / utility page layout (Terms, Licenses, Changelog, Instructions): centred intro, sticky contents + help card, numbered section cards. */
+import LinkButton from '@/components/ui/LinkButton.astro';
+
+export interface DocSection {
+  id: string;
+  nav: string;
+  /** label in the section card, defaults to "[ 0N ]" */
+  tag?: string;
+  title: string;
+  meta?: string[];
+  intro: string;
+  items?: { h: string; p: string }[];
+  steps?: { h: string; p: string }[];
+  links?: { label: string; href: string }[];
+}
+interface Props {
+  label: string;
+  title: string;
+  lede: string;
+  navLabel?: string;
+  sections: DocSection[];
+  help: { title: string; text: string; label: string; href: string };
+}
+const { label, title, lede, navLabel = '[ On This Page ]', sections, help } = Astro.props;
+const num = (i: number) => String(i + 1).padStart(2, '0');
+---
+
+<section class="dh">
+  <div class="container dh__inner">
+    <p class="section-label" data-intro="fade">{label}</p>
+    <h1 class="dh__title" data-intro="title">{title}</h1>
+    <p class="dh__lede" data-intro="fade">{lede}</p>
+  </div>
+</section>
+
+<section class="db">
+  <div class="container db__grid">
+    <aside class="db__side">
+      <nav class="db__toc" aria-label="On this page">
+        <p class="section-label">{navLabel}</p>
+        <ol>
+          {
+            sections.map((s, i) => (
+              <li>
+                <a href={`#${s.id}`}>
+                  <span>{s.nav}</span>
+                  <span class="db__toc-num">{s.tag ? s.tag.replace(/[\[\] ]|Version/g, '') : num(i)}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+      </nav>
+      <div class="db__help">
+        <h2 class="db__help-title">{help.title}</h2>
+        <p>{help.text}</p>
+        <LinkButton href={help.href} label={help.label} tone="light" />
+      </div>
+    </aside>
+
+    <div class="db__main">
+      {
+        sections.map((s, i) => (
+          <article class="db__card" id={s.id} data-reveal>
+            <p class="section-label">{s.tag ?? `[ ${num(i)} ]`}</p>
+            <h2 class="db__card-title">{s.title}</h2>
+            {s.meta && (
+              <ul class="db__meta">
+                {s.meta.map((m) => (
+                  <li>{m}</li>
+                ))}
+              </ul>
+            )}
+            <p class="db__intro">{s.intro}</p>
+            <slot name={s.id} />
+            {s.items && (
+              <ul class="db__items">
+                {s.items.map((it) => (
+                  <li>
+                    <h3>{it.h}</h3>
+                    <p>{it.p}</p>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {s.steps && (
+              <ol class="db__steps">
+                {s.steps.map((it, n) => (
+                  <li>
+                    <span>{n + 1}</span>
+                    <div>
+                      <h3>{it.h}</h3>
+                      <p>{it.p}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            )}
+            {s.links && (
+              <p class="db__links">
+                {s.links.map((l) => (
+                  <a class="u-link" href={l.href} target="_blank" rel="noopener">
+                    {l.label} <img class="arrow-nudge" src="/icons/arrow-12.svg" alt="" width="12" height="12" />
+                  </a>
+                ))}
+              </p>
+            )}
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .dh { padding: 140px 0 70px; }
+  .dh__inner { display: grid; justify-items: center; gap: 20px; text-align: center; }
+  .dh__title { font-family: var(--font-heading); font-weight: 400; font-size: clamp(36px, 5vw, 72px); line-height: 0.9; letter-spacing: -0.07em; text-transform: uppercase; text-wrap: balance; }
+  .dh__lede { max-width: 640px; font-size: 18px; line-height: 1.5; color: var(--color-text-secondary); }
+
+  .db { padding: 70px 0 140px; }
+  .db__grid { display: grid; grid-template-columns: 280px minmax(0, 800px); justify-content: space-between; gap: 40px; align-items: start; }
+  .db__side { position: sticky; top: 100px; display: grid; gap: 12px; }
+  .db__toc { padding: 24px; border-radius: 20px; background: var(--color-bg-surface); display: grid; gap: 12px; }
+  .db__toc a {
+    padding: 10px 0; border-top: 1px solid rgba(5, 0, 32, 0.08); display: flex; justify-content: space-between; gap: 12px;
+    font-size: 14px; line-height: 1.2; color: var(--color-text-secondary); transition: color var(--dur) var(--ease);
+  }
+  .db__toc a:hover { color: var(--color-text-primary); }
+  .db__toc-num { color: var(--color-action-primary); font-weight: 500; }
+  .db__help { padding: 24px; border-radius: 20px; background: var(--neutral-900); color: #fff; display: grid; gap: 12px; justify-items: start; }
+  .db__help-title { font-family: var(--font-heading); font-weight: 400; font-size: 24px; line-height: 1.2; letter-spacing: -0.04em; }
+  .db__help p { margin-bottom: 12px; color: #ccc; line-height: 1.5; }
+
+  .db__main { display: grid; gap: 16px; }
+  .db__card { scroll-margin-top: 100px; padding: 40px; border-radius: 28px; background: var(--color-bg-surface); display: grid; gap: 16px; }
+  .db__card-title { font-family: var(--font-heading); font-weight: 400; font-size: 32px; line-height: 1.1; letter-spacing: -0.04em; }
+  .db__meta { display: flex; flex-wrap: wrap; gap: 4px; }
+  .db__meta li { padding: 8px 12px; border-radius: 10px; background: var(--color-bg-subtle); font-size: 14px; line-height: 1.1; }
+  .db__intro { padding-bottom: 24px; border-bottom: 1px solid #ddd; line-height: 1.6; color: var(--color-text-secondary); }
+  .db__items { display: grid; gap: 20px; }
+  .db__items li { position: relative; padding-left: 18px; }
+  .db__items li::before { content: ''; position: absolute; left: 0; top: 9px; width: 6px; height: 6px; border-radius: 2px; background: var(--color-action-primary); }
+  .db__items h3, .db__steps h3 { font-family: var(--font-heading); font-weight: 600; font-size: 18px; line-height: 1.3; letter-spacing: -0.02em; }
+  .db__items p, .db__steps p { margin-top: 6px; line-height: 1.6; color: var(--color-text-secondary); }
+  .db__steps { display: grid; gap: 16px; }
+  .db__steps li { padding: 20px; border-radius: 16px; background: #f6f7f9; display: flex; gap: 16px; }
+  .db__steps li > span { width: 32px; height: 32px; border-radius: 10px; flex: none; display: grid; place-items: center; background: var(--color-bg-brand-subtle); color: var(--color-text-brand); font-weight: 600; font-size: 14px; }
+  .db__links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+  .db__links a { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; }
+
+  @media (max-width: 991px) {
+    .dh { padding-top: 60px; }
+    .db__grid { grid-template-columns: 1fr; }
+    .db__side { position: static; grid-template-columns: 1fr 1fr; align-items: start; }
+  }
+  @media (max-width: 767px) {
+    .db { padding-bottom: 100px; }
+    .db__side { grid-template-columns: 1fr; }
+    .db__card { padding: 24px; border-radius: 20px; }
+    .db__card-title { font-size: 26px; }
+    .dh__lede { font-size: 16px; }
+  }
+</style>

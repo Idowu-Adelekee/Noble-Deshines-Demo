@@ -1,0 +1,15 @@
+---
+/** Hidden Web3Forms fields shared by every contact form. Delivery address: nobledeshines@gmail.com (set on the access key). */
+import { site } from '@/config/site';
+interface Props {
+  subject: string;
+}
+const { subject } = Astro.props;
+---
+
+<input type="hidden" name="access_key" value={site.forms.accessKey} />
+<input type="hidden" name="subject" value={subject} />
+<input type="hidden" name="from_name" value="Noble Deshines Website" />
+<input type="hidden" name="page" value={Astro.url.pathname} />
+<!-- spam trap: real people never tick this -->
+<input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none" />

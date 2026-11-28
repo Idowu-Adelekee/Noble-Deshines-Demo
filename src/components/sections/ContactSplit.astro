@@ -1,6 +1,7 @@
 ---
 /** Photo panel + light contact form ("Ready to Collaborate!"), used on service detail pages. */
 import { site } from '@/config/site';
+import FormMeta from '@/components/forms/FormMeta.astro';
 ---
 
 <section class="cs">
@@ -19,7 +20,8 @@ import { site } from '@/config/site';
     </div>
     <div class="cs__formwrap">
       <p class="section-label">[ Contact Form ]</p>
-      <form class="cs__form" action="/api/contact" method="post" data-contact-form>
+      <form class="cs__form" action={site.forms.endpoint} method="post" data-contact-form>
+        <FormMeta subject="New enquiry from the Noble Deshines website" />
         <label class="sr-only" for="cs-name">Name</label>
         <input id="cs-name" name="name" type="text" placeholder="Name *" required autocomplete="name" />
         <label class="sr-only" for="cs-email">Email</label>
@@ -28,13 +30,12 @@ import { site } from '@/config/site';
         <input id="cs-budget" name="budget" type="text" placeholder="Budget (Optional)" />
         <label class="sr-only" for="cs-message">Message</label>
         <textarea id="cs-message" name="message" placeholder="Message *" required rows="4"></textarea>
-        <div class="sr-only" aria-hidden="true"><input type="text" name="company" tabindex="-1" autocomplete="off" /></div>
         <button class="cs__submit" type="submit" data-hover>
           <span class="cs__plus" data-hover-item><img src="/icons/plus-white-18.svg" alt="" width="18" height="18" /></span>
           <span class="cs__send">Send Message</span>
         </button>
         <p class="cs__terms">By sending this form you agree to our <a href="/terms-and-conditions">Terms &amp; Conditions</a>.</p>
-        <p class="cs__status" role="status" data-form-status></p>
+        <p class="cs__status" role="status" aria-live="polite" data-form-status></p>
       </form>
       <p class="cs__call">Prefer to hop on a call<br /><a href={site.bookCall} target="_blank" rel="noopener">Book a call</a> instead</p>
     </div>

@@ -24,3 +24,27 @@ export const homeFaqs = [
   { q: 'Which tools and platforms do you build on?', a: 'We design in Figma and build with modern web tools such as Astro, Webflow and WordPress, choosing what your team can update with ease.' },
   { q: 'How many revision rounds are included?', a: 'Every project includes focused revision rounds at each milestone, usually two, so feedback stays clear and timelines stay on track.' },
 ];
+
+export const projectsFaqs = [
+  { q: 'How do you choose which projects to take on?', a: 'We say yes when we can move a real number for you, like sales, sign-ups or trust, and when our team has room to do it well.' },
+  { q: 'Can we see a full case study before we sign?', a: 'Yes. Most of our case studies are on this page, and on a call we can walk you through a project close to yours, including what we would change today.' },
+  { q: 'How many rounds of feedback are included?', a: 'Two review rounds at each stage as standard. Because the plan is agreed first, most designs are approved after the first round.' },
+  { q: 'Do you work with teams outside Nigeria?', a: 'Yes. We work with clients across Africa, Europe and North America, with calls planned around your time zone and progress shared in Figma.' },
+  { q: 'What happens after a project launches?', a: 'You get every source file and thirty days of support. Many clients then join a care plan for updates, security monitoring and ongoing improvements.' },
+];
+
+export const blogFaqs = [
+  { q: 'How often do you publish new articles?', a: 'Every other Thursday. Each piece starts from a real project, so it takes a little longer than a listicle, and stays useful for longer.' },
+  { q: 'Can we quote or republish your articles?', a: 'Short quotes are welcome with a link back to the original post. For a full republish, email us first and we will usually say yes.' },
+  { q: 'Do you write content for other brands too?', a: 'Yes. Copywriting and content are part of our Creative Content service, written in your brand voice and planned around your goals.' },
+  { q: 'Can I suggest a topic for a future post?', a: 'Please do. Send your question to nobledeshines@gmail.com. If it helps other founders too, we will answer it in a future article.' },
+  { q: 'Who actually writes the articles?', a: 'The people doing the work: our founder, designers, developers and marketers. Every article is edited by the team before it goes live.' },
+];
+
+export const contactFaqs = [
+  { q: 'How quickly will you reply to my message?', a: 'Within one business day. Our team reads every brief and answers with next steps, a rough timeline and the right person to talk to.' },
+  { q: 'Can we meet you at the studio in Abuja?', a: 'Yes, by appointment. Book a call first and we will arrange a time to meet at our Lugbe studio or somewhere convenient in Abuja.' },
+  { q: 'What should I include in my brief?', a: 'What you need, why you need it now, your rough budget and deadline, and any examples you like. A few lines is enough to get started.' },
+  { q: 'Do you sign an NDA before the first call?', a: 'Of course. Send your NDA with your message and we will sign it before you share anything confidential about your project.' },
+  { q: 'Do you work with clients in other time zones?', a: 'Yes. We plan calls around your working hours and keep everyone up to date in Figma and email between meetings.' },
+];

@@ -3,8 +3,9 @@ import LinkButton from '@/components/ui/LinkButton.astro';
 import { site } from '@/config/site';
 interface Props {
   items: { q: string; a: string }[];
+  title?: string;
 }
-const { items } = Astro.props;
+const { items, title = 'Have questions? We’re here to help' } = Astro.props;
 ---
 
 <section class="sdf">
@@ -14,7 +15,7 @@ const { items } = Astro.props;
       <LinkButton href="/contact" label="Get In Touch" />
     </div>
     <div class="sdf__grid">
-      <h2 class="h2 sdf__title" data-reveal>Have questions? We’re here to help</h2>
+      <h2 class="h2 sdf__title" data-reveal>{title}</h2>
       <div class="sdf__side" data-reveal>
         <div class="sdf__cta">
           <div class="sdf__cta-img"><img src="/images/services/faq-lead.png" alt="Noble Deshines studio lead" width="159" height="160" loading="lazy" /></div>

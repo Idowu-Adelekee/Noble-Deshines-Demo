@@ -1,0 +1,80 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import DocPage, { type DocSection } from '@/components/sections/DocPage.astro';
+import { site } from '@/config/site';
+
+const attrs = [
+  ['data-intro', 'mask · title · fade · rise · media · photo', 'The page-load intro (about 1.2 s) for anything on the first screen.'],
+  ['data-reveal', 'block', 'A soft fade-up as the block enters the screen. Remove the attribute to switch it off.'],
+  ['data-reveal-group', 'children', 'Each child fades up in turn, 0.09 s apart.'],
+  ['data-count', 'data-prefix · data-suffix · data-decimals', 'Counts a number up once when it scrolls into view.'],
+  ['data-parallax', 'container', 'The image inside drifts gently with the scroll, on desktop only.'],
+  ['data-hover', 'data-hover-item', 'Hovering the parent adds is-hover to its items, so icons and labels move together.'],
+  ['data-slider', 'data-slider-track · prev · next', 'A slide carousel with arrow buttons and touch swipe.'],
+  ['data-faq-item', 'data-faq-trigger', 'One-open-at-a-time accordion with a smooth height reveal.'],
+  ['data-contact-form', 'data-form-status', 'Sends the form to Web3Forms and shows the result without leaving the page.'],
+];
+
+const sections: DocSection[] = [
+  {
+    id: 'tokens', nav: 'Fonts & Tokens', title: 'Fonts & Tokens',
+    intro: 'Every colour, size, gap and radius lives in src/styles/tokens.css, so one change there updates the whole site at once.',
+    items: [
+      { h: 'Primitives and semantic tokens', p: 'Primitives hold raw values (neutral, magenta, orange). Components only use the semantic tokens such as --color-text-primary or --color-action-primary, which point at the primitives.' },
+      { h: 'Brand colours', p: 'Magenta #F82BFB is for everything clickable. Use --color-text-brand (#B80FBC) only for small, non-clickable labels so they keep AA contrast. Navy #050020 is the ink colour.' },
+      { h: 'Fonts', p: 'Sora for headings and Manrope for body copy, loaded from Google Fonts in BaseLayout. Keep body sizes at 14px or above so every page stays easy to read.' },
+    ],
+  },
+  {
+    id: 'components', nav: 'Components', title: 'Components',
+    intro: 'Shared blocks are Astro components. Edit one file and every page that uses it updates.',
+    items: [
+      { h: 'Header and Footer', p: 'src/components/layout. Menu links come from src/config/navigation.ts; email, phone, socials and address come from src/config/site.ts.' },
+      { h: 'LinkButton', p: 'The arrow-and-label button. Pass href, label and tone ("light" on dark sections).' },
+      { h: 'Section components', p: 'Hire Us, the FAQ blocks, the contact split, testimonials and the page intro live in src/components/sections and take props for their copy.' },
+    ],
+  },
+  {
+    id: 'content', nav: 'Content', title: 'Content',
+    intro: 'Projects, services and posts live in data files, so new content appears everywhere it belongs.',
+    items: [
+      { h: 'Projects', p: 'src/data/projects.ts. Add a detail block to give a project its own case study page; it then appears on the Projects page automatically.' },
+      { h: 'Services', p: 'src/data/services.ts for the list, and src/data/serviceDetails.ts for each detail page.' },
+      { h: 'Blog posts', p: 'Add the post to src/data/posts.ts and write the article in src/content/blog/<slug>.md. Headings, lists, quotes and bold text are styled for you.' },
+      { h: 'FAQs', p: 'Every FAQ list lives in src/data/faqs.ts.' },
+    ],
+  },
+  {
+    id: 'motion', nav: 'GSAP & Animations', title: 'GSAP & Animations',
+    intro: 'Motion runs on GSAP with ScrollTrigger in src/scripts/motion/site.ts; class-based interactions live in interactions.ts. Elements opt in with data attributes.',
+    items: attrs.map(([a, b, c]) => ({ h: `${a} (${b})`, p: c })),
+  },
+  {
+    id: 'calm', nav: 'Calm By Design', title: 'Calm By Design',
+    intro: 'Each page opens with one short intro, cards zoom gently on hover and the wheel scrolls smoothly.',
+    items: [
+      { h: 'One easing everywhere', p: 'Hovers use cubic-bezier(.22, 1, .36, 1) over 0.5 s; image zooms reach 1.04 over 1.1 s.' },
+      { h: 'Reduced motion', p: 'Visitors who prefer reduced motion get a still page with every element in place.' },
+    ],
+  },
+  {
+    id: 'media', nav: 'Images & Video', title: 'Images & Video',
+    intro: 'Images live in public/images, grouped by page. Keep them light so the site stays fast.',
+    items: [
+      { h: 'Sizes', p: 'Export at twice the display size, compressed. Large photos should stay under about 300 KB.' },
+      { h: 'Alt text', p: 'Describe what the image shows. Leave alt empty only for purely decorative images.' },
+      { h: 'Showreel', p: 'Set the showreel video URL in src/config/site.ts. While it is empty, the play button shows a "coming soon" panel.' },
+    ],
+  },
+];
+---
+
+<BaseLayout title="Instructions" description="How to update the Noble Deshines website: tokens, components, content, motion and media.">
+  <DocPage
+    label="[ Instructions ]"
+    title="Site Guide"
+    lede="Everything the team needs to update the Noble Deshines site: styles, components, content, motion and media, in the order you will reach for them."
+    sections={sections}
+    help={{ title: 'Stuck on a step?', text: 'Send Levi the page and the step you are on. He answers site questions within one business day.', label: 'Ask Our Team', href: `mailto:${site.email}?subject=Website%20question` }}
+  />
+</BaseLayout>

@@ -1,0 +1,273 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageIntro from '@/components/sections/PageIntro.astro';
+import LinkButton from '@/components/ui/LinkButton.astro';
+import ContactSplit from '@/components/sections/ContactSplit.astro';
+import { caseStudies, type Project } from '@/data/projects';
+
+export function getStaticPaths() {
+  return caseStudies.map((project, i) => ({
+    params: { slug: project.slug },
+    props: { project, next: caseStudies[(i + 1) % caseStudies.length] },
+  }));
+}
+
+const { project: p, next } = Astro.props as { project: Project; next: Project };
+const d = p.detail!;
+const short = (n: string) => (n === 'FAB Treasure Foundation' ? 'FAB Treasure' : n);
+const facts = [
+  ['Client', p.client],
+  ['Year', p.year],
+  ['Services', p.services],
+  ['Platform', p.platform],
+  ['Market', p.market],
+];
+const spans = ['is-8', 'is-4', 'is-6', 'is-6'];
+---
+
+<BaseLayout title={p.name} description={p.summary}>
+  <section class="cd">
+    <div class="container">
+      <PageIntro label="[ Project Details ]" code="(ND · Work)" title="" line />
+      <div class="cd__head">
+        <h1 class="cd__title" data-intro="title">{p.name}</h1>
+        <p class="cd__summary" data-intro="fade">{p.summary}</p>
+        <ul class="chips" data-intro="fade">{[...new Set([p.tags[0], p.industry, p.tags[1]])].map((t) => <li>{t}</li>)}</ul>
+      </div>
+      <dl class="cd__facts" data-intro="rise">
+        {
+          facts.map(([k, v]) => (
+            <div>
+              <dt>{k}</dt>
+              <dd>{v}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <div class="cd__hero" data-intro="media" data-parallax>
+        <img src={p.cover} alt={`${p.name} website shown on a laptop`} width="1160" height="640" />
+        <p class="glass-chip">Key Visual / {p.market} · {p.year}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs2">
+    <div class="container cs2__grid" data-reveal-group>
+      <article class="cs2__card">
+        <div class="cs2__top"><p class="section-label">[ The Challenge ]</p><span>(01)</span></div>
+        <h2 class="cs2__title">{d.challenge}</h2>
+        <p class="cs2__text">{d.challengeBody}</p>
+      </article>
+      <article class="cs2__card">
+        <div class="cs2__top"><p class="section-label">[ Our Solution ]</p><span>(02)</span></div>
+        <h2 class="cs2__title">{d.solution}</h2>
+        <p class="cs2__text">{d.solutionBody}</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="gal">
+    <div class="container">
+      <div class="sec-head" data-reveal>
+        <div class="sec-head__titles">
+          <p class="section-label">[ Gallery ]</p>
+          <h2 class="h2">Selected Frames.</h2>
+        </div>
+        <p class="sec-head__text">{d.galleryIntro}</p>
+      </div>
+      <div class="gal__grid" data-reveal-group>
+        {
+          d.gallery.map((g, i) => (
+            <figure class:list={['gal__item zoom-card', spans[i]]}>
+              <img src={g.src} alt={`${p.name}: ${g.label}`} width="770" height="560" loading="lazy" />
+              <figcaption class="glass-chip">{g.label}</figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="res">
+    <div class="container res__grid">
+      <div class="res__copy" data-reveal>
+        <p class="section-label">[ Results ]</p>
+        <h2 class="res__title">{d.resultHead}</h2>
+        <div class="res__body">{d.resultBody.map((t) => <p>{t}</p>)}</div>
+      </div>
+      <div class="res__stats" data-reveal-group>
+        {
+          d.stats.map(([n, label, text]) => (
+            <div class="res__stat">
+              <p class="res__num">{n}</p>
+              <div>
+                <p class="res__label">{label}</p>
+                <p class="res__text">{text}</p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="note">
+    <div class="container">
+      <p class="section-label note__label" data-reveal>[ Designer’s Note ]</p>
+      <article class="note__box" data-reveal>
+        <div class="note__photo"><img src="/images/team/idowu-note.png" alt="Idowu Adeleke, founder of Noble Deshines" width="436" height="444" loading="lazy" /></div>
+        <div class="note__card">
+          <div class="note__quote">
+            <blockquote>{d.note}</blockquote>
+            <div>
+              <p class="note__name">Idowu Adeleke</p>
+              <p class="note__role">Founder, Noble Deshines</p>
+            </div>
+          </div>
+          <span class="note__rule" aria-hidden="true"></span>
+          <a class="note__link" href="/projects">View All Projects <img class="arrow-nudge" src="/icons/arrow-12.svg" alt="" width="12" height="12" /></a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="next">
+    <div class="container">
+      <a class="next__card" href={`/projects/${next.slug}`} data-reveal data-hover>
+        <div class="next__info">
+          <div class="next__top"><p class="section-label">[ Next Project ]</p><span>(Up Next)</span></div>
+          <div>
+            <h2 class="next__name">{short(next.name)}</h2>
+            <p class="next__summary">{next.summary}</p>
+          </div>
+          <div class="next__foot">
+            <ul class="chips">{next.tags.map((t) => <li>{t}</li>)}</ul>
+            <span class="link-btn" aria-hidden="true">
+              <span class="link-btn__icon"><img src="/icons/arrow-up-right.svg" alt="" width="24" height="24" /></span>
+              <span class="link-btn__label">View Project</span>
+            </span>
+          </div>
+        </div>
+        <div class="next__img zoom-card"><img src={next.cover} alt="" width="572" height="476" loading="lazy" /></div>
+      </a>
+    </div>
+  </section>
+
+  <ContactSplit />
+</BaseLayout>
+
+<style>
+  .cd { padding: 140px 0 70px; }
+  .cd__head { margin: 60px auto 0; max-width: 560px; display: grid; gap: 24px; justify-items: center; text-align: center; }
+  .cd__title { font-family: var(--font-heading); font-weight: 400; font-size: clamp(40px, 5vw, 72px); line-height: 0.9; letter-spacing: -0.07em; text-transform: uppercase; text-wrap: balance; }
+  .cd__summary { max-width: 470px; line-height: 1.5; color: var(--color-text-secondary); }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; }
+  .chips li { padding: 8px 12px; border-radius: 10px; background: var(--color-bg-subtle); font-size: 14px; line-height: 1.1; }
+  .cd__facts { margin-top: 60px; padding: 28px 0; border-radius: 28px; background: var(--color-bg-surface); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .cd__facts div { padding-inline: 28px; display: grid; gap: 10px; align-content: start; }
+  .cd__facts div + div { border-left: 1px solid rgba(5, 0, 32, 0.1); }
+  .cd__facts dt { font-size: 14px; color: var(--color-text-secondary); }
+  .cd__facts dd { font-weight: 500; font-size: 18px; line-height: 1.3; letter-spacing: -0.01em; }
+  .cd__hero { position: relative; margin-top: 12px; height: 640px; border-radius: 32px; overflow: hidden; background: var(--color-bg-subtle); }
+  .cd__hero img { width: 100%; height: 100%; object-fit: cover; }
+  .glass-chip {
+    position: absolute; left: 24px; top: 24px; padding: 8px 10px; border-radius: 100px; background: rgba(5, 0, 32, 0.22); backdrop-filter: blur(6px);
+    color: #fff; font-size: 14px; line-height: 1; letter-spacing: -0.005em;
+  }
+
+  .cs2 { padding: 70px 0; }
+  .cs2__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .cs2__card { padding: 40px; border-radius: 28px; background: var(--color-bg-surface); display: grid; gap: 24px; align-content: start; }
+  .cs2__top { padding-bottom: 24px; border-bottom: 1px solid #ddd; display: flex; justify-content: space-between; align-items: center; }
+  .cs2__top span, .next__top span { font-weight: 500; color: var(--color-text-brand); }
+  .cs2__title { font-family: var(--font-heading); font-weight: 400; font-size: 24px; line-height: 1.2; letter-spacing: -0.04em; }
+  .cs2__text { line-height: 24px; letter-spacing: -0.01em; color: var(--color-text-secondary); }
+
+  .gal { padding: 70px 0; }
+  .sec-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; }
+  .sec-head__titles { display: grid; gap: 20px; }
+  .sec-head__text { max-width: 600px; text-align: right; line-height: 24px; color: var(--color-text-secondary); }
+  .gal__grid { margin-top: 100px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 12px; }
+  .gal__item { position: relative; border-radius: 24px; overflow: hidden; background: var(--color-bg-subtle); }
+  .gal__item img { width: 100%; height: 100%; object-fit: cover; }
+  .gal__item:hover img { transform: scale(1.04); }
+  .gal__item.is-8 { grid-column: span 8; height: 520px; }
+  .gal__item.is-4 { grid-column: span 4; height: 520px; }
+  .gal__item.is-6 { grid-column: span 6; height: 560px; }
+
+  .res { padding: 70px 0; }
+  .res__grid { display: grid; grid-template-columns: minmax(0, 491px) minmax(0, 569px); justify-content: space-between; gap: 60px 100px; align-items: start; }
+  .res__copy { display: grid; gap: 24px; }
+  .res__title { font-family: var(--font-heading); font-weight: 400; font-size: clamp(26px, 2.4vw, 32px); line-height: 1.1; letter-spacing: -0.03em; text-wrap: balance; }
+  .res__body p { font-size: 18px; line-height: 1.7; letter-spacing: -0.01em; color: var(--color-text-secondary); }
+  .res__body p + p { margin-top: 10px; }
+  .res__stats { display: grid; gap: 60px; }
+  .res__stat { padding-bottom: 20px; border-bottom: 1px solid rgba(5, 0, 32, 0.1); display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 20px; align-items: center; }
+  .res__num { font-family: var(--font-heading); font-size: 60px; line-height: 0.9; letter-spacing: -0.066em; }
+  .res__label { font-weight: 500; font-size: 18px; line-height: 1; letter-spacing: -0.01em; }
+  .res__text { margin-top: 8px; max-width: 270px; font-size: 14px; line-height: 1.5; color: var(--color-text-secondary); }
+
+  .note { padding: 70px 0; }
+  .note__label { padding-bottom: 20px; border-bottom: 1px solid #ddd; }
+  .note__box { margin-top: 40px; display: grid; grid-template-columns: 452px minmax(0, 1fr); height: 460px; }
+  .note__photo { padding: 8px; border-radius: 28px; background: var(--color-bg-surface); }
+  .note__photo img { width: 100%; height: 100%; border-radius: 24px; object-fit: cover; }
+  .note__card { padding: 40px; border-radius: 28px; background: var(--color-bg-surface); display: grid; grid-template-columns: minmax(0, 1fr) 1px 158px; gap: 48px; }
+  .note__quote { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; }
+  .note__quote blockquote { max-width: 374px; font-family: var(--font-heading); font-size: 20px; line-height: 1.4; letter-spacing: -0.01em; }
+  .note__name { font-weight: 500; line-height: 1.1; }
+  .note__role { margin-top: 10px; font-weight: 500; font-size: 14px; color: var(--color-text-secondary); }
+  .note__rule { background: rgba(5, 0, 32, 0.1); }
+  .note__link { align-self: start; padding-block: 6px; display: inline-flex; align-items: center; gap: 6px; line-height: 1; white-space: nowrap; }
+
+  .next { padding: 70px 0 140px; }
+  .next__card { padding: 8px; min-height: 492px; border-radius: 32px; background: var(--color-bg-surface); display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .next__info { padding: 40px; border-radius: 24px; background: #f6f7f9; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; }
+  .next__top { display: flex; justify-content: space-between; align-items: center; }
+  .next__name { font-family: var(--font-heading); font-weight: 400; font-size: clamp(40px, 5vw, 72px); line-height: 0.9; letter-spacing: -0.07em; text-transform: uppercase; text-wrap: balance; }
+  .next__summary { margin-top: 20px; line-height: 24px; color: var(--color-text-secondary); }
+  .next__foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .next__foot .chips { justify-content: flex-start; }
+  .next__img { border-radius: 24px; overflow: hidden; min-height: 300px; background: var(--color-bg-subtle); }
+  .next__img img { width: 100%; height: 100%; object-fit: cover; }
+  .next__card:hover .next__img img { transform: scale(1.04); }
+  .next__card:hover .link-btn__icon img { transform: translate(2px, -2px); }
+
+  @media (max-width: 991px) {
+    .cd { padding-top: 60px; }
+    .cd__facts { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 24px; }
+    .cd__facts div:nth-child(4) { border-left: 0; }
+    .cd__hero { height: 460px; border-radius: 24px; }
+    .gal__grid { margin-top: 60px; }
+    .gal__item.is-8, .gal__item.is-4, .gal__item.is-6 { grid-column: span 12; height: 420px; }
+    .res__grid { grid-template-columns: 1fr; }
+    .note__box { grid-template-columns: 1fr; height: auto; }
+    .note__photo { height: 420px; }
+    .next__card { grid-template-columns: 1fr; }
+    .next__img { order: -1; height: 340px; }
+  }
+  @media (max-width: 767px) {
+    .cd__head { margin-top: 40px; }
+    .cd__facts { grid-template-columns: 1fr 1fr; padding: 24px 0; }
+    .cd__facts div { padding-inline: 20px; }
+    .cd__facts div:nth-child(odd) { border-left: 0; }
+    .cd__facts div:nth-child(4) { border-left: 1px solid rgba(5, 0, 32, 0.1); }
+    .cd__hero { height: 280px; border-radius: 20px; margin-top: 12px; }
+    .glass-chip { left: 16px; top: 16px; }
+    .cs2 { padding: 50px 0; }
+    .cs2__grid { grid-template-columns: 1fr; }
+    .cs2__card { padding: 24px; border-radius: 20px; }
+    .sec-head { flex-direction: column; gap: 20px; }
+    .sec-head__text { text-align: left; }
+    .gal__grid { margin-top: 40px; }
+    .gal__item.is-8, .gal__item.is-4, .gal__item.is-6 { height: 260px; border-radius: 18px; }
+    .res__stats { gap: 32px; }
+    .res__stat { grid-template-columns: 1fr; gap: 12px; }
+    .note__photo { height: 340px; }
+    .note__card { grid-template-columns: 1fr; gap: 24px; padding: 24px; }
+    .note__rule { height: 1px; }
+    .next { padding-bottom: 100px; }
+    .next__info { padding: 24px; }
+    .next__img { height: 240px; }
+  }
+</style>

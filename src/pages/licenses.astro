@@ -1,0 +1,65 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import DocPage, { type DocSection } from '@/components/sections/DocPage.astro';
+
+const sections: DocSection[] = [
+  {
+    id: 'photos', nav: 'Photos & Video', title: 'Photos & Video',
+    intro: 'Photos on this site are a mix of our own project work and licensed stock photography. Here is where each piece comes from.',
+    items: [
+      { h: 'Project images from our own work', p: 'Every project image, including Lelia Homes, FAB Treasure, Lady Pharmacists, TATTU, Wavve Insurance and Brilliant Boomers, comes from websites designed by Noble Deshines and is shown with permission.' },
+      { h: 'Stock photography', p: 'Service, blog and decorative images are licensed stock photography that allows commercial use. Team photos are of the Noble Deshines team.' },
+      { h: 'Real people, real work', p: 'Where a portrait sits next to a real name, it will be replaced with a photo of that person. Until then, portraits are placeholders and never show real clients.' },
+    ],
+  },
+  {
+    id: 'icons', nav: 'Icons & Logos', title: 'Icons & Logos',
+    intro: 'Interface graphics are lightweight SVGs, so they stay sharp on every screen.',
+    items: [
+      { h: 'Icons designed for Noble Deshines', p: 'Interface icons on this website were drawn for Noble Deshines. No third-party icon library is used, so no attribution is required for any icon on the site.' },
+      { h: 'Client logos', p: 'Client names and logos appear with permission from the companies we have worked with. Each one remains the property of its owner.' },
+      { h: 'Our logo', p: 'The Noble Deshines logo and wordmark belong to Noble Deshines. Please ask before using them in print, press or partner materials.' },
+    ],
+  },
+  {
+    id: 'fonts', nav: 'Fonts', title: 'Fonts',
+    intro: 'Noble Deshines uses two font families from Google Fonts: Sora and Manrope. Both are released under the SIL Open Font License 1.1, so they are free to use in commercial projects.',
+    items: [
+      { h: 'Sora', p: 'Headings and display text · SIL Open Font License 1.1' },
+      { h: 'Manrope', p: 'Body text, labels, buttons and menus · SIL Open Font License 1.1' },
+    ],
+    links: [
+      { label: 'Sora on Google Fonts', href: 'https://fonts.google.com/specimen/Sora' },
+      { label: 'Manrope on Google Fonts', href: 'https://fonts.google.com/specimen/Manrope' },
+    ],
+  },
+  {
+    id: 'code', nav: 'Code & Motion', title: 'Code & Motion',
+    intro: 'The site is built with Astro, and motion runs on GSAP, a lightweight animation library, so pages stay fast and smooth on every device.',
+    items: [
+      { h: 'GSAP animation', p: 'GSAP and its ScrollTrigger plugin are used under the GSAP Standard License, which allows commercial use in the websites we publish.' },
+      { h: 'Noble Deshines code', p: 'The scripts for smooth scrolling, page intros, reveals, counters, parallax, sliders and the FAQ were written by Noble Deshines for this website.' },
+    ],
+    links: [{ label: 'GSAP Standard License', href: 'https://gsap.com/standard-license' }],
+  },
+  {
+    id: 'reuse', nav: 'Using Our Assets', title: 'Using Our Assets',
+    intro: 'Want to use something from our site? Here is how to ask.',
+    steps: [
+      { h: 'Images', p: 'Project images belong to us and our clients. Write to us with the image and where you want to use it, and we will check with the client.' },
+      { h: 'Fonts', p: 'Sora and Manrope are free from Google Fonts. You do not need our permission to use them in your own projects or documents.' },
+      { h: 'Our work', p: 'Want to feature a project in an article or talk? Email nobledeshines@gmail.com and we will send approved images and credits.' },
+    ],
+  },
+];
+---
+
+<BaseLayout title="Licenses" description="Where the images, fonts and code on the Noble Deshines website come from, and the licenses they use.">
+  <DocPage
+    label="[ Licenses ]"
+    title="Licenses & Credits"
+    lede="All images, fonts and code on the Noble Deshines website are used with permission or under their own licenses. Here is where everything comes from."
+    sections={sections}
+    help={{ title: 'Need a hand?', text: 'Questions about credits, permissions or using our work? Write to us and we reply within one business day.', label: 'Contact Us', href: '/contact' }}
+  />
+</BaseLayout>
