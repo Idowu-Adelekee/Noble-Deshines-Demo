@@ -8,7 +8,7 @@ export const abs = (path: string) => new URL(path, site.url).href;
 export const ORG_ID = `${site.url}/#organization`;
 export const SITE_ID = `${site.url}/#website`;
 
-export const sameAs = ['https://x.com/IamHighNoble', 'https://www.linkedin.com/in/idowu-adeleke/', 'https://www.behance.net/Idowu'];
+export const sameAs = site.socials.map((s) => s.href);
 
 /** The agency itself, as a professional service. */
 export const organization = {

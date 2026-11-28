@@ -8,12 +8,5 @@ export const mainNav = [
   { label: 'Contact Us', href: '/contact' },
 ];
 
-export const legalNav = [
-  { label: 'Style Guide', href: '/style-guide' },
-  { label: 'Instructions', href: '/instructions' },
-  { label: 'Licenses', href: '/licenses' },
-  { label: 'Changelog', href: '/changelog' },
-  { label: 'Terms & Conditions', href: '/terms-and-conditions' },
-  { label: '404', href: '/404' },
-  { label: 'Password', href: '/password' },
-];
+/** Footer menu: the main pages plus Terms & Conditions. */
+export const footerNav = [...mainNav, { label: 'Terms & Conditions', href: '/terms-and-conditions' }];

@@ -21,9 +21,9 @@ export const site = {
     accessKey: '9723deda-7089-4bb1-a3e9-17b46095314a',
   },
   socials: [
-    { label: 'Facebook', href: 'https://x.com/IamHighNoble', icon: '/icons/facebook.svg' },
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/idowu-adeleke/', icon: '/icons/linkedin.svg' },
-    { label: 'X', href: 'https://x.com/IamHighNoble', icon: '/icons/x.svg', iconOnBrand: '/icons/x-white.svg' },
-    { label: 'Instagram', href: 'https://www.behance.net/Idowu', icon: '/icons/instagram.svg' },
+    { label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61580010626157', icon: '/icons/facebook.svg' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/company/noble-deshines/', icon: '/icons/linkedin.svg' },
+    { label: 'X', href: 'https://x.com/IamHighNoble', icon: '/icons/x.svg' },
+    { label: 'Instagram', href: 'https://www.instagram.com/highestnoble/', icon: '/icons/instagram.svg' },
   ],
 } as const;

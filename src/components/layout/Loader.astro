@@ -1,8 +1,8 @@
 ---
 /**
  * First-visit loading screen, inspired by the Apple Watch home screen grid:
- * a full-screen honeycomb of round "app" bubbles (brand colours, team faces,
- * the logo at the centre) that are biggest in the middle and shrink toward the
+ * a full-screen honeycomb of round "app" bubbles in brand colours, with the
+ * logo at the centre, that are biggest in the middle and shrink toward the
  * edges. They pop in from the centre, the grid drifts (and can be dragged),
  * then everything gathers back into the logo and the curved navy wave sweeps
  * up to reveal the page.
@@ -45,7 +45,6 @@
     const D = S * 0.86; // bubble diameter
 
     const colours = ['#F82BFB', '#FF9D00', '#FEF047', '#5F6F88', '#F3C9F5', '#B80FBC', '#E4E6F0', '#8F94A3', '#FFF0D6', '#D41AD8', '#2E3348', '#EE95F0'];
-    const faces = ['/images/loader/idowu.jpg', '/images/loader/ruth.jpg', '/images/loader/levi.jpg', '/images/loader/avatar-1.png', '/images/loader/avatar-2.png', '/images/loader/avatar-3.png'];
 
     // honeycomb big enough to cover the screen plus room to drift
     const cols = Math.ceil(W() / S) + 6;
@@ -71,8 +70,6 @@
         if (centre) {
           el.classList.add('is-logo');
           el.innerHTML = '<img src="/icons/logo-mark.png" alt="" />';
-        } else if ((k * 7 + r) % 9 === 0) {
-          el.innerHTML = `<img src="${faces[k % faces.length]}" alt="" />`;
         } else {
           el.style.background = colours[(k * 5 + r * 3) % colours.length];
         }

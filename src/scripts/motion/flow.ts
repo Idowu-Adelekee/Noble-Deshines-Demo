@@ -79,19 +79,78 @@ export function initFlow({ below }: Helpers) {
         .fromTo(img, { scale: 1.18 }, { scale: 1, duration: 1.8, ease: 'expo.out', clearProps: 'transform' }, 0);
     });
 
-  /* ---------- Footer wordmark: rises out of the footer's bottom edge ----------
-   * Not split into letters: the word is gradient text (background-clip: text),
-   * which browsers stop painting once each letter is wrapped in its own box. */
+  /* ---------- Footer wordmark: letters straighten off an arc (after kreativepro.io) ----------
+   * Each letter starts on a big wheel: outer letters lower and tilted, all pushed down by
+   * 30% of the word height. Scrubbed to the scroll through the footer (top enters ->
+   * page end), so the word is always on screen and simply flattens as you arrive. */
   const word = document.querySelector<HTMLElement>('.footer__word');
-  if (word) {
-    gsap.from(word, {
-      yPercent: 55,
-      duration: 1.8,
-      ease: 'expo.out',
-      clearProps: 'transform',
-      scrollTrigger: { trigger: word, start: 'top bottom', once: true },
+  const chars = word ? Array.from(word.querySelectorAll<HTMLElement>('.footer__ch')) : [];
+  if (word && chars.length > 1) {
+    const SPREAD = 0.6; // radians from the centre to the outer letters
+    const radius = () => word.offsetWidth / 2 / SPREAD;
+    const arc = (tl: gsap.core.Timeline, ease: string, duration?: number) =>
+      chars.forEach((ch, i) => {
+        const a = ((i / (chars.length - 1)) * 2 - 1) * SPREAD;
+        tl.fromTo(
+          ch,
+          {
+            y: () => radius() * (1 - Math.cos(a)) + word.offsetHeight * 0.3,
+            x: () => radius() * (Math.sin(a) - a),
+            rotation: (a * 180) / Math.PI,
+          },
+          { y: 0, x: 0, rotation: 0, ease, ...(duration ? { duration } : {}) },
+          0,
+        );
+      });
+    gsap.matchMedia().add({ wide: '(min-width: 768px)', narrow: '(max-width: 767px)' }, (ctx) => {
+      if (ctx.conditions?.wide) {
+        // desktop / tablet: tied to the scroll through the footer
+        arc(gsap.timeline({ scrollTrigger: { trigger: word.closest('footer') ?? word, start: 'top bottom', end: 'bottom bottom', scrub: 0.6, invalidateOnRefresh: true } }), 'power1.in');
+      } else {
+        // phones: the footer is shorter than the screen, so the word only appears in the last
+        // ~100px of scroll. Play the straighten as a timed ease the moment it shows instead.
+        arc(gsap.timeline({ scrollTrigger: { trigger: word, start: 'top bottom', once: true } }), 'expo.out', 1.6);
+      }
     });
   }
+
+  /* Spotlight: a magenta glow follows the cursor across the letters (desktop) */
+  gsap.matchMedia().add(finePointer, () => {
+    if (!word || !chars.length) return;
+    const footer = word.closest('footer') ?? word;
+    const zoom = () => parseFloat(getComputedStyle(document.documentElement).zoom || '1') || 1;
+    let raf = 0;
+    let at: { x: number; y: number } | null = null;
+    const paint = () => {
+      raf = 0;
+      if (!at) return;
+      const z = zoom();
+      chars.forEach((ch) => {
+        const r = ch.getBoundingClientRect();
+        ch.style.setProperty('--sx', `${((at!.x - r.left) / z).toFixed(1)}px`);
+        ch.style.setProperty('--sy', `${((at!.y - r.top) / z).toFixed(1)}px`);
+      });
+    };
+    const queue = () => (raf ||= requestAnimationFrame(paint));
+    const move = (e: PointerEvent) => {
+      at = { x: e.clientX, y: e.clientY };
+      gsap.to(word, { '--spot-o': 1, duration: 0.4, overwrite: 'auto' });
+      queue();
+    };
+    const leave = () => {
+      at = null;
+      gsap.to(word, { '--spot-o': 0, duration: 0.6, overwrite: 'auto' });
+    };
+    footer.addEventListener('pointermove', move as EventListener, { passive: true });
+    footer.addEventListener('pointerleave', leave);
+    window.addEventListener('scroll', queue, { passive: true });
+    return () => {
+      footer.removeEventListener('pointermove', move as EventListener);
+      footer.removeEventListener('pointerleave', leave);
+      window.removeEventListener('scroll', queue);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  });
 
   /* ---------- Magnetic buttons (desktop) ---------- */
   gsap.matchMedia().add(finePointer, () => {
