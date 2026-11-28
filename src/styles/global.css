@@ -153,3 +153,24 @@ html.is-leaving .page-veil { animation: none; opacity: 1; transition: opacity 0.
 .accent.has-underline { position: relative; display: inline-block; }
 .accent-line { position: absolute; left: 0; bottom: -0.04em; width: 100%; height: 0.07em; background: currentColor; transform-origin: left; transform: scaleX(0); border-radius: 1px; }
 @media (prefers-reduced-motion: reduce) { .accent-line { transform: none; } }
+
+/* ---------- Mobile section rhythm ----------
+   Desktop spacing (70-140px per side) stacks into very tall gaps on phones.
+   On small screens every content section gets 44px top and bottom (about 88px
+   between sections); dark, full-bleed blocks keep a little more air (64px).
+   !important because each section's own padding lives in its scoped component CSS. */
+@media (max-width: 767px) {
+  .about, .expertise, .works-sec, .process-sec, .reel-sec, .calc-sec, .tm-sec, .faq-sec, .art-sec,
+  .who, .ms, .pr, .tc-sec,
+  .sl, .sp,
+  .sdo, .sdb, .sdf,
+  .gal, .res, .note, .next, .cs2,
+  .pb, .kr {
+    padding-top: 44px !important;
+    padding-bottom: 44px !important;
+  }
+  .cb, .values, .why, .hire { padding-top: 64px !important; padding-bottom: 64px !important; }
+  /* page intros: keep room under the floating header, trim the bottom */
+  .sh, .sdh, .pj, .cd, .bl, .ct { padding-bottom: 24px !important; }
+  .footer { padding-top: 64px !important; }
+}
