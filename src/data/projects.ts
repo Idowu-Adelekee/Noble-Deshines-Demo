@@ -79,7 +79,7 @@ export const projects: Project[] = [
     services: 'Website Redesign, UX Mapping, Web Development',
     tags: ['Website', 'Nonprofit'],
     platform: 'Website',
-    market: 'Nigeria',
+    market: 'Africa',
     tools: ['Figma', 'HTML, CSS & JS'],
     summary: 'A full website redesign for a nonprofit supporting the empowerment and welfare of the girl child.',
     cover: img('fab-treasure-foundation-cover.jpg'),
@@ -112,20 +112,20 @@ export const projects: Project[] = [
   {
     slug: 'lady-pharmacists',
     name: 'Lady Pharmacists',
-    client: 'ALPs Nigeria',
+    client: 'ALPs',
     industry: 'Healthcare',
     year: '2025',
     services: 'Website Design, Events, Member Registration',
     tags: ['Website', 'Nonprofit'],
     platform: 'Website',
-    market: 'Nigeria',
+    market: 'Africa',
     tools: ['Figma', 'Web Design'],
-    summary: 'A credible website for the Association of Lady Pharmacists, showing its mission and programmes across Nigeria.',
+    summary: 'A credible website for the Association of Lady Pharmacists, showing its mission and programmes to members and partners.',
     cover: img('association-of-lady-pharmacists-cover.jpg'),
     detail: {
       challenge: 'A respected association without a credible home online.',
       challengeBody:
-        'The Association of Lady Pharmacists supports women in pharmacy across Nigeria. They needed a website that communicated their mission, showed their programmes and invited new members to join.',
+        'The Association of Lady Pharmacists supports women in pharmacy. They needed a website that communicated their mission, showed their programmes and invited new members to join.',
       solution: 'A professional site that makes joining and taking part simple.',
       solutionBody:
         'We designed the full website: about and mission pages, a programmes and events section, a member registration CTA and a responsive layout that works well on every phone.',
@@ -266,7 +266,7 @@ export const projects: Project[] = [
     },
   },
   // Card-only website projects (used on home and service pages)
-  { slug: 'al-hidaayah', name: 'AL-Hidaayah', client: 'AL-Hidaayah', industry: 'Nonprofit', year: '2025', services: 'Website', tags: ['Website', 'Nonprofit'], platform: 'WordPress', market: 'Nigeria', tools: ['Figma', 'WordPress'], summary: 'A full community website balancing approachability with authority for a diverse audience.', cover: img('al-hidaayah-cover.jpg') },
+  { slug: 'al-hidaayah', name: 'AL-Hidaayah', client: 'AL-Hidaayah', industry: 'Nonprofit', year: '2025', services: 'Website', tags: ['Website', 'Nonprofit'], platform: 'WordPress', market: 'Africa', tools: ['Figma', 'WordPress'], summary: 'A full community website balancing approachability with authority for a diverse audience.', cover: img('al-hidaayah-cover.jpg') },
   { slug: 'augies-restaurant', name: 'Augie’s Restaurant', client: 'Augie’s', industry: 'Restaurant', year: '2025', services: 'Web Design', tags: ['Website', 'Restaurant'], platform: 'WordPress', market: 'Remote', tools: ['Figma', 'WordPress'], summary: 'A restaurant website with warm photography, menu highlights and a reservation CTA.', cover: img('augies-restaurant-cover.jpg') },
   { slug: 'menset', name: 'Menset', client: 'Menset', industry: 'Menswear', year: '2025', services: 'Web Design', tags: ['Website', 'Ecommerce'], platform: 'Website', market: 'Remote', tools: ['Figma', 'HTML & CSS'], summary: 'A menswear website with editorial layouts and a clear shopping experience.', cover: img('menset-cover.jpg') },
   { slug: 'whizu', name: 'Whizu', client: 'Whizu', industry: 'SaaS', year: '2025', services: 'Web Design', tags: ['Website', 'SaaS'], platform: 'Webflow', market: 'Remote', tools: ['Figma', 'Webflow'], summary: 'A SaaS website that communicates value and drives sign-ups.', cover: img('whizu-cover.jpg') },

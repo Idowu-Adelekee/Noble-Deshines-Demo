@@ -10,7 +10,7 @@ export const SITE_ID = `${site.url}/#website`;
 
 export const sameAs = ['https://x.com/IamHighNoble', 'https://www.linkedin.com/in/idowu-adeleke/', 'https://www.behance.net/Idowu'];
 
-/** The agency itself, as a local professional service in Abuja. */
+/** The agency itself, as a professional service. */
 export const organization = {
   '@type': ['Organization', 'ProfessionalService'],
   '@id': ORG_ID,
@@ -24,13 +24,7 @@ export const organization = {
   telephone: '+2349026586467',
   priceRange: '$$',
   founder: { '@type': 'Person', name: 'Idowu Adeleke', jobTitle: 'Founder & Creative Director' },
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Lugbe, Abuja',
-    addressRegion: 'Federal Capital Territory',
-    addressCountry: 'NG',
-  },
-  areaServed: ['Nigeria', 'Africa', 'Europe', 'United States'],
+  areaServed: ['Africa', 'Europe', 'United States', 'Worldwide'],
   knowsAbout: ['Brand identity design', 'Logo design', 'UI/UX design', 'Web development', 'Content creation', 'Digital marketing'],
   openingHours: 'Mo-Fr 09:00-18:00',
   contactPoint: {
@@ -38,7 +32,6 @@ export const organization = {
     contactType: 'sales',
     email: site.email,
     telephone: '+2349026586467',
-    areaServed: 'NG',
     availableLanguage: 'English',
   },
   sameAs,
@@ -76,7 +69,7 @@ export function service(o: { name: string; description: string; path: string; im
     image: abs(o.image),
     serviceType: o.name,
     provider: { '@id': ORG_ID },
-    areaServed: ['Nigeria', 'Worldwide'],
+    areaServed: 'Worldwide',
     ...(o.price
       ? { offers: { '@type': 'Offer', price: o.price, priceCurrency: 'USD', ...(o.unit ? { unitText: o.unit } : {}), url: abs('/contact') } }
       : {}),

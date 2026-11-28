@@ -60,7 +60,7 @@ const card = ({ label, title, image }) => `<!doctype html><html><head><meta char
 <div class="left">
   <div class="brand"><img src="${dataUri('/icons/logo-mark.png')}"><span>Noble <b>Deshines</b></span></div>
   <div><span class="label">${esc(label)}</span><h1>${esc(title)}</h1></div>
-  <div class="foot"><span>nobledeshines.com</span><span>Creative agency · Abuja, Nigeria</span></div>
+  <div class="foot"><span>nobledeshines.com</span><span>Branding · Web design · Marketing</span></div>
 </div>
 <div class="pic"><img src="${dataUri(image)}"></div>
 </body></html>`;

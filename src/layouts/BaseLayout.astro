@@ -48,7 +48,7 @@ const {
 
 const path = Astro.url.pathname.replace(/\/?$/, '/');
 const isHome = path === '/';
-const fullTitle = seoTitle ?? (title ? `${title} | ${site.name}` : `${site.name} | Creative Agency in Abuja, Nigeria`);
+const fullTitle = seoTitle ?? (title ? `${title} | ${site.name}` : `${site.name} | Creative Agency for Branding and Web Design`);
 const canonical = abs(path);
 // social card generated at build time per page (scripts/og-images.cjs)
 const slug = isHome ? 'home' : path.replace(/^\/|\/$/g, '').replace(/\//g, '-');
@@ -95,7 +95,7 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
     <!-- Open Graph (Facebook, LinkedIn, WhatsApp, Slack) -->
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content={site.name} />
-    <meta property="og:locale" content="en_NG" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:url" content={canonical} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
