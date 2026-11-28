@@ -111,9 +111,20 @@ const reelBg = document.querySelector<HTMLVideoElement>('[data-reel-bg]');
 if (reelBg) {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   reelBg.muted = true;
+  reelBg.defaultMuted = true;
+  let visible = true;
+  const tryPlay = () => visible && reelBg.play().catch(() => {});
   if (reduce) reelBg.pause();
-  else
-    new IntersectionObserver(([e]) => (e.isIntersecting ? reelBg.play().catch(() => {}) : reelBg.pause()), { threshold: 0.15 }).observe(reelBg);
+  else {
+    new IntersectionObserver(([e]) => ((visible = e.isIntersecting) ? tryPlay() : reelBg.pause()), { threshold: 0.15 }).observe(reelBg);
+    reelBg.addEventListener('canplay', tryPlay);
+    // phones in low-power / data-saver mode block autoplay: start on the first touch, click, scroll or key
+    const kick = () => {
+      tryPlay();
+      if (!reelBg.paused) ['pointerdown', 'touchstart', 'scroll', 'keydown'].forEach((t) => window.removeEventListener(t, kick));
+    };
+    ['pointerdown', 'touchstart', 'scroll', 'keydown'].forEach((t) => window.addEventListener(t, kick, { passive: true }));
+  }
 }
 
 /* ---------- Video lightbox ---------- */

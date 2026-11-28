@@ -1,7 +1,7 @@
 /**
  * Homepage hero showreel (video + cover image) edited in WordPress under wp-admin > Homepage.
  * Read from `${WP_URL}/wp-json/noble/v1/home`, cached in memory for 60 s. If WordPress is not
- * set or cannot be reached, the built-in cover image is shown instead of the video.
+ * set or cannot be reached, the showreel already uploaded to the CMS is used.
  */
 
 export interface HomeImage {
@@ -15,8 +15,15 @@ export interface HomeMedia {
   reel: { video: string; poster: HomeImage } | null;
 }
 
-const DEFAULTS: HomeMedia = { reel: null };
-const POSTER_FALLBACK: HomeImage = { url: '/images/home/showreel.png', width: 1160, height: 680, alt: 'Noble Deshines showreel' };
+// If WordPress is slow or down, still play the showreel uploaded there (never fall back to a still).
+const CMS_UPLOADS = 'https://cms.nobledeshines.com/wp-content/uploads/noble';
+const DEFAULTS: HomeMedia = {
+  reel: {
+    video: `${CMS_UPLOADS}/noble-showreel.mp4`,
+    poster: { url: `${CMS_UPLOADS}/noble-showreel-poster.jpg`, width: 1600, height: 900, alt: 'Noble Deshines showreel' },
+  },
+};
+const POSTER_FALLBACK: HomeImage = { url: 'https://cms.nobledeshines.com/wp-content/uploads/noble/noble-showreel-poster.jpg', width: 1600, height: 900, alt: 'Noble Deshines showreel' };
 
 const TTL = 60_000;
 let cache: { at: number; media: HomeMedia } | null = null;
@@ -32,7 +39,7 @@ export async function getHomeMedia(): Promise<HomeMedia> {
     const data = await res.json();
     const reel = data?.reel?.video
       ? { video: data.reel.video, poster: data.reel.poster?.url ? { ...data.reel.poster, alt: data.reel.poster.alt || POSTER_FALLBACK.alt } : POSTER_FALLBACK }
-      : null;
+      : DEFAULTS.reel;
     const media = { reel };
     cache = { at: Date.now(), media };
     return media;
