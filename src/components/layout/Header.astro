@@ -147,6 +147,26 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
   }
   .nav-panel__mail { color: var(--color-text-primary); }
 
+  /* Desktop: a larger nav pill (about 25% bigger), centred on the tagline row */
+  @media (min-width: 992px) {
+    .nav-pill { top: 10px; width: 430px; border-radius: 28px; }
+    .nav-pill__bar { height: 56px; padding: 0 6px 0 8px; }
+    .nav-logo { gap: 8px; }
+    .nav-logo img { width: 40px; height: 40px; }
+    .nav-logo__word { font-size: 18.5px; }
+    .nav-pill__actions { gap: 6px; }
+    .nav-cta { height: 44px; padding-inline: 22px; font-size: 17px; }
+    .nav-toggle { width: 44px; height: 44px; }
+    .nav-toggle__line { right: 11px; height: 2px; }
+    .nav-toggle__line.is-top { width: 15px; top: 15px; }
+    .nav-toggle__line.is-middle { width: 22px; top: 21px; }
+    .nav-toggle__line.is-bottom { width: 11px; top: 27px; }
+    .nav-pill:global(.is-open) .is-top, .nav-pill:global(.is-open) .is-bottom { width: 20px; top: 21px; }
+    .nav-panel__inner { padding: 14px 24px 24px; gap: 18px; }
+    .nav-link { font-size: 18px; padding-block: 10px; }
+    .nav-panel__foot { font-size: 15px; }
+  }
+
   @media (max-width: 991px) {
     .site-header__bar { grid-template-columns: 1fr auto; }
     .site-header__spacer { display: none; }

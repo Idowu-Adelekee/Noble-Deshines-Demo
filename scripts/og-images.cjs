@@ -16,7 +16,8 @@ let chromium;
 try { ({ chromium } = require('playwright-core')); } catch { ({ chromium } = require(path.join(require('os').homedir(), 'node_modules', 'playwright-core'))); }
 
 const root = path.resolve(__dirname, '..');
-const dist = path.join(root, 'dist');
+// with the Node adapter the static pages live in dist/client
+const dist = fs.existsSync(path.join(root, 'dist', 'client')) ? path.join(root, 'dist', 'client') : path.join(root, 'dist');
 const outs = [path.join(root, 'public', 'og'), path.join(dist, 'og')];
 outs.forEach((d) => fs.mkdirSync(d, { recursive: true }));
 

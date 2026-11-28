@@ -1,7 +1,7 @@
 ---
 import LinkButton from '@/components/ui/LinkButton.astro';
-import { posts } from '@/data/posts';
-const [lead, ...rest] = posts.slice(0, 3);
+import { getPosts } from '@/lib/blog';
+const [lead, ...rest] = (await getPosts()).slice(0, 3);
 ---
 
 <section class="art-sec">
@@ -22,7 +22,7 @@ const [lead, ...rest] = posts.slice(0, 3);
         [lead, ...rest].map((p, i) => (
           <a href={`/blog/${p.slug}`} class:list={['post', { 'is-big': i === 0 }]} data-hover>
             <span class="post__media">
-              <img src={p.image} alt={p.imageAlt} class="post__img" data-hover-item loading="lazy" width={i === 0 ? 568 : 284} height={i === 0 ? 400 : 274} />
+              <img src={p.homeImage} alt={p.coverAlt} class="post__img" data-hover-item loading="lazy" width={i === 0 ? 568 : 284} height={i === 0 ? 400 : 274} />
               <span class="post__veil" data-hover-item />
               <span class="post__go" data-hover-item>
                 <img src="/icons/arrow-up-right.svg" alt="" width="20" height="20" />

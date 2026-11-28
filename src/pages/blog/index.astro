@@ -4,9 +4,14 @@ import PageIntro from '@/components/sections/PageIntro.astro';
 import LinkButton from '@/components/ui/LinkButton.astro';
 import SdFaq from '@/components/service-detail/SdFaq.astro';
 import HireUs from '@/components/sections/HireUs.astro';
-import { posts } from '@/data/posts';
+import { getPosts } from '@/lib/blog';
 import { blogFaqs } from '@/data/faqs';
 
+// Rendered on request so new WordPress posts show up within a minute.
+export const prerender = false;
+Astro.response.headers.set('Cache-Control', 'public, max-age=60, stale-while-revalidate=300');
+
+const posts = await getPosts();
 const [latest, ...rest] = posts;
 ---
 

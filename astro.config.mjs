@@ -1,15 +1,19 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
-
+import node from '@astrojs/node';
 import sitemap from '@astrojs/sitemap';
 
 /**
- * Fully static build (dist/ is plain HTML/CSS/JS) for Hostinger static hosting.
- * Forms post to Web3Forms, so no server is needed.
+ * Hybrid build for a Hostinger Node.js app:
+ *  - almost every page is prerendered to static HTML at build time
+ *  - the homepage and the blog (index + posts) render on request, reading
+ *    WordPress at WP_URL (cms.nobledeshines.com) with a 60 s cache, so posts
+ *    published in wp-admin appear on the site within a minute
  */
 export default defineConfig({
   site: 'https://nobledeshines.com',
   output: 'static',
+  adapter: node({ mode: 'standalone' }),
   trailingSlash: 'ignore',
   server: { port: 4325, host: true },
   devToolbar: { enabled: false },
@@ -17,6 +21,9 @@ export default defineConfig({
     sitemap({
       // internal / utility pages stay out of search
       filter: (page) => !/\/(style-guide|instructions|password|404)\/?$/.test(page),
+      // on-demand pages are not seen by the sitemap integration, so list them here;
+      // individual posts are listed by /sitemap-blog.xml (rendered from WordPress)
+      customPages: ['https://nobledeshines.com/', 'https://nobledeshines.com/blog/'],
     }),
   ],
 });

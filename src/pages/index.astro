@@ -12,6 +12,10 @@ import Faq from '@/components/home/Faq.astro';
 import Articles from '@/components/home/Articles.astro';
 import ContactBlock from '@/components/home/ContactBlock.astro';
 import { homeFaqs } from '@/data/faqs';
+
+// Rendered on request so the latest WordPress articles appear on the homepage.
+export const prerender = false;
+Astro.response.headers.set('Cache-Control', 'public, max-age=60, stale-while-revalidate=300');
 ---
 
 <BaseLayout

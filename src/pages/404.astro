@@ -1,6 +1,10 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import StatusPage from '@/components/sections/StatusPage.astro';
+
+// Rendered on request so missing blog posts can show it with a real 404 status.
+export const prerender = false;
+Astro.response.status = 404;
 ---
 
 <BaseLayout title="Page Not Found" description="This page has moved or no longer exists. Head back to the Noble Deshines home page to keep exploring." ogLabel="Error 404" noindex>

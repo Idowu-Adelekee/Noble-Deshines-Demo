@@ -5,3 +5,4 @@ Disallow: /instructions/
 Disallow: /style-guide/
 
 Sitemap: https://nobledeshines.com/sitemap-index.xml
+Sitemap: https://nobledeshines.com/sitemap-blog.xml

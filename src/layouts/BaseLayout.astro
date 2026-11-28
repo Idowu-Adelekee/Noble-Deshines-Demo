@@ -16,6 +16,8 @@ interface Props {
   ogLabel?: string;
   /** photo used on the generated social card */
   cardImage?: string;
+  /** use this image for og:image instead of the generated card (on-demand pages) */
+  ogImage?: string;
   imageAlt?: string;
   type?: 'website' | 'article';
   published?: string;
@@ -34,6 +36,7 @@ const {
   description = site.description,
   ogLabel = 'Creative Agency',
   cardImage = '/images/home/hero-woman.png',
+  ogImage: ogImageOverride,
   imageAlt,
   type = 'website',
   published,
@@ -52,7 +55,7 @@ const fullTitle = seoTitle ?? (title ? `${title} | ${site.name}` : `${site.name}
 const canonical = abs(path);
 // social card generated at build time per page (scripts/og-images.cjs)
 const slug = isHome ? 'home' : path.replace(/^\/|\/$/g, '').replace(/\//g, '-');
-const ogImage = abs(`/og/${slug}.jpg`);
+const ogImage = ogImageOverride ? abs(ogImageOverride) : abs(`/og/${slug}.jpg`);
 const ogAlt = imageAlt ?? `${title ?? site.name} | ${site.name}`;
 
 const trail = crumbs ?? (isHome ? [] : [{ name: 'Home', path: '/' }, { name: title ?? site.name, path }]);
@@ -101,9 +104,9 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:secure_url" content={ogImage} />
-    <meta property="og:image:type" content="image/jpeg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    {!ogImageOverride && <meta property="og:image:type" content="image/jpeg" />}
+    {!ogImageOverride && <meta property="og:image:width" content="1200" />}
+    {!ogImageOverride && <meta property="og:image:height" content="630" />}
     <meta property="og:image:alt" content={ogAlt} />
     {published && <meta property="article:published_time" content={published} />}
     {(modified ?? published) && type === 'article' && <meta property="article:modified_time" content={modified ?? published} />}

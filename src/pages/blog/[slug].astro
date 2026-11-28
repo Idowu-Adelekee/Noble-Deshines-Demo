@@ -2,20 +2,23 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageIntro from '@/components/sections/PageIntro.astro';
 import ContactSplit from '@/components/sections/ContactSplit.astro';
-import { posts, authors, type PostMeta } from '@/data/posts';
+import { getPosts } from '@/lib/blog';
 import { site } from '@/config/site';
 import { abs, ORG_ID } from '@/lib/seo';
 
+// Rendered on request so posts published in WordPress appear within a minute.
+export const prerender = false;
+
 const bodies = import.meta.glob<{ Content: any }>('/src/content/blog/*.md', { eager: true });
 
-export function getStaticPaths() {
-  return posts.map((post, i) => ({ params: { slug: post.slug }, props: { post, index: i } }));
-}
-
-const { post, index } = Astro.props as { post: PostMeta; index: number };
-const { Content } = bodies[`/src/content/blog/${post.slug}.md`];
-const author = authors[post.author];
-const related = [1, 2, 3].map((n) => posts[(index + n) % posts.length]);
+const all = await getPosts();
+const index = all.findIndex((p) => p.slug === Astro.params.slug);
+if (index === -1) return Astro.rewrite('/404');
+const post = all[index];
+const Content = post.source === 'local' ? bodies[`/src/content/blog/${post.slug}.md`]?.Content : undefined;
+const author = post.author;
+const related = all.length > 1 ? [1, 2, 3].map((n) => all[(index + n) % all.length]).filter((p, i, arr) => p.slug !== post.slug && arr.indexOf(p) === i) : [];
+Astro.response.headers.set('Cache-Control', 'public, max-age=60, stale-while-revalidate=300');
 const url = new URL(`/blog/${post.slug}`, site.url).href;
 const pageTitle = `${post.title} | ${site.name}`;
 const seoDescriptions: Record<string, string> = {
@@ -27,7 +30,8 @@ const seoDescriptions: Record<string, string> = {
   "ai-can-build-a-website-not-your-strategy": "AI can generate a website in minutes. A developer explains what AI builders do well, where they fall short and why strategy still decides what converts.",
   "what-a-brand-identity-project-includes": "What a brand identity project actually includes, step by step: strategy, logo, visual identity, guidelines and handover, with timelines and pricing explained."
 };
-const seoDescription = seoDescriptions[post.slug] ?? post.excerpt;
+// WordPress posts use their Excerpt as the meta description; local posts keep the tuned copy
+const seoDescription = post.source === 'wordpress' ? post.excerpt : (seoDescriptions[post.slug] ?? post.excerpt);
 const articleLd = {
   '@type': 'BlogPosting',
   headline: post.title,
@@ -36,7 +40,7 @@ const articleLd = {
   mainEntityOfPage: abs(`/blog/${post.slug}/`),
   image: [abs(post.cover)],
   datePublished: post.iso,
-  dateModified: post.iso,
+  dateModified: post.modified,
   articleSection: post.category,
   keywords: post.tags.join(', '),
   inLanguage: 'en',
@@ -56,6 +60,7 @@ const share = [
   description={seoDescription}
   ogLabel={`Article · ${post.category}`}
   cardImage={post.cover}
+  ogImage={post.cover}
   imageAlt={post.coverAlt}
   type="article"
   published={post.iso}
@@ -107,7 +112,7 @@ const share = [
         </aside>
         <div class="pb__main">
           <p class="pb__lead" data-reveal>{post.excerpt}</p>
-          <div class="prose" data-reveal><Content /></div>
+          {post.html ? <div class="prose" data-reveal set:html={post.html} /> : <div class="prose" data-reveal>{Content && <Content />}</div>}
           <div class="pb__tags">
             <p class="section-label">[ Tags ]</p>
             <ul>{post.tags.map((t) => <li>{t}</li>)}</ul>
