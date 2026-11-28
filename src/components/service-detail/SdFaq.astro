@@ -39,7 +39,7 @@ const { items, title = 'Have questions? We’re here to help' } = Astro.props;
             const id = `sdf-${i}`;
             return (
               <div class:list={['sdf__item', { 'is-open': open }]} data-faq-item>
-                <button class="sdf__q" type="button" data-faq-trigger aria-expanded={String(open)} aria-controls={id}>
+                <button class="sdf__q" type="button" data-faq-trigger aria-expanded={open ? 'true' : 'false'} aria-controls={id}>
                   <span>{String(i + 1).padStart(2, '0')}.&nbsp; {it.q}</span>
                   <span class="sdf__toggle" aria-hidden="true"><i /><i /></span>
                 </button>

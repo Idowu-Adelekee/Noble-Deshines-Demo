@@ -15,7 +15,7 @@ const { items, openFirst = true, numbered = true } = Astro.props;
       const id = `faq-${Math.random().toString(36).slice(2, 8)}`;
       return (
         <div class:list={['faq-item', { 'is-open': open }]} data-faq-item data-hover>
-          <button class="faq-q" type="button" data-faq-trigger aria-expanded={String(open)} aria-controls={id}>
+          <button class="faq-q" type="button" data-faq-trigger aria-expanded={open ? 'true' : 'false'} aria-controls={id}>
             <span>{numbered ? `${String(i + 1).padStart(2, '0')}. ${it.q}` : it.q}</span>
             <svg class="faq-chevron" data-hover-item width="16" height="10" viewBox="0 0 16 10" aria-hidden="true">
               <path fill="currentColor" d="M8.037 9.573a1.15 1.15 0 0 1-.815-.331L.337 2.385A1.15 1.15 0 0 1 1.967.762l6.07 6.057 6.07-6.046a1.15 1.15 0 0 1 1.617 1.612L8.84 9.242a1.15 1.15 0 0 1-.803.331Z" />

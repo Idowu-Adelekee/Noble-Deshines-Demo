@@ -4,12 +4,19 @@ interface Props {
   title?: string;
   text?: string;
 }
+// dot grid that ripples out from the centre (aienai DotGridRipple)
+const COLS = 24, ROWS = 6;
+const dots = Array.from({ length: COLS * ROWS }, (_, i) => {
+  const c = i % COLS, r = Math.floor(i / COLS);
+  return Math.round(Math.hypot(c - (COLS - 1) / 2, (r - (ROWS - 1) / 2) * 2.2) * 40);
+});
 const { title = 'Hire Us!!', text = 'Meet the team, tell us about your project and we’ll plan the first call together.' } = Astro.props;
 ---
 
 <section class="hire" id="hire">
   <img class="hire__texture" src="/images/home/hire-texture.png" alt="" width="1440" height="934" loading="lazy" />
   <img class="hire__glow" src="/images/home/contact-glow.png" alt="" width="1636" height="1636" loading="lazy" />
+  <div class="hire__dots" aria-hidden="true">{dots.map((d) => <span style={`animation-delay:${d}ms`} />)}</div>
   <div class="container hire__inner">
     <div class="hire__head" data-reveal>
       <h2 class="hire__title">{title}</h2>
@@ -25,6 +32,20 @@ const { title = 'Hire Us!!', text = 'Meet the team, tell us about your project a
   .hire { position: relative; overflow: hidden; background: var(--neutral-900); color: #fff; padding: 140px 0; }
   .hire__texture { position: absolute; left: -6%; top: -56px; width: 112%; height: calc(100% + 112px); object-fit: cover; filter: blur(31px); }
   .hire__glow { position: absolute; left: -98px; top: -351px; width: 1636px; max-width: none; height: 1636px; }
+  .hire__dots {
+    position: absolute; left: 50%; top: 40px; width: min(1160px, 92%); height: 180px; transform: translateX(-50%);
+    display: grid; grid-template-columns: repeat(24, 1fr); grid-template-rows: repeat(6, 1fr); pointer-events: none;
+    mask-image: radial-gradient(ellipse 55% 65% at 50% 50%, #000 20%, transparent 100%);
+  }
+  .hire__dots span {
+    place-self: center; width: 3px; height: 3px; border-radius: 50%; background: var(--magenta-400); opacity: 0.1;
+    animation: hire-ripple 3.4s ease-in-out infinite;
+  }
+  @keyframes hire-ripple {
+    0%, 40%, 100% { transform: scale(1); opacity: 0.1; }
+    10% { transform: scale(1.8); opacity: 0.45; }
+  }
+  @media (prefers-reduced-motion: reduce) { .hire__dots span { animation: none; } }
   .hire__inner { position: relative; display: grid; justify-items: center; gap: 48px; }
   .hire__head { max-width: 493px; display: grid; gap: 12px; justify-items: center; text-align: center; }
   .hire__title { font-family: var(--font-heading); font-weight: 400; font-size: clamp(44px, 5vw, 60px); line-height: 1; letter-spacing: -0.066em; text-transform: capitalize; }

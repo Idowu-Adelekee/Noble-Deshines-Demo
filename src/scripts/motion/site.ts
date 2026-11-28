@@ -1,7 +1,9 @@
 /**
  * Site motion, ported from the Ollyo reference (ollyo.webflow.io) with the
  * same timings and easings:
- *  - smooth wheel scroll (expo.out, 1.1 s), desktop pointers only
+ *  - Lenis inertia scroll synced to the GSAP ticker, desktop pointers only
+ *  - split-line heading reveals, image curtains, magnetic buttons,
+ *    scroll-velocity marquees and the footer wordmark rise (see flow.ts)
  *  - page intro on [data-intro] = mask | title | fade | photo | rise | media
  *  - counters on [data-count] (+ data-prefix / data-suffix / data-decimals)
  *  - reveals on [data-reveal] and staggered [data-reveal-group]
@@ -10,48 +12,16 @@
  */
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { SplitText } from 'gsap/SplitText';
+import { initFlow, startSmoothScroll } from './flow';
+import { initAienai } from './aienai';
 
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger, SplitText);
 
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ---------- Smooth wheel scroll ---------- */
-const root = (document.scrollingElement || document.documentElement) as HTMLElement;
-const pos = { y: 0 };
-let goal = 0;
-let last = 0;
-let glideTween: gsap.core.Tween | null = null;
-const limit = (v: number) => gsap.utils.clamp(0, root.scrollHeight - window.innerHeight, v);
-const nested = (el: Element | null) => {
-  for (; el && el !== document.body; el = el.parentElement) {
-    const oy = getComputedStyle(el).overflowY;
-    if (el.scrollHeight > el.clientHeight + 1 && /auto|scroll/.test(oy)) return true;
-  }
-  return getComputedStyle(document.body).overflowY === 'hidden' || getComputedStyle(root).overflowY === 'hidden';
-};
-const glide = (e: WheelEvent) => {
-  if (e.ctrlKey || e.defaultPrevented || Math.abs(e.deltaX) > Math.abs(e.deltaY) || nested(e.target as Element)) return;
-  e.preventDefault();
-  if (!glideTween || !glideTween.isActive()) goal = pos.y = last = root.scrollTop;
-  goal = limit(goal + e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? window.innerHeight : 1));
-  glideTween = gsap.to(pos, {
-    y: goal,
-    duration: 1.1,
-    ease: 'expo.out',
-    overwrite: true,
-    onUpdate() {
-      if (Math.abs(root.scrollTop - last) > 2) return void glideTween?.kill(); // scrollbar / keys / anchor took over
-      root.scrollTop = last = Math.round(pos.y);
-    },
-  });
-};
-gsap.matchMedia().add('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)', () => {
-  window.addEventListener('wheel', glide, { passive: false });
-  return () => {
-    window.removeEventListener('wheel', glide);
-    glideTween?.kill();
-  };
-});
+/* ---------- Smooth scroll (Lenis, soothing inertia) ---------- */
+startSmoothScroll();
 
 /* Featured works: progress bar k lights up while work k sits mid-screen (runs with reduced motion too) */
 {
@@ -75,13 +45,20 @@ if (reduce) {
 
   /* ---------- Page intro (about 1.2 s) ---------- */
   const intro = (kind: string) => gsap.utils.toArray<HTMLElement>(`[data-intro="${kind}"]`).filter(seen);
-  const tl = gsap.timeline({ defaults: { ease: 'power3.out', clearProps: 'transform,opacity,clipPath' } });
+  /* first visit: the loading screen is up, so hold the intro until it lifts */
+  const loading = document.documentElement.classList.contains('is-loading');
+  const whenReady = (fn: () => void) => (loading ? window.addEventListener('nd:loader-lift', fn, { once: true }) : fn());
+  const tl = gsap.timeline({ paused: loading, defaults: { ease: 'power3.out', clearProps: 'transform,opacity,clipPath' } });
+  whenReady(() => tl.play());
   const play = (kind: string, from: gsap.TweenVars, to: gsap.TweenVars, at: number) => {
     const els = intro(kind);
     if (els.length) tl.fromTo(els, from, to, at);
   };
   play('mask', { yPercent: 130, clipPath: 'inset(-20% -10% 100% -10%)' }, { yPercent: 0, clipPath: 'inset(-20% -10% -30% -10%)', duration: 1.1, ease: 'expo.out', stagger: 0.08 }, 0);
-  play('title', { y: 32, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: 'power4.out' }, 0.05);
+  intro('title').forEach((el) => {
+    const split = SplitText.create(el, { type: 'lines,words', mask: 'lines', linesClass: 'split-line' });
+    tl.from(split.words, { yPercent: 110, duration: 1.2, ease: 'expo.out', stagger: 0.045, clearProps: 'transform', onComplete: () => split.revert() }, 0.05);
+  });
   play('fade', { opacity: 0 }, { opacity: 1, duration: 0.8, stagger: 0.06 }, 0.15);
   play('photo', { scale: 1.08 }, { scale: 1, duration: 1, ease: 'expo.out' }, 0.2);
   play('rise', { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, stagger: 0.08 }, 0.3);
@@ -155,6 +132,9 @@ if (reduce) {
   gsap.utils.toArray<HTMLElement>('[data-ring]').forEach((ring) => {
     gsap.fromTo(ring, { rotation: -25 }, { rotation: 20, ease: 'none', scrollTrigger: { trigger: ring, start: 'top bottom', end: 'bottom top', scrub: 0.6 } });
   });
+
+  initFlow({ below, seen });
+  initAienai(below, whenReady);
 
   gsap.delayedCall(0.6, () => ScrollTrigger.refresh());
   window.addEventListener('load', () => ScrollTrigger.refresh());
