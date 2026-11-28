@@ -1,32 +1,7 @@
 ---
-import type { HomeMedia } from '@/lib/home';
-interface Props { reel: HomeMedia['reel'] }
-const { reel } = Astro.props;
 const words = ['Web design and branding', 'Web design', 'Branding & identity', 'Creative agency', 'Web design'];
 const outline = 'Creative agency';
 ---
-
-<section class="reel-sec">
-  <div class="container">
-    <div class:list={['reel', { 'has-video': reel }]} data-reveal data-hover>
-      <div class="reel__frame zoom-img">
-        {
-          reel ? (
-            <video class="reel__video" src={reel.video} poster={reel.poster.url} muted loop playsinline autoplay preload="metadata" aria-label={reel.poster.alt} data-reel-bg />
-          ) : (
-            <img src="/images/home/showreel.png" alt="Two friends with freckles smiling cheek to cheek against a blue wall" width="1160" height="680" loading="lazy" />
-          )
-        }
-        <p class="reel__word">Noble Deshines</p>
-        <button class="reel__play" type="button" data-video-open aria-label="Play the Noble Deshines showreel">
-          <span class="reel__ring" data-play-ring></span>
-          <span class="reel__core" data-hover-item><img src="/icons/play.svg" alt="" width="22" height="24" /></span>
-        </button>
-      </div>
-      <p class="reel__caption">Every detail crafted by one team, start to finish.</p>
-    </div>
-  </div>
-</section>
 
 <section class="ticker" aria-label="What we do">
   <div class="ticker__track">
@@ -40,48 +15,7 @@ const outline = 'Creative agency';
   </div>
 </section>
 
-<div class="lightbox" data-video-lightbox role="dialog" aria-modal="true" aria-label="Showreel">
-  <button class="lightbox__close" type="button" data-video-close aria-label="Close showreel">×</button>
-  <div class="lightbox__frame">
-    {
-      reel ? (
-        <video src={reel.video} poster={reel.poster.url} muted playsinline controls preload="none" />
-      ) : (
-        <div class="lightbox__soon">
-          <img src="/images/home/showreel.png" alt="" width="1160" height="680" />
-          <p>Our showreel is on its way. Until then, take a look at our work.</p>
-          <a class="btn btn--primary" href="/projects">View Our Work</a>
-        </div>
-      )
-    }
-  </div>
-</div>
-
 <style>
-  .reel-sec { padding: 70px 0; }
-  .reel { position: relative; color: var(--color-text-inverse); }
-  .reel__frame { position: relative; height: 680px; border-radius: 24px; background: var(--color-bg-subtle); }
-  .reel__frame > img, .reel__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
-  .reel:hover .reel__frame > img { transform: scale(1.04); }
-  .reel__video { object-position: 50% 50%; }
-  .reel.has-video .reel__frame { height: auto; aspect-ratio: 16 / 9; overflow: hidden; box-shadow: 0 0 0 1px rgba(5, 0, 32, 0.08), 0 30px 80px rgba(5, 0, 32, 0.12); }
-  .reel.has-video .reel__word { display: none; }
-  .reel.has-video .reel__caption { position: static; width: auto; max-width: 420px; margin: 18px 0 0 auto; text-align: right; color: var(--color-text-secondary); text-shadow: none; }
-  .reel__word { position: absolute; left: 76px; top: 36px; font-weight: 600; font-size: 15.7px; line-height: 2; letter-spacing: -0.2em; text-transform: uppercase; }
-  .reel__play {
-    position: absolute; left: 50%; top: 50%; width: 80px; height: 80px; margin: -40px 0 0 -40px; border-radius: 50%;
-    background: rgba(255, 255, 255, 0.4); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
-    display: grid; place-items: center;
-  }
-  .reel__ring { position: absolute; inset: 0; border: 1px solid rgba(255, 255, 255, 0.6); border-radius: 50%; pointer-events: none; }
-  .reel__core { width: 70px; height: 70px; border-radius: 50%; background: #fff; display: grid; place-items: center; transition: transform var(--dur) var(--ease); }
-  .reel__core:global(.is-hover) { transform: scale(1.06); }
-  .reel__core img { transform: translateX(2px); }
-  .reel__caption {
-    position: absolute; right: 40px; bottom: 110px; width: 287px; z-index: 2; font-weight: 500; line-height: 24px;
-    text-transform: capitalize; text-shadow: 0 1px 12px rgba(0, 0, 0, 0.25);
-  }
-
   .ticker { padding: 70px 0; overflow: hidden; }
   .ticker__track { display: flex; width: max-content; animation: ticker 40s linear infinite; }
   .ticker__group { display: flex; }
@@ -96,39 +30,7 @@ const outline = 'Creative agency';
   }
   @keyframes ticker { to { transform: translateX(-50%); } }
 
-  .lightbox {
-    position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 24px;
-    background: rgba(5, 0, 32, 0.85); opacity: 0; visibility: hidden;
-    transition: opacity 0.45s var(--ease), visibility 0.45s;
-  }
-  .lightbox:global(.is-open) { opacity: 1; visibility: visible; }
-  .lightbox__frame {
-    width: min(1100px, 100%); border-radius: 20px; overflow: hidden; background: var(--neutral-900);
-    transform: translateY(24px) scale(0.96); transition: transform 0.6s var(--ease);
-  }
-  .lightbox:global(.is-open) .lightbox__frame { transform: none; }
-  .lightbox__frame video { width: 100%; aspect-ratio: 16 / 9; }
-  .lightbox__soon { position: relative; display: grid; place-items: center; gap: 16px; padding-bottom: 32px; text-align: center; color: #fff; }
-  .lightbox__soon img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; opacity: 0.6; }
-  .lightbox__soon p { padding-inline: 24px; font-size: 18px; }
-  .lightbox__close {
-    position: absolute; top: 20px; right: 20px; width: 44px; height: 44px; border-radius: 50%; background: #fff;
-    font-size: 28px; line-height: 1; color: var(--neutral-900);
-  }
-
-  @media (max-width: 991px) {
-    .reel__frame { height: 520px; }
-  }
   @media (max-width: 767px) {
-    .reel { color: var(--color-text-primary); }
-    .reel__frame { height: auto; aspect-ratio: 1; }
-    .reel.has-video .reel__frame { aspect-ratio: 16 / 9; }
-    .reel.has-video .reel__caption { margin: 16px 0 0; text-align: left; }
-    .reel__play { width: 64px; height: 64px; margin: -32px 0 0 -32px; }
-    .reel__core { width: 56px; height: 56px; }
-    .reel__frame > img { object-position: 50% 0%; }
-    .reel__word { display: none; }
-    .reel__caption { position: static; width: auto; max-width: 320px; margin-top: 16px; color: var(--color-text-secondary); text-shadow: none; }
     .ticker { padding: 48px 0; }
     .ticker__word { margin-right: 32px; }
   }

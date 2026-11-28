@@ -1,7 +1,7 @@
 /**
- * Homepage media (hero image + showreel) edited in WordPress under wp-admin > Homepage.
+ * Homepage hero showreel (video + cover image) edited in WordPress under wp-admin > Homepage.
  * Read from `${WP_URL}/wp-json/noble/v1/home`, cached in memory for 60 s. If WordPress is not
- * set or cannot be reached, the built-in images are used.
+ * set or cannot be reached, the built-in cover image is shown instead of the video.
  */
 
 export interface HomeImage {
@@ -12,19 +12,10 @@ export interface HomeImage {
 }
 
 export interface HomeMedia {
-  hero: HomeImage;
   reel: { video: string; poster: HomeImage } | null;
 }
 
-const DEFAULTS: HomeMedia = {
-  hero: {
-    url: '/images/home/hero-woman.png',
-    width: 380,
-    height: 496,
-    alt: 'Woman in a pink jacket and patterned sunglasses against a snowy mountain sky',
-  },
-  reel: null,
-};
+const DEFAULTS: HomeMedia = { reel: null };
 const POSTER_FALLBACK: HomeImage = { url: '/images/home/showreel.png', width: 1160, height: 680, alt: 'Noble Deshines showreel' };
 
 const TTL = 60_000;
@@ -39,11 +30,10 @@ export async function getHomeMedia(): Promise<HomeMedia> {
     const res = await fetch(`${base}/wp-json/noble/v1/home`, { signal: AbortSignal.timeout(6000) });
     if (!res.ok) throw new Error(`WordPress ${res.status}`);
     const data = await res.json();
-    const hero = data?.hero?.url ? { ...data.hero, alt: data.hero.alt || DEFAULTS.hero.alt } : DEFAULTS.hero;
     const reel = data?.reel?.video
       ? { video: data.reel.video, poster: data.reel.poster?.url ? { ...data.reel.poster, alt: data.reel.poster.alt || POSTER_FALLBACK.alt } : POSTER_FALLBACK }
       : null;
-    const media = { hero, reel };
+    const media = { reel };
     cache = { at: Date.now(), media };
     return media;
   } catch (err) {

@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: Noble Deshines Homepage media
- * Description: Adds a "Homepage" screen to wp-admin for the hero image and the showreel video shown on nobledeshines.com, and serves them at /wp-json/noble/v1/home.
+ * Description: Adds a "Homepage" screen to wp-admin for the showreel video in the hero of nobledeshines.com, and serves them at /wp-json/noble/v1/home.
  * Version: 1.0.0
  */
 
@@ -93,8 +93,7 @@ function noble_home_screen()
 {
     $o = noble_home_get();
     $fields = [
-        'hero_id'   => ['Hero image', 'image', 'The photo beside the headline at the top of the homepage. Portrait, about 760 × 1110 px. Set the "Alternative Text" in the media library to describe it.'],
-        'reel_id'   => ['Showreel video', 'video', 'Plays silently on a loop in the homepage video section, and full size when visitors press play. MP4 (H.264), 1920 × 1080, ideally under 15 MB.'],
+        'reel_id'   => ['Showreel video', 'video', 'Plays silently on a loop in the hero at the top of the homepage, under the headline. MP4 (H.264), 1920 × 1080, ideally under 15 MB.'],
         'poster_id' => ['Showreel cover image', 'image', 'Shown while the video loads. Landscape 16:9, for example a still from the video.'],
     ];
     ?>
@@ -171,7 +170,6 @@ add_action('rest_api_init', function () {
             };
             $video = $o['reel_id'] ? wp_get_attachment_url($o['reel_id']) : '';
             return [
-                'hero'   => $img($o['hero_id']),
                 'reel'   => $video ? ['video' => $video, 'poster' => $img($o['poster_id'])] : null,
             ];
         },

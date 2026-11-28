@@ -29,11 +29,11 @@ nobledeshines.com by the Astro site.
 
 ## Homepage media (wp-admin > Homepage)
 
-- **Hero image**, **Showreel video** and **Showreel cover image** are picked from the media library on
-  the Homepage screen added by `mu-plugins/noble-home.php`.
+- **Showreel video** and **Showreel cover image** are picked from the media library on the Homepage
+  screen added by `mu-plugins/noble-home.php`.
 - The site reads them from `/wp-json/noble/v1/home` (`src/lib/home.ts`, 60 s cache). The showreel plays
-  silently on a loop in the homepage video section and full size in the play-button lightbox.
-- If nothing is chosen or WordPress is down, the built-in hero photo and the old static reel image are used.
+  silently on a loop in the homepage hero, with the "View Our Work" button on top.
+- If no video is chosen or WordPress is down, the hero shows the built-in cover image instead.
 - Video: MP4 (H.264), 1920 x 1080, ideally under 15 MB.
 
 ## Files
