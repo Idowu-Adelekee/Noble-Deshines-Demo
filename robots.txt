@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /password/
+Disallow: /instructions/
+Disallow: /style-guide/
+
+Sitemap: https://nobledeshines.com/sitemap-index.xml
