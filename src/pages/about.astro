@@ -3,7 +3,6 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import AboutHero from '@/components/about/AboutHero.astro';
 import WhoWeAre from '@/components/about/WhoWeAre.astro';
 import Values from '@/components/about/Values.astro';
-import Milestones from '@/components/about/Milestones.astro';
 import Pricing from '@/components/about/Pricing.astro';
 import TestimonialCarousel from '@/components/sections/TestimonialCarousel.astro';
 import FaqSplit from '@/components/sections/FaqSplit.astro';
@@ -21,7 +20,7 @@ const [testimonials, about] = await Promise.all([getTestimonials(), getAbout()])
 <BaseLayout
   title="About Us"
   seoTitle="About Noble Deshines | Branding and Web Design Team"
-  description="Meet the Noble Deshines team: designers, developers and marketers building brands and websites that grow. See our story, values, milestones and pricing."
+  description="Meet the Noble Deshines team: designers, developers and marketers building brands and websites that grow. See our story, values and pricing."
   ogLabel="About Us"
   cardImage="/images/team/team-strip.jpg"
   faq={aboutFaqs}
@@ -29,7 +28,6 @@ const [testimonials, about] = await Promise.all([getTestimonials(), getAbout()])
   <AboutHero gallery={about.gallery} />
   <WhoWeAre team={about.team} />
   <Values />
-  <Milestones />
   <Pricing />
   <TestimonialCarousel items={testimonials} title="What our clients say after launch." />
   <FaqSplit

@@ -1,7 +1,7 @@
 ---
 import LinkButton from '@/components/ui/LinkButton.astro';
 import { site } from '@/config/site';
-/** Monthly prices from nobledeshines.com. Annual = 25% off, shown per month. */
+/** Prices from nobledeshines.com. Annual = 25% off monthly plans; Brand Builder is a one-off project price. */
 const plans = [
   {
     name: 'Marketing Momentum', sub: 'For brands ready to show up online', icon: '/icons/plan-thumbs.png', tone: 'var(--magenta-100)',
@@ -12,6 +12,11 @@ const plans = [
     name: 'Website Pro', sub: 'For teams that need a site that sells', icon: '/icons/plan-ribbon.png', tone: '#e4e6f0', featured: true,
     monthly: ['$499.', '00'], annual: ['$374.', '00'], listTitle: 'Everything in Marketing, plus',
     items: ['Bespoke UI/UX design & UI kit', 'Website & web app development', 'Updates, security & SEO', 'Performance optimisation'], cta: 'Get Website Package',
+  },
+  {
+    name: 'Brand Builder', sub: 'For brands that need a full identity', icon: '/images/services/icon-branding.png', tone: '#fdf1e4',
+    monthly: ['$999.', '00'], annual: ['$999.', '00'], once: true, listTitle: 'What’s included',
+    items: ['Full brand identity', 'Social profile branding', 'Document templates', 'Company profile'], cta: 'Get Brand Package',
   },
 ];
 ---
@@ -47,9 +52,10 @@ const plans = [
               <p class="plan__sub">{p.sub}</p>
             </div>
             <p class="plan__price">
+              {p.once && <span class="plan__from">Starting at</span>}
               <span class="plan__amount" data-tab-panel="monthly">{p.monthly[0]}<span class="plan__cents">{p.monthly[1]}</span></span>
               <span class="plan__amount" data-tab-panel="annual">{p.annual[0]}<span class="plan__cents">{p.annual[1]}</span></span>
-              <span class="plan__period">/Month</span>
+              {!p.once && <span class="plan__period">/Month</span>}
             </p>
             <span class="plan__rule" />
             <div class="plan__features">
@@ -94,19 +100,21 @@ const plans = [
   .pr__tab.is-active, .pr__tab:global(.is-active) { background: var(--color-bg-page); }
   .pr__save { font-weight: 500; line-height: 1.2; letter-spacing: -0.025em; }
 
-  .pr__plans { margin-top: 48px; padding: 12px; border-radius: 40px; background: var(--color-bg-surface); display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .plan { position: relative; min-height: 656px; padding: 48px; border-radius: 32px; background: var(--color-bg-surface); display: flex; flex-direction: column; }
+  .pr__plans { margin-top: 48px; padding: 12px; border-radius: 40px; background: var(--color-bg-surface); display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .plan { position: relative; min-height: 656px; padding: 40px 32px; border-radius: 32px; background: var(--color-bg-surface); display: flex; flex-direction: column; }
   .plan.is-featured { background: var(--color-bg-page); }
   .plan__icon { width: 72px; height: 72px; border-radius: 20px; display: grid; place-items: center; }
   .plan__badge {
-    position: absolute; top: 48px; right: 48px; display: inline-flex; align-items: center; gap: 4px; padding: 6px 8px;
+    position: absolute; top: 40px; right: 32px; display: inline-flex; align-items: center; gap: 4px; padding: 6px 8px;
     border: 1px solid var(--neutral-900); border-radius: 10px; font-size: 14px; line-height: 1;
   }
   .plan__title { margin-top: 36px; display: grid; gap: 12px; }
   .plan__name { font-family: var(--font-heading); font-weight: 400; font-size: 24px; line-height: 1.1; letter-spacing: -0.01em; text-transform: capitalize; }
   .plan__sub { color: var(--color-text-secondary); line-height: 1.3; letter-spacing: -0.01em; text-transform: capitalize; }
-  .plan__price { margin-top: 28px; display: flex; align-items: flex-start; gap: 4px; }
-  .plan__amount { font-family: var(--font-heading); font-weight: 600; font-size: 60px; line-height: 0.9; letter-spacing: -0.066em; white-space: nowrap; }
+  .plan__price { margin-top: 44px; display: flex; align-items: flex-start; gap: 4px; }
+  .plan__price { position: relative; }
+  .plan__from { position: absolute; left: 0; bottom: calc(100% + 8px); font-size: 14px; color: var(--color-text-secondary); line-height: 1; letter-spacing: -0.01em; }
+  .plan__amount { font-family: var(--font-heading); font-weight: 600; font-size: 52px; line-height: 0.9; letter-spacing: -0.066em; white-space: nowrap; }
   .plan__amount[data-tab-panel='annual'] { display: none; }
   .pr:has(.pr__tab[data-tab='annual'].is-active) .plan__amount[data-tab-panel='monthly'] { display: none; }
   .pr:has(.pr__tab[data-tab='annual'].is-active) .plan__amount[data-tab-panel='annual'] { display: inline; }
@@ -142,8 +150,12 @@ const plans = [
   .pr__consult-title { font-family: var(--font-heading); font-weight: 400; font-size: 24px; line-height: 1.2; letter-spacing: -0.01em; text-transform: capitalize; }
   .pr__consult-text { color: #e2e3e6; line-height: 1.3; letter-spacing: -0.01em; text-transform: capitalize; }
 
+  @media (max-width: 1199px) {
+    .plan__amount { font-size: 44px; }
+  }
   @media (max-width: 991px) {
     .pr__plans { grid-template-columns: 1fr; }
+    .plan__amount { font-size: 60px; }
     .plan { min-height: 0; padding: 40px; }
   }
   @media (max-width: 767px) {
