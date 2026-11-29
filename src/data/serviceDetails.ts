@@ -29,7 +29,7 @@ export const processSteps = [
 ];
 
 export const stats = [
-  { count: 14, suffix: '+', label: 'Projects shipped', text: 'From first-time founders to growing teams.' },
+  { count: 15, label: 'Projects shipped', text: 'From first-time founders to growing teams.' },
   { count: 5, decimals: 1, label: 'Client rating', text: 'Average across every project since 2024.' },
   { value: '4-8wk', label: 'Average timeline', text: 'From discovery call to final file handover.' },
   { count: 100, suffix: '%', label: 'Files handed over', text: 'Every source file is yours when we finish.' },

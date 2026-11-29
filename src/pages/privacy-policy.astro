@@ -1,0 +1,76 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import DocPage, { type DocSection } from '@/components/sections/DocPage.astro';
+import { site } from '@/config/site';
+
+const sections: DocSection[] = [
+  {
+    id: 'who-we-are', nav: 'Who We Are', title: 'Who We Are',
+    intro: `This policy explains what personal data Noble Deshines collects through nobledeshines.com, why, and the choices you have. "We" means Noble Deshines; "you" means anyone who visits the site or contacts us.`,
+    items: [
+      { h: 'Contact for privacy questions', p: `Email ${site.email}. We answer privacy requests within 30 days.` },
+      { h: 'The short version', p: 'We collect only what you choose to send us, plus anonymous visit counts. We never sell your data.' },
+    ],
+  },
+  {
+    id: 'what-we-collect', nav: 'What We Collect', title: 'What We Collect',
+    intro: 'We collect personal data only when you give it to us or when it is needed to run the website.',
+    items: [
+      { h: 'Contact and project forms', p: 'Your name, email address, company, budget and message. Forms are delivered to our inbox by Web3Forms, a form delivery service.' },
+      { h: 'WhatsApp, email and calls', p: 'If you message us on WhatsApp, email us or book a call, we receive the details you share there. Those services are run by WhatsApp (Meta), Google and Calendly under their own privacy policies.' },
+      { h: 'Visitor statistics', p: 'We count page views to see which pages are useful. This uses no cookies, does not store your IP address, and keeps only the page you viewed, the website that sent you, your device type and a daily anonymous key. The data stays on our own server.' },
+      { h: 'Server logs', p: 'Our hosting provider keeps standard technical logs (such as IP address and browser type) for security, for a short period.' },
+    ],
+  },
+  {
+    id: 'how-we-use', nav: 'How We Use It', title: 'How We Use It',
+    intro: 'We use your data only for the reason you gave it to us.',
+    items: [
+      { h: 'Answering you', p: 'To reply to your enquiry, prepare a proposal and run your project. This is based on your request and, once we work together, on our contract.' },
+      { h: 'Improving the site', p: 'Anonymous statistics help us improve our pages. They cannot identify you.' },
+      { h: 'No marketing without consent', p: 'We do not add you to a newsletter or mailing list unless you ask us to.' },
+    ],
+  },
+  {
+    id: 'advertising', nav: 'Advertising', title: 'Advertising',
+    intro: 'Some pages, such as our blog, may show adverts from Google AdSense to help fund our free articles.',
+    items: [
+      { h: 'How Google ads work', p: 'Google and its partners may use cookies to show adverts based on your visits to this and other websites. Where the law requires it, you are asked for consent first and can choose non-personalised adverts.' },
+      { h: 'Your choices', p: 'You can turn off personalised advertising at any time in Google Ad Settings (adssettings.google.com), and learn more at policies.google.com/technologies/ads.' },
+    ],
+  },
+  {
+    id: 'sharing', nav: 'Sharing & Storage', title: 'Sharing & Storage',
+    intro: 'We share data only with the services that help us run the website and our business.',
+    items: [
+      { h: 'Our service providers', p: 'Hostinger (website hosting), Web3Forms (form delivery), Google (email and, where shown, adverts), WhatsApp and Calendly. Each handles data under its own privacy policy.' },
+      { h: 'How long we keep it', p: 'Enquiries are kept for up to two years, or longer while we work together. Visitor statistics are deleted after 13 months.' },
+      { h: 'Security', p: 'The site runs over HTTPS and access to our inboxes and website tools is limited to our team.' },
+    ],
+  },
+  {
+    id: 'your-rights', nav: 'Your Rights', title: 'Your Rights',
+    intro: 'You control the personal data you have shared with us.',
+    items: [
+      { h: 'Access, correction and deletion', p: `Ask us to see, correct or delete your data, or to stop contacting you, by emailing ${site.email}.` },
+      { h: 'Complaints', p: 'If you are unhappy with how we handled your data, tell us first and we will try to fix it. You can also contact the data protection authority where you live.' },
+      { h: 'Changes to this policy', p: 'We may update this policy. The date at the top of this page always shows the current version.' },
+    ],
+    links: [{ label: 'Cookie Policy', href: '/cookie-policy' }],
+  },
+];
+---
+
+<BaseLayout
+  title="Privacy Policy"
+  description="How Noble Deshines collects, uses and protects personal data on nobledeshines.com: forms, WhatsApp, private visitor statistics, advertising and your rights."
+  ogLabel="Legal"
+>
+  <DocPage
+    label="[ Legal ]"
+    title="Privacy Policy"
+    lede="What we collect, why, and the choices you have. Last updated November 2026."
+    sections={sections}
+    help={{ title: 'Questions about your data?', text: `Email ${site.email} and we will reply within 30 days.`, label: 'Contact Us', href: '/contact' }}
+  />
+</BaseLayout>

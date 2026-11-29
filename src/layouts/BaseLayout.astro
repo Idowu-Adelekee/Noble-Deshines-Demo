@@ -25,6 +25,8 @@ interface Props {
   author?: string;
   tags?: string[];
   noindex?: boolean;
+  /** show Google AdSense Auto ads on this page (only when site.adsense is set) */
+  ads?: boolean;
   /** extra JSON-LD nodes for this page */
   schema?: object[];
   faq?: { q: string; a: string }[];
@@ -44,6 +46,7 @@ const {
   author,
   tags = [],
   noindex = false,
+  ads = false,
   schema = [],
   faq,
   crumbs,
@@ -129,6 +132,17 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Sora:wght@400;600&family=Leckerli+One&display=swap" rel="stylesheet" />
+    {site.adsense && <meta name="google-adsense-account" content={site.adsense} />}
+    {site.adsense && ads && <script is:inline async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${site.adsense}`} crossorigin="anonymous"></script>}
+    <!-- Private, cookie-free visitor count (WordPress > Statistics). Only on the live site. -->
+    <script is:inline>
+      (function () {
+        if (!/^(www\.)?nobledeshines\.com$/.test(location.hostname)) return;
+        try {
+          navigator.sendBeacon('https://cms.nobledeshines.com/wp-json/noble/v1/hit', new URLSearchParams({ p: location.pathname, r: document.referrer || '' }));
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <Loader />

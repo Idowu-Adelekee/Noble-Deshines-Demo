@@ -1,0 +1,48 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import DocPage, { type DocSection } from '@/components/sections/DocPage.astro';
+import { site } from '@/config/site';
+
+const sections: DocSection[] = [
+  {
+    id: 'what-are-cookies', nav: 'What Cookies Are', title: 'What Cookies Are',
+    intro: 'Cookies are small files a website saves in your browser. Similar tools, such as local storage, work in the same way.',
+    items: [
+      { h: 'Our approach', p: 'We keep cookies to a minimum. Our own website sets no tracking cookies, and our visitor statistics work without cookies.' },
+    ],
+  },
+  {
+    id: 'what-we-use', nav: 'What We Use', title: 'What We Use',
+    intro: 'These are the only things stored in your browser when you visit nobledeshines.com.',
+    items: [
+      { h: 'Intro animation (session storage)', p: 'A small note that you have already seen the opening animation, so it does not play on every page. It is deleted when you close the tab. Strictly necessary; no consent needed.' },
+      { h: 'Google AdSense (advertising cookies)', p: 'On pages that show adverts, Google may set cookies to show and measure adverts and, with your consent where required, to personalise them. You will be asked before these are used where the law requires it.' },
+      { h: 'Embedded services', p: 'If you open WhatsApp or Calendly from our site, those services may set their own cookies on their own websites.' },
+    ],
+  },
+  {
+    id: 'your-choices', nav: 'Your Choices', title: 'Your Choices',
+    intro: 'You are always in control of cookies.',
+    items: [
+      { h: 'Consent', p: 'Where a consent message is shown, you can accept or refuse advertising cookies, and change your mind later from the same message.' },
+      { h: 'Browser settings', p: 'Every browser lets you block or delete cookies. Blocking them will not stop our website from working.' },
+      { h: 'Google ad settings', p: 'Turn off personalised adverts at adssettings.google.com.' },
+    ],
+    links: [{ label: 'Privacy Policy', href: '/privacy-policy' }],
+  },
+];
+---
+
+<BaseLayout
+  title="Cookie Policy"
+  description="The cookies and browser storage used on nobledeshines.com, why they are used and how to control them."
+  ogLabel="Legal"
+>
+  <DocPage
+    label="[ Legal ]"
+    title="Cookie Policy"
+    lede="The cookies and browser storage used on this website, and how to control them. Last updated November 2026."
+    sections={sections}
+    help={{ title: 'Questions about cookies?', text: `Email ${site.email} and we will be happy to help.`, label: 'Contact Us', href: '/contact' }}
+  />
+</BaseLayout>

@@ -8,5 +8,10 @@ export const mainNav = [
   { label: 'Contact Us', href: '/contact' },
 ];
 
-/** Footer menu: the main pages plus Terms & Conditions. */
-export const footerNav = [...mainNav, { label: 'Terms & Conditions', href: '/terms-and-conditions' }];
+/** Footer menu: the main pages plus the legal pages. */
+export const footerNav = [
+  ...mainNav,
+  { label: 'Terms & Conditions', href: '/terms-and-conditions' },
+  { label: 'Privacy Policy', href: '/privacy-policy' },
+  { label: 'Cookie Policy', href: '/cookie-policy' },
+];

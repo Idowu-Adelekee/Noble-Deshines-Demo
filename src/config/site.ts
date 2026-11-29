@@ -11,6 +11,12 @@ export const site = {
   /** WhatsApp chat with a pre-filled first message, so new leads arrive with context and are easy to spot */
   whatsapp: `https://wa.me/2349026586467?text=${encodeURIComponent("Hi Noble Deshines, I'd like to talk about a project.")}`,
   bookCall: 'https://calendly.com/work2idowu/30min',
+  /**
+   * Google AdSense. Leave empty until AdSense gives you a publisher ID (looks like ca-pub-1234567890123456).
+   * Once set: the AdSense site-verification tag goes on every page, /ads.txt is published, and
+   * Auto ads load on the blog only (so service, project and contact pages stay clean for clients).
+   */
+  adsense: '' as string,
   /** Showreel video URL (MP4). Empty = the play button opens a "coming soon" panel. */
   showreel: '' as string,
   /**
