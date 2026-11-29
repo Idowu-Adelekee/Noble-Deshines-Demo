@@ -22,7 +22,7 @@ import { services } from '@/data/services';
                 <a href={`/services/${s.slug}`}>{s.name}</a>
               </h3>
               <a class="srow__plus" href={`/services/${s.slug}`} aria-label={`${s.name} details`} data-hover-item>
-                <img src="/icons/plus-white.svg" alt="" width="15" height="15" />
+                <img src="/icons/arrow-up-right.svg" alt="" width="20" height="20" />
               </a>
             </div>
             <div class="srow__body">
@@ -64,7 +64,7 @@ import { services } from '@/data/services';
   }
   .srow__plus img { transition: transform var(--dur) var(--ease); }
   .srow__plus:global(.is-hover) { background: var(--color-action-primary); }
-  .srow__plus:global(.is-hover) img { transform: rotate(90deg); }
+  .srow__plus:global(.is-hover) img { transform: translate(2px, -2px); }
   .srow__body { padding-top: 20px; display: grid; grid-template-columns: 112px 184px minmax(0, 592px) minmax(24px, 60px) 212px; grid-template-rows: 60px 1fr 28px; }
   .srow__icon { grid-area: 1 / 1; width: 60px; height: 60px; border-radius: 12px; overflow: hidden; }
   .srow__icon img { width: 60px; height: 60px; }
