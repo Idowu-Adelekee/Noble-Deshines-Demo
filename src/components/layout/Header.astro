@@ -52,8 +52,8 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
             mainNav.map((l) => (
               <li>
                 <a href={l.href} class:list={['nav-link', { 'is-current': isCurrent(l.href) }]} data-hover>
-                  <span>{l.label}</span>
                   <span class:list={['nav-link__dot', { 'is-current': isCurrent(l.href) }]} data-hover-item />
+                  <span>{l.label}</span>
                 </a>
               </li>
             ))
@@ -131,15 +131,16 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
   .nav-panel__inner { padding: 12px 20px 20px; display: grid; gap: 16px; max-height: calc(100svh - 96px); overflow-y: auto; }
   .nav-links { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; row-gap: 2px; }
   .nav-link {
-    display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-block: 8px;
+    display: flex; align-items: center; justify-content: flex-start; gap: 8px; padding-block: 8px;
     font-weight: 500; font-size: 16px; color: var(--color-text-secondary); transition: color var(--dur) var(--ease);
   }
   .nav-link:hover, .nav-link.is-current { color: var(--color-text-primary); }
+  /* dot sits right before the word it marks and slides out from behind it */
   .nav-link__dot {
-    width: 6px; height: 6px; border-radius: 50%; background: var(--color-bg-brand); opacity: 0; transform: scale(0.4);
+    flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--color-bg-brand); opacity: 0; transform: translateX(10px) scale(0.4);
     transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
   }
-  .nav-link__dot.is-current, .nav-link__dot:global(.is-hover) { opacity: 1; transform: scale(1); }
+  .nav-link__dot.is-current, .nav-link__dot:global(.is-hover) { opacity: 1; transform: none; }
   .nav-panel__foot {
     padding-top: 12px; border-top: 1px solid var(--color-border-default);
     display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
