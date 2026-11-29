@@ -8,7 +8,8 @@ export const site = {
   email: 'nobledeshines@gmail.com',
   phone: '+234 902 658 6467',
   phoneHref: 'tel:+2349026586467',
-  whatsapp: 'https://wa.me/2349026586467',
+  /** WhatsApp chat with a pre-filled first message, so new leads arrive with context and are easy to spot */
+  whatsapp: `https://wa.me/2349026586467?text=${encodeURIComponent("Hi Noble Deshines, I'd like to talk about a project.")}`,
   bookCall: 'https://calendly.com/work2idowu/30min',
   /** Showreel video URL (MP4). Empty = the play button opens a "coming soon" panel. */
   showreel: '' as string,

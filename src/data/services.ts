@@ -27,8 +27,8 @@ export const services: Service[] = [
     long: 'Websites and digital products designed in Figma and built to perform, with a clear scope, real content and no surprise invoices.',
     tags: ['UX/UI Design', 'Landing Pages', 'Web Development', 'E-commerce', 'SEO Setup'],
     rowIcon: '/images/services/row-icon-3.png',
-    rowImage: '/images/services/row-3.png',
-    rowImageAlt: 'Figure in red standing inside a sculpted red canyon',
+    rowImage: '/images/services/row-web.jpg',
+    rowImageAlt: 'Lelia Homes and Wavve websites shown in browser windows',
   },
   {
     slug: 'branding-identity',
@@ -41,8 +41,8 @@ export const services: Service[] = [
     long: 'Logo, brand strategy and visual identity, built by a designer you speak to directly and delivered as a clear, fixed-price package.',
     tags: ['Brand Strategy', 'Logo Design', 'Visual Identity', 'Brand Guidelines', 'Company Profile'],
     rowIcon: '/images/services/row-icon-1.png',
-    rowImage: '/images/services/row-1.png',
-    rowImageAlt: 'Hand holding a red soda can against a blue sky',
+    rowImage: '/images/services/row-logo.jpg',
+    rowImageAlt: 'Noble Deshines logo with brand colours and app icons',
   },
   {
     slug: 'creative-content',
@@ -55,8 +55,8 @@ export const services: Service[] = [
     long: 'Campaigns, content graphics and copy, planned with you and made to stop the scroll on every platform you use.',
     tags: ['Campaigns', 'Content Graphics', 'Copywriting', 'Social Content', 'Content Calendar'],
     rowIcon: '/images/services/row-icon-2.png',
-    rowImage: '/images/services/row-2.png',
-    rowImageAlt: 'Black sunglasses resting on a dark stone plinth',
+    rowImage: '/images/services/row-content.jpg',
+    rowImageAlt: 'Three Noble Deshines social media designs',
   },
   {
     slug: 'marketing-strategy',
@@ -69,7 +69,7 @@ export const services: Service[] = [
     long: 'Marketing plans, social media and analytics that work together, so your website, ads and posts all say the same thing.',
     tags: ['Digital Strategy', 'Social Media', 'Marketing', 'Analytics', 'Launch Campaign'],
     rowIcon: '/images/services/row-icon-4.png',
-    rowImage: '/images/services/row-4.png',
-    rowImageAlt: 'Glowing pink pyramid reflected on calm blue water',
+    rowImage: '/images/services/row-marketing.jpg',
+    rowImageAlt: 'A campaign post on a phone next to reach and engagement charts',
   },
 ];

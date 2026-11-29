@@ -15,8 +15,8 @@ export interface ServiceDetail {
 }
 
 const ov = (slug: string, a1: string, a2: string) => [
-  { src: `/images/services/${slug}/ov-1.png`, alt: a1 },
-  { src: `/images/services/${slug}/ov-2.png`, alt: a2 },
+  { src: `/images/services/${slug}/ov-1.jpg`, alt: a1 },
+  { src: `/images/services/${slug}/ov-2.jpg`, alt: a2 },
 ];
 
 export const includes = ['Kickoff workshop', 'One dedicated team', 'Weekly check-ins', 'A written plan first', 'All source files', '30 days of support'];
@@ -61,7 +61,7 @@ export const serviceDetails: ServiceDetail[] = [
       'From there it is a small team: one designer leading, one on the details, and no account managers between you and the work. You see two directions on real applications, choose one and refine it together.',
       'Our Brand Builder package starts at $999 per project for a full identity, social profile branding, document templates and a company profile, agreed before we begin.',
     ],
-    overviewImages: ov('branding-identity', 'Figure in an orange jacket wearing a white helmet with a pink visor', 'Brushed steel arch sculpture'),
+    overviewImages: ov('branding-identity', 'Noble Deshines logo with brand colours and app icons on navy', 'Noble Deshines logo on a light background'),
     deliverables: [
       { title: 'Brand Strategy', text: 'A focused session that turns your ambition into one clear idea.' },
       { title: 'Logo Design', text: 'A primary mark and wordmark, tested from favicon to shopfront.' },
@@ -94,7 +94,7 @@ export const serviceDetails: ServiceDetail[] = [
       'From there a small team plans, designs and writes the work together, so visuals and words always agree. You approve a content plan first, then see real drafts before anything goes live.',
       'Content packages are scoped per campaign or per month, with a clear quote agreed before we begin and no surprise invoices along the way.',
     ],
-    overviewImages: ov('creative-content', 'Rainbow feathers on a blue background', 'Glowing pink pyramid reflected on calm blue water'),
+    overviewImages: ov('creative-content', 'Why Simple Design Wins social media design', 'Designed with Purpose social media design with a laptop'),
     deliverables: [
       { title: 'Content Strategy', text: 'A clear plan for what to say, where to say it and how often.' },
       { title: 'Campaigns', text: 'Launch and seasonal campaigns built around one strong idea.' },
@@ -127,7 +127,7 @@ export const serviceDetails: ServiceDetail[] = [
       'From there one small team designs and builds, so nothing is lost between Figma and the live site. You review real pages with real content, not grey boxes, and launch with a site your team can update.',
       'Our Website Pro plan starts at $499 per month and covers design, development, updates, security monitoring, performance and SEO, agreed before we begin.',
     ],
-    overviewImages: ov('ui-ux-web-development', 'Hands reaching through soft mist', 'Neon triangle over pink clouds'),
+    overviewImages: ov('ui-ux-web-development', 'Association of Lady Pharmacists website in a browser', 'Urban House website in a browser'),
     deliverables: [
       { title: 'UX Research', text: 'User flows and site maps built around how your customers decide.' },
       { title: 'UI Design', text: 'Bespoke page designs and a UI kit, tested on phone and desktop.' },
@@ -159,7 +159,7 @@ export const serviceDetails: ServiceDetail[] = [
       'Marketing at Noble Deshines starts with strategy, not ads. We look at where your customers already are, what they need to hear and what your competitors are missing, then build one plan every channel follows.',
       'From there we run the work with you: social media, ad visuals and landing pages, measured monthly with analytics you can read. Our Marketing Momentum plan starts at $199 per month.',
     ],
-    overviewImages: ov('marketing-strategy', 'Two mint dice on a pink path through the clouds', 'Pink tree on rolling pastel dunes under a blue sky'),
+    overviewImages: ov('marketing-strategy', 'A campaign post on a phone with reach and engagement cards', 'Campaign reach and engagement charts'),
     deliverables: [
       { title: 'Digital Strategy', text: 'A clear plan for channels, audiences and the message for each.' },
       { title: 'Social Media', text: 'Content and community management across three social platforms.' },
