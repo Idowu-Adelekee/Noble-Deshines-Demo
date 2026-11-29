@@ -180,7 +180,7 @@ export function initFlow({ below }: Helpers) {
   /* ---------- Marquees breathe with scroll speed ---------- */
   const loops = document.getAnimations().filter((a) => {
     const name = (a as CSSAnimation).animationName;
-    return name === 'marquee' || name === 'ticker';
+    return name === 'marquee'; // the words ticker keeps its slow, steady pace
   });
   if (loops.length) {
     let boost = 0;

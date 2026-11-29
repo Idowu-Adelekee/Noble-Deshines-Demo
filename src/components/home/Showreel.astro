@@ -1,14 +1,17 @@
 ---
-const words = ['Web design and branding', 'Web design', 'Branding & Identity', 'Creative agency', 'Web design'];
-const outline = 'Creative agency';
+/* Slow band of words crossing the page under the hero. */
+const lead = 'Transform Your Ideas into';
+const tail = 'Stunning Designs';
 ---
 
-<section class="ticker" aria-label="What we do">
+<section class="ticker" aria-label="Transform your ideas into stunning designs">
   <div class="ticker__track">
     {
       [0, 1].map((n) => (
-        <div class="ticker__group" aria-hidden={n === 1 ? 'true' : undefined}>
-          {words.map((w) => <span class:list={['ticker__word', { 'is-outline': w === outline }]}>{w}</span>)}
+        <div class="ticker__group" aria-hidden="true">
+          <span class="ticker__word">{lead}</span>
+          <span class="ticker__word is-outline">{tail}</span>
+          <span class="ticker__star" />
         </div>
       ))
     }
@@ -17,8 +20,10 @@ const outline = 'Creative agency';
 
 <style>
   .ticker { padding: 70px 0; overflow: hidden; }
-  .ticker__track { display: flex; width: max-content; animation: ticker 40s linear infinite; }
-  .ticker__group { display: flex; }
+  /* slow and steady: about 55 px per second, and not sped up by scrolling (see flow.ts) */
+  .ticker__track { display: flex; width: max-content; animation: ticker 60s linear infinite; }
+  .ticker__group { display: flex; align-items: center; }
+  .ticker__star { width: 0.5em; height: 0.5em; margin-right: 54px; flex: none; border-radius: 50%; background: var(--color-bg-brand); font-size: clamp(64px, 8.3vw, 120px); }
   .ticker__word {
     margin-right: 54px; font-family: var(--font-heading); font-weight: 600; font-size: clamp(64px, 8.3vw, 120px);
     line-height: 0.8; letter-spacing: -0.05em; text-transform: uppercase; white-space: nowrap; color: rgba(5, 0, 32, 0.5);

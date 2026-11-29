@@ -1,14 +1,16 @@
 /**
  * Hero headline intro: the letters of "Bold" and "Clear" first appear jumbled
- * ("Brle & Colad") in the loader's orange, hold for a beat, then glide home one
- * after another, each turning the primary magenta as it lands. Letters are laid out in their real spots and offset
- * into the jumbled spelling, so it works at any width.
+ * ("Brle & Colad"), each in a different colour from the loading screen's bubbles,
+ * hold for a beat, then glide home one after another. Once every letter is in place
+ * they all turn the primary magenta together. Letters are laid out in their real spots
+ * and offset into the jumbled spelling, so it works at any width.
  */
 import { gsap } from 'gsap';
 
 // slot -> letter index. Letters are B o l d C l e a r (0..8); slots 0-3 are "Bold", 4-8 "Clear".
 const ORDER = [0, 8, 2, 6, 4, 1, 5, 7, 3]; // Brle & Colad
-const JUMBLE = '#FF9D00'; // orange from the loading screen
+// loading-screen bubble colours that read well on the light page (one per letter)
+const JUMBLE = ['#FF9D00', '#5F6F88', '#B80FBC', '#2E3348', '#EE95F0', '#8F94A3', '#FF9D00', '#D41AD8', '#5F6F88'];
 
 export function initHeroUnscramble(whenReady: (fn: () => void) => void) {
   const h1 = document.querySelector<HTMLElement>('[data-unscramble-title]');
@@ -42,7 +44,7 @@ export function initHeroUnscramble(whenReady: (fn: () => void) => void) {
   const run = () => {
     const from = measure();
     const brand = getComputedStyle(letters[0]).color;
-    gsap.set(letters, { x: (i) => from[i].x, y: (i) => from[i].y, color: JUMBLE, opacity: 0, position: 'relative' });
+    gsap.set(letters, { x: (i) => from[i].x, y: (i) => from[i].y, color: (i) => JUMBLE[i % JUMBLE.length], opacity: 0, position: 'relative' });
     root.classList.remove('nd-unscramble');
 
     const tl = gsap.timeline({
@@ -65,8 +67,10 @@ export function initHeroUnscramble(whenReady: (fn: () => void) => void) {
       tl.to(el, { x: 0, duration: 1.05, ease: 'power3.inOut' }, at);
       tl.to(el, { keyframes: [{ y: from[i].y / 2 - lift, duration: 0.5, ease: 'sine.out' }, { y: 0, duration: 0.55, ease: 'sine.in' }] }, at);
       tl.to(el, { keyframes: [{ scale: 1.12, duration: 0.5, ease: 'sine.out' }, { scale: 1, duration: 0.55, ease: 'back.out(2)' }] }, at);
-      tl.to(el, { color: brand, duration: 0.45, ease: 'power1.out' }, at + 0.7);
     });
+    // 3. everything is arranged: all letters settle into the one brand colour together
+    const settled = start + (letters.length - 1) * gap + 1.05 + 0.15;
+    tl.to(letters, { color: brand, duration: 0.7, ease: 'power2.inOut', stagger: 0.03 }, settled);
   };
 
   // measure only once the web fonts are in, or the lines wrap differently
