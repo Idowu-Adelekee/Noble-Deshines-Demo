@@ -1,8 +1,8 @@
 /**
  * Hero headline intro: the letters of "Bold" and "Clear" first appear jumbled
  * ("Brle & Colad"), each in a different colour from the loading screen's bubbles,
- * hold for a beat, then glide home one after another. Once every letter is in place
- * they all turn the primary magenta together. Letters are laid out in their real spots
+ * hold for a beat, then glide home one after another, each blending into the
+ * primary magenta as it moves. Letters are laid out in their real spots
  * and offset into the jumbled spelling, so it works at any width.
  */
 import { gsap } from 'gsap';
@@ -67,10 +67,9 @@ export function initHeroUnscramble(whenReady: (fn: () => void) => void) {
       tl.to(el, { x: 0, duration: 1.05, ease: 'power3.inOut' }, at);
       tl.to(el, { keyframes: [{ y: from[i].y / 2 - lift, duration: 0.5, ease: 'sine.out' }, { y: 0, duration: 0.55, ease: 'sine.in' }] }, at);
       tl.to(el, { keyframes: [{ scale: 1.12, duration: 0.5, ease: 'sine.out' }, { scale: 1, duration: 0.55, ease: 'back.out(2)' }] }, at);
+      // each letter turns the primary magenta while it travels home
+      tl.to(el, { color: brand, duration: 1.05, ease: 'power1.inOut' }, at);
     });
-    // 3. everything is arranged: all letters settle into the one brand colour together
-    const settled = start + (letters.length - 1) * gap + 1.05 + 0.15;
-    tl.to(letters, { color: brand, duration: 0.7, ease: 'power2.inOut', stagger: 0.03 }, settled);
   };
 
   // measure only once the web fonts are in, or the lines wrap differently
