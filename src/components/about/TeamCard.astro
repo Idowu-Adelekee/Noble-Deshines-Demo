@@ -1,0 +1,121 @@
+---
+/**
+ * Team photo card with a small glass name panel and a round "+" (pattern from the FOAN board cards).
+ * Clicking opens the member's bio in a popup (<dialog>), closed by the ×, Escape or the backdrop.
+ */
+import type { TeamMember } from '@/lib/about';
+interface Props {
+  member: TeamMember;
+  size?: 'lg' | 'sm';
+  class?: string;
+}
+const { member, size = 'sm', class: cls } = Astro.props;
+const id = 'bio-' + member.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+---
+
+<button type="button" class:list={['tc', `is-${size}`, cls]} data-bio-open={id} aria-haspopup="dialog">
+  <img class="tc__img" src={member.photo.url} alt={member.photo.alt} width={member.photo.width} height={member.photo.height} loading="lazy" />
+  <span class="tc__panel">
+    <span class="tc__text">
+      <span class="tc__name">{member.name}</span>
+      <span class="tc__role">{member.role}</span>
+    </span>
+    <span class="tc__plus" aria-hidden="true"></span>
+  </span>
+  <span class="sr-only">Read about {member.name}</span>
+</button>
+
+<dialog class="bio" id={id} aria-labelledby={`${id}-name`} data-lenis-prevent>
+  <div class="bio__panel">
+    <button type="button" class="bio__close" data-bio-close aria-label="Close">×</button>
+    <div class="bio__photo">
+      <img src={member.photo.url} alt={member.photo.alt} width={member.photo.width} height={member.photo.height} loading="lazy" />
+    </div>
+    <div class="bio__body">
+      <p class="bio__role">{member.role}</p>
+      <h2 class="bio__name" id={`${id}-name`}>{member.name}</h2>
+      <div class="bio__text">{member.bio.map((p) => <p>{p}</p>)}</div>
+    </div>
+  </div>
+</dialog>
+
+<style>
+  .tc {
+    position: relative; display: flex; align-items: flex-end; width: 100%; padding: 10px; border-radius: 24px; overflow: hidden;
+    background: var(--color-bg-subtle); text-align: left; cursor: pointer;
+  }
+  .tc.is-lg { padding: 14px; }
+  .tc__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; transition: transform 0.8s var(--ease); }
+  .tc:hover .tc__img { transform: scale(1.03); }
+  /* small glass name panel */
+  .tc__panel {
+    position: relative; display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 10px 10px 16px;
+    border-radius: 16px 10px 10px 16px; border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(5, 0, 32, 0.42); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: #fff;
+  }
+  .tc.is-lg .tc__panel { padding: 14px 14px 14px 22px; }
+  .tc__text { display: grid; gap: 4px; flex: 1; min-width: 0; }
+  .tc__name { font-family: var(--font-heading); font-weight: 500; font-size: 17px; line-height: 1.1; letter-spacing: -0.02em; }
+  .tc.is-lg .tc__name { font-size: 21px; }
+  .tc__role { font-size: 13px; line-height: 1.2; color: rgba(255, 255, 255, 0.78); }
+  .tc.is-lg .tc__role { font-size: 14.5px; }
+  .tc__plus {
+    position: relative; flex: none; width: 38px; height: 38px; border-radius: 50%; border: 1.5px solid #fff;
+    transition: transform 0.4s var(--ease), background-color 0.4s var(--ease), border-color 0.4s var(--ease);
+  }
+  .tc.is-lg .tc__plus { width: 46px; height: 46px; }
+  .tc__plus::before, .tc__plus::after { content: ''; position: absolute; left: 50%; top: 50%; width: 14px; height: 1.5px; margin: -0.75px 0 0 -7px; background: #fff; }
+  .tc__plus::after { transform: rotate(90deg); }
+  .tc:hover .tc__plus, .tc:focus-visible .tc__plus { transform: rotate(90deg); background: var(--color-bg-brand); border-color: var(--color-bg-brand); }
+
+  /* bio popup */
+  .bio { margin: auto; padding: 0; border: 0; background: transparent; width: min(1000px, calc(100% - 32px)); max-height: calc(100svh - 48px); overflow: visible; }
+  .bio::backdrop { background: rgba(5, 0, 32, 0.72); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  .bio[open] .bio__panel { animation: bio-in 0.45s var(--ease) both; }
+  @keyframes bio-in { from { opacity: 0; transform: translateY(24px) scale(0.97); } }
+  .bio__panel {
+    position: relative; display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 36px; padding: 24px;
+    border-radius: 28px; background: var(--color-bg-surface); box-shadow: 0 24px 64px rgba(5, 0, 32, 0.35);
+    max-height: calc(100svh - 48px); overflow-y: auto;
+  }
+  .bio__photo { border-radius: 20px; overflow: hidden; background: var(--color-bg-subtle); aspect-ratio: 4 / 5; }
+  .bio__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
+  .bio__body { align-self: center; display: grid; gap: 14px; padding: 12px 24px 12px 0; }
+  .bio__role { color: var(--color-text-brand); font-weight: 600; font-size: 15px; letter-spacing: 0.02em; text-transform: uppercase; }
+  .bio__name { font-family: var(--font-heading); font-weight: 500; font-size: clamp(32px, 3.4vw, 46px); line-height: 1; letter-spacing: -0.05em; }
+  .bio__text { display: grid; gap: 14px; padding-top: 8px; color: var(--color-text-secondary); line-height: 1.6; }
+  .bio__close {
+    position: absolute; top: 16px; right: 16px; z-index: 1; width: 44px; height: 44px; border-radius: 50%;
+    background: var(--color-bg-subtle); font-size: 26px; line-height: 1; color: var(--color-text-primary); cursor: pointer;
+    transition: transform 0.4s var(--ease), background-color 0.3s var(--ease);
+  }
+  .bio__close:hover { transform: rotate(90deg); background: var(--color-bg-brand); color: #fff; }
+  @media (max-width: 767px) {
+    .bio__panel { grid-template-columns: 1fr; gap: 20px; padding: 16px; border-radius: 22px; }
+    .bio__photo { aspect-ratio: 1; }
+    .bio__body { padding: 0 8px 12px; }
+    .bio__close { top: 24px; right: 24px; background: rgba(255, 255, 255, 0.9); }
+  }
+</style>
+
+<script>
+  // open/close bio popups (once per page, works for every card)
+  if (!(window as any).__ndBio) {
+    (window as any).__ndBio = true;
+    document.addEventListener('click', (e) => {
+      const t = e.target as HTMLElement;
+      const open = t.closest<HTMLElement>('[data-bio-open]');
+      if (open) {
+        const d = document.getElementById(open.dataset.bioOpen!) as HTMLDialogElement | null;
+        d?.showModal();
+        document.documentElement.style.overflow = 'hidden';
+        return;
+      }
+      const d = t.closest('dialog.bio') as HTMLDialogElement | null;
+      if (t.closest('[data-bio-close]') || (t.matches('dialog.bio') && d)) d?.close();
+    });
+    document.querySelectorAll<HTMLDialogElement>('dialog.bio').forEach((d) =>
+      d.addEventListener('close', () => (document.documentElement.style.overflow = '')),
+    );
+  }
+</script>

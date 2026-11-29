@@ -48,6 +48,15 @@ nobledeshines.com by the Astro site.
 - The 4 works and 4 testimonials were imported once on 2026-11-29 from `noble-content-seed.json`
   (the server copy is now an empty stub; the `noble_content_seeded` option blocks re-runs).
 
+## About page (plugin `plugins/noble-about`)
+
+- A normal plugin (upload the zip under Plugins > Add New > Upload, then Activate). On activation it
+  fills in the current content: the 4 project photos and the 3 team members with photos and bios.
+- **About Page** screen: the 4 project photos at the top. **Team**: one entry per person with name,
+  role, bio (blank line between paragraphs), photo and position (Middle, Left or Right).
+- The site reads `/wp-json/noble/v1/about` (`src/lib/about.ts`, 60 s cache). Until the plugin is
+  active, or if WordPress is down, the built-in copy in `src/lib/about.ts` is used.
+
 ## Files
 
 - `mu-plugins/noble-headless.php`: installed in `wp-content/mu-plugins/` on the CMS. Sends CMS

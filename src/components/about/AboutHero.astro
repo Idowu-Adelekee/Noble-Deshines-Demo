@@ -1,11 +1,8 @@
 ---
 import LinkButton from '@/components/ui/LinkButton.astro';
-const gallery = [
-  { src: '/images/about/gallery-1.png', alt: 'Team meeting around a table by tall studio windows' },
-  { src: '/images/about/gallery-2.png', alt: 'Two designers reviewing work on a tablet' },
-  { src: '/images/about/gallery-3.png', alt: 'Quiet studio corner with framed artwork and desks' },
-  { src: '/images/about/gallery-4.png', alt: 'Two team members relaxing against a white studio wall' },
-];
+import type { AboutImage } from '@/lib/about';
+interface Props { gallery: AboutImage[] }
+const { gallery } = Astro.props;
 ---
 
 <section class="ah">
@@ -17,11 +14,11 @@ const gallery = [
     </p>
     <div class="ah__action" data-intro="rise"><LinkButton href="/contact" label="Get Started" /></div>
   </div>
-  <div class="ah__gallery" aria-label="Inside the Noble Deshines studio">
+  <div class="ah__gallery" aria-label="Recent Noble Deshines projects">
     {
       gallery.map((g) => (
         <div class="ah__item" data-intro="media">
-          <img src={g.src} alt={g.alt} width="360" height="440" />
+          <img src={g.url} alt={g.alt} width={g.width} height={g.height} />
         </div>
       ))
     }
@@ -35,16 +32,16 @@ const gallery = [
   .ah__text { max-width: 640px; color: var(--color-text-secondary); line-height: 24px; letter-spacing: -0.01em; }
   .ah__action { padding-top: 20px; }
   .ah__gallery { margin-top: 68px; padding-bottom: 40px; display: flex; justify-content: center; gap: 12px; overflow: hidden; }
-  .ah__item { flex: 0 0 360px; height: 440px; border-radius: 24px; overflow: hidden; background: var(--color-bg-subtle); }
+  .ah__item { flex: 0 0 440px; height: 300px; border-radius: 24px; overflow: hidden; background: var(--color-bg-subtle); }
   .ah__item img { width: 100%; height: 100%; object-fit: cover; }
   @media (max-width: 991px) {
     .ah { padding-top: 60px; }
     .ah__gallery { justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; padding-inline: var(--gutter); scrollbar-width: none; }
     .ah__gallery::-webkit-scrollbar { display: none; }
-    .ah__item { flex-basis: 300px; height: 380px; scroll-snap-align: start; }
+    .ah__item { flex-basis: 380px; height: 260px; scroll-snap-align: start; }
   }
   @media (max-width: 767px) {
     .ah__gallery { margin-top: 48px; }
-    .ah__item { flex-basis: 78%; height: 340px; }
+    .ah__item { flex-basis: 86%; height: auto; aspect-ratio: 3 / 2; }
   }
 </style>

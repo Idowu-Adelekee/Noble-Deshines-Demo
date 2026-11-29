@@ -10,11 +10,12 @@ import FaqSplit from '@/components/sections/FaqSplit.astro';
 import HireUs from '@/components/sections/HireUs.astro';
 import { aboutFaqs } from '@/data/faqs';
 import { getTestimonials } from '@/lib/content';
+import { getAbout } from '@/lib/about';
 
 // Rendered on request so testimonials edited in WordPress appear here.
 export const prerender = false;
 Astro.response.headers.set('Cache-Control', 'public, max-age=60, stale-while-revalidate=300');
-const testimonials = await getTestimonials();
+const [testimonials, about] = await Promise.all([getTestimonials(), getAbout()]);
 ---
 
 <BaseLayout
@@ -25,8 +26,8 @@ const testimonials = await getTestimonials();
   cardImage="/images/team/team-strip.jpg"
   faq={aboutFaqs}
 >
-  <AboutHero />
-  <WhoWeAre />
+  <AboutHero gallery={about.gallery} />
+  <WhoWeAre team={about.team} />
   <Values />
   <Milestones />
   <Pricing />
