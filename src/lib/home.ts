@@ -15,15 +15,16 @@ export interface HomeMedia {
   reel: { video: string; poster: HomeImage } | null;
 }
 
-// If WordPress is slow or down, still play the showreel uploaded there (never fall back to a still).
-const CMS_UPLOADS = 'https://cms.nobledeshines.com/wp-content/uploads/noble';
-const DEFAULTS: HomeMedia = {
-  reel: {
-    video: `${CMS_UPLOADS}/noble-showreel.mp4`,
-    poster: { url: `${CMS_UPLOADS}/noble-showreel-poster.jpg`, width: 1600, height: 900, alt: 'Noble Deshines showreel' },
-  },
+// The site ships its own showreel (public/videos). It is used when WordPress is slow or down,
+// and while WordPress still holds the original 2026-11-28 upload (noble/noble-showreel.mp4).
+// Any other video chosen under wp-admin > Homepage replaces it.
+const BUNDLED = {
+  video: '/videos/noble-showreel.mp4',
+  poster: { url: '/videos/noble-showreel-poster.jpg', width: 1600, height: 900, alt: 'Noble Deshines showreel' },
 };
-const POSTER_FALLBACK: HomeImage = { url: 'https://cms.nobledeshines.com/wp-content/uploads/noble/noble-showreel-poster.jpg', width: 1600, height: 900, alt: 'Noble Deshines showreel' };
+const ORIGINAL_UPLOAD = /\/uploads\/noble\/noble-showreel\.mp4$/;
+const DEFAULTS: HomeMedia = { reel: BUNDLED };
+const POSTER_FALLBACK: HomeImage = BUNDLED.poster;
 
 const TTL = 60_000;
 let cache: { at: number; media: HomeMedia } | null = null;
@@ -37,7 +38,7 @@ export async function getHomeMedia(): Promise<HomeMedia> {
     const res = await fetch(`${base}/wp-json/noble/v1/home`, { signal: AbortSignal.timeout(6000) });
     if (!res.ok) throw new Error(`WordPress ${res.status}`);
     const data = await res.json();
-    const reel = data?.reel?.video
+    const reel = data?.reel?.video && !ORIGINAL_UPLOAD.test(data.reel.video)
       ? { video: data.reel.video, poster: data.reel.poster?.url ? { ...data.reel.poster, alt: data.reel.poster.alt || POSTER_FALLBACK.alt } : POSTER_FALLBACK }
       : DEFAULTS.reel;
     const media = { reel };
