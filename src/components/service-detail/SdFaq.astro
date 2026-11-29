@@ -50,7 +50,7 @@ const { items, title = 'Have questions? We’re here to help' } = Astro.props;
                       <div class="sdf__a-copy">
                         <p>{it.a}</p>
                         <a class="sdf__a-link" href="/contact" data-hover>
-                          <span class="sdf__a-plus" data-hover-item><img src="/icons/plus-white-20.svg" alt="" width="20" height="20" /></span>
+                          <span class="sdf__a-plus" data-hover-item><img src="/icons/arrow-up-right.svg" alt="" width="20" height="20" /></span>
                           Get In Touch
                         </a>
                       </div>
@@ -108,7 +108,7 @@ const { items, title = 'Have questions? We’re here to help' } = Astro.props;
   .sdf__a-plus { width: 36px; height: 36px; border-radius: 18px; background: var(--color-action-primary); display: grid; place-items: center; transition: background-color var(--dur) var(--ease); }
   .sdf__a-plus img { transition: transform var(--dur) var(--ease); }
   .sdf__a-plus:global(.is-hover) { background: var(--color-action-primary-hover); }
-  .sdf__a-plus:global(.is-hover) img { transform: rotate(90deg); }
+  .sdf__a-plus:global(.is-hover) img { transform: translate(2px, -2px); }
 
   @media (max-width: 991px) {
     .sdf__grid { grid-template-columns: 1fr; row-gap: 40px; }

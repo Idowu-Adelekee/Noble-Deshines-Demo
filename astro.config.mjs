@@ -20,7 +20,7 @@ export default defineConfig({
   integrations: [
     sitemap({
       // internal / utility pages stay out of search
-      filter: (page) => !/\/(style-guide|instructions|password|404)\/?$/.test(page),
+      filter: (page) => !/\/(style-guide|instructions|changelog|licenses|password|404)\/?$/.test(page),
       // on-demand pages are not seen by the sitemap integration, so list them here;
       // individual posts are listed by /sitemap-blog.xml (rendered from WordPress)
       customPages: ['https://nobledeshines.com/', 'https://nobledeshines.com/about/', 'https://nobledeshines.com/services/', 'https://nobledeshines.com/blog/'],

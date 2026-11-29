@@ -1,5 +1,4 @@
 ---
-import LinkButton from '@/components/ui/LinkButton.astro';
 import TeamCard from '@/components/about/TeamCard.astro';
 import { placeTeam, type TeamMember } from '@/lib/about';
 interface Props { team: TeamMember[] }
@@ -18,7 +17,6 @@ const stats = [
         <p class="section-label">[ Who We Are ]</p>
         <h2 class="h2 who__title">Staying small on purpose</h2>
         <p class="who__text">We stay small so the people you meet on the first call are the same ones doing the work, start to finish.</p>
-        <div class="who__btn"><LinkButton href="#story" label="Our Story" /></div>
       </div>
       {left && <div data-reveal><TeamCard member={left} class="who__card" /></div>}
     </div>

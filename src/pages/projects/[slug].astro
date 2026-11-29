@@ -157,7 +157,7 @@ const caseLd = {
             </div>
           </div>
           <span class="note__rule" aria-hidden="true"></span>
-          <a class="note__link" href="/projects">View All Projects <img class="arrow-nudge" src="/icons/arrow-12.svg" alt="" width="12" height="12" /></a>
+          <LinkButton href="/projects" label="View All Projects" class="note__link" />
         </div>
       </article>
     </div>
@@ -244,13 +244,13 @@ const caseLd = {
   .note__box { margin-top: 40px; display: grid; grid-template-columns: 452px minmax(0, 1fr); height: 460px; }
   .note__photo { padding: 8px; border-radius: 28px; background: var(--color-bg-surface); }
   .note__photo img { width: 100%; height: 100%; border-radius: 24px; object-fit: cover; }
-  .note__card { padding: 40px; border-radius: 28px; background: var(--color-bg-surface); display: grid; grid-template-columns: minmax(0, 1fr) 1px 158px; gap: 48px; }
+  .note__card { padding: 40px; border-radius: 28px; background: var(--color-bg-surface); display: grid; grid-template-columns: minmax(0, 1fr) 1px auto; gap: 40px; }
   .note__quote { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; }
   .note__quote blockquote { max-width: 374px; font-family: var(--font-heading); font-size: 20px; line-height: 1.4; letter-spacing: -0.01em; }
   .note__name { font-weight: 500; line-height: 1.1; }
   .note__role { margin-top: 10px; font-weight: 500; font-size: 14px; color: var(--color-text-secondary); }
   .note__rule { background: rgba(5, 0, 32, 0.1); }
-  .note__link { align-self: start; padding-block: 6px; display: inline-flex; align-items: center; gap: 6px; line-height: 1; white-space: nowrap; }
+  .note__card :global(.note__link) { align-self: start; justify-self: start; }
 
   .next { padding: 70px 0 140px; }
   .next__card { padding: 8px; min-height: 492px; border-radius: 32px; background: var(--color-bg-surface); display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
