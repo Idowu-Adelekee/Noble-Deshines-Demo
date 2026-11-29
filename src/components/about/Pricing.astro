@@ -1,38 +1,31 @@
 ---
 import LinkButton from '@/components/ui/LinkButton.astro';
 import { site } from '@/config/site';
-/** Prices from nobledeshines.com. Annual = 25% off monthly plans; Brand Builder is a one-off project price. */
+/** One-off starting prices, agreed in writing before work begins. */
 const plans = [
   {
     name: 'Marketing Momentum', sub: 'For brands ready to show up online', icon: '/icons/plan-thumbs.png', tone: 'var(--magenta-100)',
-    monthly: ['$199.', '00'], annual: ['$149.', '00'], listTitle: 'What’s included',
+    price: ['$199.', '00'], listTitle: 'What’s included',
     items: ['3 social platforms', 'Bespoke ad visuals', 'Actionable analytics', 'Landing page included'], cta: 'Get Marketing Package',
   },
   {
     name: 'Website Pro', sub: 'For teams that need a site that sells', icon: '/icons/plan-ribbon.png', tone: '#e4e6f0', featured: true,
-    monthly: ['$499.', '00'], annual: ['$374.', '00'], listTitle: 'Everything in Marketing, plus',
+    price: ['$499.', '00'], listTitle: 'Everything in Marketing, plus',
     items: ['Bespoke UI/UX design & UI kit', 'Website & web app development', 'Updates, security & SEO', 'Performance optimisation'], cta: 'Get Website Package',
   },
   {
     name: 'Brand Builder', sub: 'For brands that need a full identity', icon: '/images/services/icon-branding.png', tone: '#fdf1e4',
-    monthly: ['$999.', '00'], annual: ['$999.', '00'], once: true, listTitle: 'What’s included',
+    price: ['$999.', '00'], listTitle: 'What’s included',
     items: ['Full brand identity', 'Social profile branding', 'Document templates', 'Company profile'], cta: 'Get Brand Package',
   },
 ];
 ---
 
-<section class="pr" data-tabs>
+<section class="pr">
   <div class="container">
     <div class="pr__head" data-reveal>
       <p class="section-label">[ No Hidden Fees ]</p>
       <h2 class="h2">Pricing built for growth</h2>
-      <div class="pr__switch">
-        <div class="pr__tabs" role="tablist" aria-label="Billing period">
-          <button type="button" class="pr__tab is-active" data-tab="monthly" role="tab">Monthly</button>
-          <button type="button" class="pr__tab" data-tab="annual" role="tab">Annual</button>
-        </div>
-        <span class="pr__save">Save 25%</span>
-      </div>
     </div>
 
     <div class="pr__plans" data-reveal>
@@ -52,10 +45,9 @@ const plans = [
               <p class="plan__sub">{p.sub}</p>
             </div>
             <p class="plan__price">
-              {p.once && <span class="plan__from">Starting at</span>}
-              <span class="plan__amount" data-tab-panel="monthly">{p.monthly[0]}<span class="plan__cents">{p.monthly[1]}</span></span>
-              <span class="plan__amount" data-tab-panel="annual">{p.annual[0]}<span class="plan__cents">{p.annual[1]}</span></span>
-              {!p.once && <span class="plan__period">/Month</span>}
+              <span class="plan__from">Starting at</span>
+              <span class="plan__amount">{p.price[0]}<span class="plan__cents">{p.price[1]}</span></span>
+              <span class="plan__period">/Project</span>
             </p>
             <span class="plan__rule" />
             <div class="plan__features">
@@ -93,12 +85,6 @@ const plans = [
   .pr { padding: 70px 0; }
   .pr__head { display: grid; justify-items: center; text-align: center; gap: 20px; }
   .pr__head .h2 { text-transform: capitalize; text-wrap: balance; }
-  .pr__switch { margin-top: 12px; display: flex; align-items: center; gap: 12px; }
-  .pr__tabs { display: flex; padding: 4px; border-radius: var(--radius-full); background: var(--color-bg-surface); }
-  .pr__tab { padding: 8px 14px; border-radius: var(--radius-full); font-weight: 500; line-height: 1.2; transition: background-color var(--dur) var(--ease); }
-  .pr__tab:hover { background: var(--color-bg-subtle); }
-  .pr__tab.is-active, .pr__tab:global(.is-active) { background: var(--color-bg-page); }
-  .pr__save { font-weight: 500; line-height: 1.2; letter-spacing: -0.025em; }
 
   .pr__plans { margin-top: 48px; padding: 12px; border-radius: 40px; background: var(--color-bg-surface); display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
   .plan { position: relative; min-height: 656px; padding: 40px 32px; border-radius: 32px; background: var(--color-bg-surface); display: flex; flex-direction: column; }
@@ -115,11 +101,8 @@ const plans = [
   .plan__price { position: relative; }
   .plan__from { position: absolute; left: 0; bottom: calc(100% + 8px); font-size: 14px; color: var(--color-text-secondary); line-height: 1; letter-spacing: -0.01em; }
   .plan__amount { font-family: var(--font-heading); font-weight: 600; font-size: 52px; line-height: 0.9; letter-spacing: -0.066em; white-space: nowrap; }
-  .plan__amount[data-tab-panel='annual'] { display: none; }
-  .pr:has(.pr__tab[data-tab='annual'].is-active) .plan__amount[data-tab-panel='monthly'] { display: none; }
-  .pr:has(.pr__tab[data-tab='annual'].is-active) .plan__amount[data-tab-panel='annual'] { display: inline; }
-  .plan__cents { color: var(--neutral-400); }
   .plan__period { line-height: 1; letter-spacing: -0.01em; }
+  .plan__cents { color: var(--neutral-400); }
   .plan__rule { display: block; height: 1px; margin-top: 36px; background: rgba(5, 0, 32, 0.1); }
   .plan__features { margin-block: 36px; display: grid; gap: 24px; }
   .plan__list-title { font-family: var(--font-heading); font-weight: 400; font-size: 20px; line-height: 1.2; letter-spacing: -0.01em; }

@@ -92,7 +92,7 @@ export const serviceDetails: ServiceDetail[] = [
     overview: [
       'Creative content at Noble Deshines starts with your audience, not a posting schedule. We learn what your customers care about, what they ignore and where they spend time, then shape one clear message every post, graphic and caption can carry.',
       'From there a small team plans, designs and writes the work together, so visuals and words always agree. You approve a content plan first, then see real drafts before anything goes live.',
-      'Content packages are scoped per campaign or per month, with a clear quote agreed before we begin and no surprise invoices along the way.',
+      'Content packages are scoped per campaign, with a clear quote agreed before we begin and no surprise invoices along the way.',
     ],
     overviewImages: ov('creative-content', 'Why Simple Design Wins social media design', 'Designed with Purpose social media design with a laptop'),
     deliverables: [
@@ -125,7 +125,7 @@ export const serviceDetails: ServiceDetail[] = [
     overview: [
       'Every website at Noble Deshines starts with one question: what problem are we solving? We learn how your customers find you, what makes them hesitate and what should happen next, then design every page around that action.',
       'From there one small team designs and builds, so nothing is lost between Figma and the live site. You review real pages with real content, not grey boxes, and launch with a site your team can update.',
-      'Our Website Pro plan starts at $499 per month and covers design, development, updates, security monitoring, performance and SEO, agreed before we begin.',
+      'Our Website Pro package starts at $499 and covers design, development, updates, security monitoring, performance and SEO, agreed before we begin.',
     ],
     overviewImages: ov('ui-ux-web-development', 'Association of Lady Pharmacists website in a browser', 'Urban House website in a browser'),
     deliverables: [
@@ -157,7 +157,7 @@ export const serviceDetails: ServiceDetail[] = [
     overviewTitle: 'A plan that turns attention into customers.',
     overview: [
       'Marketing at Noble Deshines starts with strategy, not ads. We look at where your customers already are, what they need to hear and what your competitors are missing, then build one plan every channel follows.',
-      'From there we run the work with you: social media, ad visuals and landing pages, measured monthly with analytics you can read. Our Marketing Momentum plan starts at $199 per month.',
+      'From there we run the work with you: social media, ad visuals and landing pages, measured monthly with analytics you can read. Our Marketing Momentum package starts at $199.',
     ],
     overviewImages: ov('marketing-strategy', 'A campaign post on a phone with reach and engagement cards', 'Campaign reach and engagement charts'),
     deliverables: [
