@@ -1,5 +1,6 @@
 ---
 import LinkButton from '@/components/ui/LinkButton.astro';
+import ScrambleTitle from '@/components/ui/ScrambleTitle.astro';
 interface Props {
   number?: string;
   name: string;
@@ -16,7 +17,7 @@ const { name, lede, image, alt, tags } = Astro.props;
     <div class="sdh__meta" data-intro="fade">
       <p class="section-label">[ Service Details ]</p>
     </div>
-    <h1 class="sdh__title" data-intro="title">{name}</h1>
+    <h1 class="sdh__title" data-scramble><ScrambleTitle text={name} upper /></h1>
     <div class="sdh__row" data-intro="rise">
       <p class="sdh__lede">{lede}</p>
       <LinkButton href="/contact" label="Start A Project" />

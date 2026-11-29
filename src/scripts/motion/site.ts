@@ -15,7 +15,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import { initFlow, startSmoothScroll } from './flow';
 import { initAienai } from './aienai';
-import { initHeroUnscramble } from './hero-unscramble';
+import { initScramble } from './scramble';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -136,7 +136,7 @@ if (reduce) {
 
   initFlow({ below, seen });
   initAienai(below, whenReady);
-  initHeroUnscramble(whenReady);
+  initScramble(whenReady);
 
   gsap.delayedCall(0.6, () => ScrollTrigger.refresh());
   window.addEventListener('load', () => ScrollTrigger.refresh());

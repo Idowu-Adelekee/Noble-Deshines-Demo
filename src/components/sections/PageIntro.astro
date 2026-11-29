@@ -1,4 +1,5 @@
 ---
+import ScrambleTitle from '@/components/ui/ScrambleTitle.astro';
 /** Inner-page intro: a centred "[ Label ]" (optional hairline above), then a big centred title. */
 interface Props {
   label: string;
@@ -7,15 +8,17 @@ interface Props {
   href?: string;
   line?: boolean;
   size?: 'xl' | 'lg';
+  /** title words to rearrange (default: the longest) */
+  keys?: string[];
 }
-const { label, title, href, line = false, size = 'xl' } = Astro.props;
+const { label, title, href, line = false, size = 'xl', keys } = Astro.props;
 ---
 
 <div class:list={['pi', { 'has-line': line }]}>
   <div class="pi__meta" data-intro="fade">
     {href ? <a class="section-label pi__back" href={href}>{label}</a> : <p class="section-label">{label}</p>}
   </div>
-  {title && <h1 class:list={['pi__title', `is-${size}`]} data-intro="title">{title}</h1>}
+  {title && <h1 class:list={['pi__title', `is-${size}`]} data-scramble><ScrambleTitle text={title} words={keys} cap /></h1>}
 </div>
 
 <style>

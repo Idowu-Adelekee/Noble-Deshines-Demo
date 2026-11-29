@@ -136,6 +136,9 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
     {site.adsense && ads && <script is:inline async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${site.adsense}`} crossorigin="anonymous"></script>}
     <!-- Private, cookie-free visitor count (WordPress > Statistics). Only on the live site. -->
     <script is:inline>
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('nd-scramble');
+    </script>
+    <script is:inline>
       (function () {
         if (!/^(www\.)?nobledeshines\.com$/.test(location.hostname)) return;
         try {

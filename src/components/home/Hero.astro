@@ -1,5 +1,6 @@
 ---
 import LinkButton from '@/components/ui/LinkButton.astro';
+import ScrambleTitle from '@/components/ui/ScrambleTitle.astro';
 import { site } from '@/config/site';
 // client logos from the Figma brand strip (Home 03), shown at their design size
 const brands = [
@@ -28,11 +29,8 @@ const motes = Array.from({ length: 22 }, (_, i) => ({
   </div>
   <div class="container">
     <div class="hero__head">
-      <script is:inline>
-        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('nd-unscramble');
-      </script>
-      <h1 class="hero__title" aria-label="We Design Bold & Clear Digital Experiences." data-unscramble-title>
-        We Design <span class="accent" aria-hidden="true">{[...'Bold'].map((c) => <span class="hero__ul" data-ul>{c}</span>)}</span> &amp; <span class="accent" aria-hidden="true">{[...'Clear'].map((c) => <span class="hero__ul" data-ul>{c}</span>)}</span> Digital Experiences.
+      <h1 class="hero__title" data-scramble data-scramble-order="0,8,2,6,4,1,5,7,3">
+        <ScrambleTitle text="We Design Bold & Clear Digital Experiences." words={['Bold', 'Clear']} />
       </h1>
       <div data-intro="rise"><LinkButton href={site.whatsapp} label="Chat on WhatsApp" external /></div>
     </div>
@@ -103,11 +101,6 @@ const motes = Array.from({ length: 22 }, (_, i) => ({
     font-family: var(--font-heading); font-weight: 600;
     font-size: clamp(40px, 6.4vw, 92px); line-height: 1.02; letter-spacing: -0.06em;
   }
-  .hero__ul { display: inline-block; }
-  .hero__title .accent { white-space: nowrap; }
-  /* hidden until the jumbled-letters intro starts (script removes the class; shows anyway after 9 s) */
-  :global(html.nd-unscramble) .hero__title { opacity: 0; animation: hero-title-safety 0s 9s forwards; }
-  @keyframes hero-title-safety { to { opacity: 1; } }
 
   .hero__media {
     position: relative; margin: 56px 0 72px; aspect-ratio: 16 / 9; border-radius: 24px; overflow: hidden;

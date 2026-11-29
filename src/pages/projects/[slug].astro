@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import ScrambleTitle from '@/components/ui/ScrambleTitle.astro';
 import PageIntro from '@/components/sections/PageIntro.astro';
 import LinkButton from '@/components/ui/LinkButton.astro';
 import ContactSplit from '@/components/sections/ContactSplit.astro';
@@ -62,7 +63,7 @@ const caseLd = {
     <div class="container">
       <PageIntro label="[ Project Details ]" title="" line />
       <div class="cd__head">
-        <h1 class="cd__title" data-intro="title">{p.name}</h1>
+        <h1 class="cd__title" data-scramble><ScrambleTitle text={p.name} upper /></h1>
         <p class="cd__summary" data-intro="fade">{p.summary}</p>
         <ul class="chips" data-intro="fade">{[...new Set([p.tags[0], p.industry, p.tags[1]])].map((t) => <li>{t}</li>)}</ul>
       </div>

@@ -1,0 +1,67 @@
+---
+/**
+ * Headline text whose key words load jumbled, in the loading screen's colours,
+ * then rearrange letter by letter and settle in the brand magenta
+ * (see scripts/motion/scramble.ts). Put it inside an <h1 data-scramble>.
+ *
+ * Which words: `words` if given, otherwise the longest one (titles of up to 3 words)
+ * or the two longest (longer titles). Screen readers get the plain word.
+ */
+interface Props {
+  text: string;
+  words?: string[];
+  count?: number;
+  /** keep letters upper case when the heading uses text-transform: uppercase */
+  upper?: boolean;
+  /** capitalise the picked words when the heading uses text-transform: capitalize */
+  cap?: boolean;
+}
+const { text, words, count, upper = false, cap = false } = Astro.props;
+
+const clean = (w: string) => w.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
+const tokens = text.split(/(\s+)/);
+const real = tokens.map((t, i) => ({ i, w: clean(t) })).filter((t) => t.w.length > 0);
+
+let picked: Set<number>;
+if (words?.length) {
+  const want = words.map((w) => w.toLowerCase());
+  picked = new Set(real.filter((t) => want.includes(t.w.toLowerCase())).map((t) => t.i));
+} else {
+  const n = count ?? (real.length <= 3 ? 1 : 2);
+  const ranked = real.filter((t) => t.w.length >= 3).sort((a, b) => b.w.length - a.w.length || a.i - b.i);
+  picked = new Set(ranked.slice(0, n).map((t) => t.i));
+}
+
+const parts = tokens.map((t, i) => {
+  if (!picked.has(i)) return { plain: t };
+  const w = clean(t);
+  const at = t.indexOf(w);
+  return { pre: t.slice(0, at), word: cap ? w[0].toUpperCase() + w.slice(1) : w, post: t.slice(at + w.length) };
+});
+---
+
+{
+  parts.map((p) =>
+    'plain' in p ? (
+      p.plain
+    ) : (
+      <>
+        {p.pre}
+        <span class:list={['accent scr', { 'is-upper': upper }]} data-scr>
+          <span class="sr-only">{p.word}</span>
+          <span aria-hidden="true">{[...p.word].map((c) => <span class="scr__l">{c}</span>)}</span>
+        </span>
+        {p.post}
+      </>
+    ),
+  )
+}
+
+<style is:global>
+  .scr { white-space: nowrap; text-transform: none; }
+  .scr.is-upper { text-transform: uppercase; }
+  .scr__l { display: inline-block; }
+  /* hidden until the rearrange intro starts (the script removes the class; shows anyway after 9 s) */
+  html.nd-scramble [data-scramble] { opacity: 0; animation: scr-safety 0s 9s forwards; }
+  @keyframes scr-safety { to { opacity: 1; } }
+</style>

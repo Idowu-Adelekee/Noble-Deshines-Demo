@@ -1,6 +1,7 @@
 ---
 /** Legal / utility page layout (Terms, Licenses, Changelog, Instructions): centred intro, sticky contents + help card, numbered section cards. */
 import LinkButton from '@/components/ui/LinkButton.astro';
+import ScrambleTitle from '@/components/ui/ScrambleTitle.astro';
 
 export interface DocSection {
   id: string;
@@ -29,7 +30,7 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
 <section class="dh">
   <div class="container dh__inner">
     <p class="section-label" data-intro="fade">{label}</p>
-    <h1 class="dh__title" data-intro="title">{title}</h1>
+    <h1 class="dh__title" data-scramble><ScrambleTitle text={title} upper /></h1>
     <p class="dh__lede" data-intro="fade">{lede}</p>
   </div>
 </section>

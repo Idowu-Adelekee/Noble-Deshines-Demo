@@ -49,7 +49,7 @@ export function initAienai(below: (el: Element) => boolean, whenReady: (fn: () =
     });
 
   /* ---------- Accent words: underline draws itself ---------- */
-  gsap.utils.toArray<HTMLElement>('main .accent').filter((el) => !el.closest('.hero__title')).forEach((el) => {
+  gsap.utils.toArray<HTMLElement>('main .accent').filter((el) => !el.closest('.hero__title, [data-scramble]')).forEach((el) => {
     el.classList.add('has-underline');
     const line = document.createElement('span');
     line.className = 'accent-line';

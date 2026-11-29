@@ -1,6 +1,7 @@
 ---
 /** 404 / 401 layout: label, giant gradient code, title, text, optional slot (password form), home button, image. */
 import LinkButton from '@/components/ui/LinkButton.astro';
+import ScrambleTitle from '@/components/ui/ScrambleTitle.astro';
 interface Props {
   label: string;
   code: string;
@@ -8,15 +9,17 @@ interface Props {
   text: string;
   image: string;
   alt: string;
+  /** title words to rearrange */
+  keys?: string[];
 }
-const { label, code, title, text, image, alt } = Astro.props;
+const { label, code, title, text, image, alt, keys } = Astro.props;
 ---
 
 <section class="sp">
   <div class="container sp__inner">
     <p class="section-label" data-intro="fade">{label}</p>
     <p class="sp__code" aria-hidden="true" data-intro="title">{code}</p>
-    <h1 class="sp__title" data-intro="rise">{title}</h1>
+    <h1 class="sp__title" data-scramble><ScrambleTitle text={title} words={keys} cap /></h1>
     <p class="sp__text" data-intro="rise">{text}</p>
     <slot />
     <div data-intro="rise"><LinkButton href="/" label="Back To Home" /></div>

@@ -1,4 +1,5 @@
 ---
+import ScrambleTitle from '@/components/ui/ScrambleTitle.astro';
 import { services } from '@/data/services';
 ---
 
@@ -7,7 +8,7 @@ import { services } from '@/data/services';
     <div class="sh__meta" data-intro="fade">
       <p class="section-label">[ Our Services ]</p>
     </div>
-    <h1 class="sh__title" data-intro="title">Our Expertise</h1>
+    <h1 class="sh__title" data-scramble><ScrambleTitle text="Our Expertise" /></h1>
     <div class="sh__panels">
       <div class="sh__panel" data-intro="media"><img src="/images/services/hero-logo.jpg" alt="Noble Deshines logo, brand colours and app icons" width="600" height="930" /></div>
       <div class="sh__panel is-wide" data-intro="media"><img src="/images/services/hero-web.jpg" alt="Lelia Homes and Wavve websites designed by Noble Deshines" width="1280" height="990" /></div>

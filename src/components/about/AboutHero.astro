@@ -1,5 +1,6 @@
 ---
 import LinkButton from '@/components/ui/LinkButton.astro';
+import ScrambleTitle from '@/components/ui/ScrambleTitle.astro';
 import type { AboutImage } from '@/lib/about';
 interface Props { gallery: AboutImage[] }
 const { gallery } = Astro.props;
@@ -8,7 +9,7 @@ const { gallery } = Astro.props;
 <section class="ah">
   <div class="container ah__head">
     <p class="section-label" data-intro="fade">[ About Us ]</p>
-    <h1 class="ah__title" data-intro="title">We build brands that people come back to</h1>
+    <h1 class="ah__title" data-scramble><ScrambleTitle text="We build brands that people come back to" words={['brands', 'back']} cap /></h1>
     <p class="ah__text" data-intro="rise">
       We’re a small team of designers, developers &amp; marketers, led by founder Idowu Adeleke and built for long, steady client relationships.
     </p>
