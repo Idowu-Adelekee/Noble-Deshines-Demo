@@ -1,6 +1,15 @@
 ---
 import LinkButton from '@/components/ui/LinkButton.astro';
 import { site } from '@/config/site';
+// client logos from the Figma brand strip (Home 03), shown at their design size
+const brands = [
+  { src: '/images/brands/washer-man.png', alt: 'Washer Man', w: 197, h: 60 },
+  { src: '/images/brands/wavve.png', alt: 'Wavve Micro-Insurance', w: 153, h: 60 },
+  { src: '/images/brands/alps.png', alt: 'Association of Lady Pharmacists (ALPs)', w: 60, h: 60 },
+  { src: '/images/brands/fab.png', alt: 'FAB Treasure Foundation', w: 60, h: 60 },
+  { src: '/images/brands/brilliant-boomers.png', alt: 'Brilliant Boomers', w: 68, h: 76 },
+  { src: '/images/brands/lelia-homes.png', alt: 'Lelia Homes', w: 246, h: 60 },
+];
 import type { HomeMedia } from '@/lib/home';
 interface Props { reel: HomeMedia['reel'] }
 const { reel } = Astro.props;
@@ -42,9 +51,11 @@ const motes = Array.from({ length: 22 }, (_, i) => ({
     </div>
   </div>
 
-  <div class="logo-strip" aria-label="Brands we have worked with">
-    <div class="logo-strip__track">
-      {[0, 1, 2, 3].map((i) => <img src="/images/home/client-logos.png" alt={i === 0 ? 'Ollio, Galway, Goodwell, Syd, Denmark, Swiss, Waveless and Theo' : ''} width="1393" height="34" />)}
+  <div class="logo-strip" aria-label="Brands we have worked with" data-logo-strip>
+    <div class="logo-strip__track" data-logo-track>
+      <div class="logo-strip__group">
+        {brands.map((l) => <img src={l.src} alt={l.alt} width={l.w} height={l.h} loading="lazy" />)}
+      </div>
     </div>
   </div>
 </section>
@@ -105,12 +116,14 @@ const motes = Array.from({ length: 22 }, (_, i) => ({
   .hero__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .hero__cta { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 1; filter: drop-shadow(0 10px 24px rgba(5, 0, 32, 0.25)); }
 
-  .logo-strip {
-    height: 94px; background: var(--color-bg-inverse); display: flex; align-items: center; overflow: hidden;
-  }
-  .logo-strip__track { display: flex; gap: 40px; width: max-content; padding-right: 40px; animation: marquee 36s linear infinite; }
-  .logo-strip__track img { height: 34px; width: auto; max-width: none; flex: none; }
-  @keyframes marquee { to { transform: translateX(calc(-50% - 20px)); } }
+  /* brand strip: centred and still; scrolls only when the logos are wider than the screen (see script) */
+  .logo-strip { min-height: 94px; background: #fff7d6; display: flex; align-items: center; overflow: hidden; }
+  .logo-strip__track { display: flex; width: 100%; justify-content: center; }
+  .logo-strip__group { display: flex; align-items: center; gap: 60px; flex: none; padding-inline: 30px; }
+  .logo-strip__group img { height: auto; max-width: none; flex: none; }
+  .logo-strip.is-moving .logo-strip__track { width: max-content; justify-content: flex-start; animation: marquee 30s linear infinite; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .logo-strip.is-moving .logo-strip__track { animation: none; } }
 
   @media (max-width: 991px) {
     .hero { padding-top: 40px; }
@@ -123,3 +136,28 @@ const motes = Array.from({ length: 22 }, (_, i) => ({
     .hero__cta { bottom: 12px; }
   }
 </style>
+
+<script>
+  // Scroll the brand strip only when the logos do not fit on screen.
+  const strip = document.querySelector<HTMLElement>('[data-logo-strip]');
+  const track = strip?.querySelector<HTMLElement>('[data-logo-track]');
+  const group = track?.firstElementChild as HTMLElement | null;
+  if (strip && track && group) {
+    let clone: HTMLElement | null = null;
+    const fit = () => {
+      const overflow = group.scrollWidth > strip.clientWidth;
+      strip.classList.toggle('is-moving', overflow);
+      if (overflow && !clone) {
+        clone = group.cloneNode(true) as HTMLElement;
+        clone.setAttribute('aria-hidden', 'true');
+        clone.querySelectorAll('img').forEach((i) => (i.alt = ''));
+        track.appendChild(clone);
+      } else if (!overflow && clone) {
+        clone.remove();
+        clone = null;
+      }
+    };
+    fit();
+    new ResizeObserver(fit).observe(strip);
+  }
+</script>
