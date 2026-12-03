@@ -146,6 +146,7 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
         } catch (e) {}
       })();
     </script>
+    {import.meta.env.DEV && <script is:inline src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>}
   </head>
   <body>
     <Loader />
